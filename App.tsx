@@ -10,12 +10,20 @@ import {
   Alert,
   SafeAreaView,
   StatusBar,
+  I18nManager,
 } from 'react-native';
 import * as Speech from 'expo-speech';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// נתוני דף לדוגמה (מבנה הנתונים שתומך בהקראה ברצף)
-const PAGE_DATA = [
+// מבנה הנתונים ללימוד - קל להוסיף כאן עוד קטעים בעתיד
+interface GemaraSegment {
+  id: string;
+  gemara: string;
+  literal: string;
+  conceptual: string;
+}
+
+const PAGE_DATA: GemaraSegment[] = [
   {
     id: '1',
     gemara: 'מֵאֵימָתַי קוֹרִין אֶת שְׁמַע בְּעַרְבִין?',
@@ -28,23 +36,25 @@ const PAGE_DATA = [
     literal: 'משעה = מהזמן | שהכהנים = שהכהנים שטבלו | נכנסים לאכול = רשאים לאכול | בתרומתן = בתרומה שלהם.',
     conceptual: 'תשובת המשנה נקבעת לפי זמן אכילת תרומה של כהנים שהיו טמאים וטבלו, והמתינו לצאת הכוכבים כדי להטהר לגמרי.',
   },
+  {
+    id: '3',
+    gemara: 'עַד סוֹף הָאַשְׁמוּרָה הָרִאשׁוֹנָה, דִּבְרֵי רַבִּי אֱלִיעֶזֶר.',
+    literal: 'עד סוף = עד סיומה של | האשמורה הראשונה = שליש הלילה הראשון | דברי רבי אליעזר = זו דעתו של ר׳ אליעזר.',
+    conceptual: 'רבי אליעזר סובר שזמן קריאת שמע בלילה מצומצם בלבד ומסתיים בתום השליש הראשון של הלילה.',
+  },
 ];
 
 export default function App() {
-  // מצבי תצוגה
-  const [mode, setMode] = useState<'gemara' | 'full'>('full'); // 'gemara' = גמרא בלבד, 'full' = גמרא מפורשת
+  const [mode, setMode] = useState<'gemara' | 'full'>('full');
   const [fontSize, setFontSize] = useState<number>(20);
   const [theme, setTheme] = useState<'day' | 'night' | 'sepia'>('day');
   
-  // מצבי מנגנון הקראה (TTS)
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [activeSegmentIndex, setActiveSegmentIndex] = useState<number | null>(null);
 
-  // מצבי מודאלים (הגדרות ושמירה)
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
   const [isSaved, setIsSaved] = useState<boolean>(false);
 
-  // טעינת מיקום שמור בטעינה ראשונית
   useEffect(() => {
     loadSavedBookmark();
   }, []);
@@ -54,21 +64,20 @@ export default function App() {
       const saved = await AsyncStorage.getItem('@talmud_bookmark');
       if (saved) setIsSaved(true);
     } catch (e) {
-      console.error(e);
+      console.error('שגיאה שטעינת סימנייה:', e);
     }
   };
 
   const handleSaveBookmark = async () => {
     try {
       await AsyncStorage.setItem('@talmud_bookmark', JSON.stringify({ masechet: 'ברכות', page: 'ב', amud: 'א' }));
-      setIsSaved(true);
-      Alert.alert('נשמר', 'מיקום הלימוד נשמר בהצלחה');
+      setIsSaved(!isSaved);
+      Alert.alert(isSaved ? 'הסימנייה הוסרה' : 'נשמר', isSaved ? 'המיקום נמחק' : 'מיקום הלימוד נשמר בהצלחה');
     } catch (e) {
-      console.error(e);
+      console.error('שגיאה בשמירה:', e);
     }
   };
 
-  // מנגנון הקראה קולית ברצף של כל הדף
   const startFullPageSpeech = async () => {
     Speech.stop();
     setIsPlaying(true);
@@ -77,10 +86,8 @@ export default function App() {
       setActiveSegmentIndex(i);
       const item = PAGE_DATA[i];
 
-      // הקראת הגמרא
       await speakText(item.gemara);
 
-      // אם נמצאים במצב "גמרא מפורשת", מקריאים גם את הפירושים ברצף
       if (mode === 'full') {
         await speakText(item.literal);
         await speakText(item.conceptual);
@@ -95,7 +102,7 @@ export default function App() {
     return new Promise((resolve) => {
       Speech.speak(text, {
         language: 'he-IL',
-        rate: 0.9,
+        rate: 0.85,
         onDone: () => resolve(),
         onError: () => resolve(),
       });
@@ -108,26 +115,6 @@ export default function App() {
     setActiveSegmentIndex(null);
   };
 
-  // יציאה עם דיאלוג שמירה
-  const handleExitApp = () => {
-    Alert.alert(
-      'יציאה מהאפליקציה',
-      'האם ברצונך לשמור את המיקום הנוכחי בדף לפני היציאה?',
-      [
-        { text: 'ביטול', style: 'cancel' },
-        { text: 'צא ללא שמירה', style: 'destructive', onPress: () => console.log('Exited without save') },
-        {
-          text: 'שמור וצא',
-          onPress: async () => {
-            await handleSaveBookmark();
-            console.log('Saved and Exited');
-          },
-        },
-      ]
-    );
-  };
-
-  // קביעת ערכת נושא
   const themeStyles = {
     day: { bg: '#FAFAFB', text: '#111111', cardBg: '#FFFFFF' },
     night: { bg: '#121212', text: '#E0E0E0', cardBg: '#1E1E1E' },
@@ -138,8 +125,8 @@ export default function App() {
     <SafeAreaView style={[styles.container, { backgroundColor: themeStyles.bg }]}>
       <StatusBar barStyle={theme === 'night' ? 'light-content' : 'dark-content'} />
 
-      {/* סרגל עליון - מתג ניווט ראשי */}
-      <View style={styles.topBar}>
+      {/* סרגל כלים עליון */}
+      <View style={[styles.topBar, { backgroundColor: themeStyles.cardBg }]}>
         <View style={styles.toggleContainer}>
           <TouchableOpacity
             style={[styles.toggleButton, mode === 'gemara' && styles.toggleActive]}
@@ -155,7 +142,6 @@ export default function App() {
           </TouchableOpacity>
         </View>
 
-        {/* כפתורי סרגל עליון */}
         <View style={styles.actionsContainer}>
           <TouchableOpacity onPress={handleSaveBookmark} style={styles.iconBtn}>
             <Text style={styles.iconText}>{isSaved ? '🔖' : '📑'}</Text>
@@ -169,7 +155,7 @@ export default function App() {
         </View>
       </View>
 
-      {/* אזור הלימוד הראשי */}
+      {/* תוכן הלימוד */}
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <Text style={[styles.pageTitle, { color: themeStyles.text }]}>מסכת ברכות | דף ב' ע"א</Text>
 
@@ -177,20 +163,15 @@ export default function App() {
           const isActive = activeSegmentIndex === index;
           return (
             <View key={item.id} style={[styles.segmentContainer, isActive && styles.activeSegment]}>
-              {/* טקסט הגמרא המקורי */}
               <Text style={[styles.gemaraText, { fontSize: fontSize * 1.25, color: themeStyles.text }]}>
                 {item.gemara}
               </Text>
 
-              {/* תצוגת פירושים מותנית למצב "גמרא מפורשת" */}
               {mode === 'full' && (
                 <View style={styles.explanationsContainer}>
-                  {/* פירוש מילולי - בצבע זית, ללא כותרת */}
                   <View style={styles.literalCard}>
                     <Text style={[styles.explanationText, { fontSize }]}>{item.literal}</Text>
                   </View>
-
-                  {/* פירוש הבנתי - בצבע זהב, ללא כותרת */}
                   <View style={styles.conceptualCard}>
                     <Text style={[styles.explanationText, { fontSize }]}>{item.conceptual}</Text>
                   </View>
@@ -201,30 +182,21 @@ export default function App() {
         })}
       </ScrollView>
 
-      {/* סרגל תחתון - כפתור יציאה */}
-      <View style={styles.bottomBar}>
-        <TouchableOpacity style={styles.exitButton} onPress={handleExitApp}>
-          <Text style={styles.exitButtonText}>כיבוי / יציאה</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* מודאל הגדרות תצוגה */}
+      {/* חלון קופץ להגדרות */}
       <Modal visible={isSettingsOpen} animationType="slide" transparent={true}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: themeStyles.cardBg }]}>
             <Text style={[styles.modalTitle, { color: themeStyles.text }]}>הגדרות תצוגה</Text>
 
-            {/* שינוי גודל גופן */}
             <Text style={[styles.settingLabel, { color: themeStyles.text }]}>גודל גופן: {fontSize}</Text>
             <Slider
               minimumValue={14}
               maximumValue={32}
               step={1}
               value={fontSize}
-              onValueChange={(val) => setFontSize(val)}
+              onValueChange={setFontSize}
             />
 
-            {/* בחירת ערכת נושא */}
             <Text style={[styles.settingLabel, { color: themeStyles.text }]}>ערכת נושא:</Text>
             <View style={styles.themeRow}>
               <TouchableOpacity style={[styles.themeBtn, { backgroundColor: '#FAFAFB' }]} onPress={() => setTheme('day')}>
@@ -258,12 +230,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#E0E0E0',
   },
-  toggleContainer: {
-    flexDirection: 'row-reverse',
-    backgroundColor: '#EAEAEA',
-    borderRadius: 8,
-    padding: 2,
-  },
+  toggleContainer: { flexDirection: 'row-reverse', backgroundColor: '#EAEAEA', borderRadius: 8, padding: 2 },
   toggleButton: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 6 },
   toggleActive: { backgroundColor: '#FFFFFF' },
   toggleText: { fontSize: 13, color: '#666' },
@@ -272,34 +239,14 @@ const styles = StyleSheet.create({
   iconBtn: { padding: 6, marginLeft: 8 },
   iconText: { fontSize: 20 },
   scrollContent: { padding: 16 },
-  pageTitle: { fontSize: 16, fontWeight: 'bold', textAlign: 'center', marginBottom: 16 },
+  pageTitle: { fontSize: 18, fontWeight: 'bold', textAlign: 'center', marginBottom: 16 },
   segmentContainer: { marginBottom: 20, padding: 8, borderRadius: 8 },
-  activeSegment: { backgroundColor: 'rgba(0, 122, 255, 0.08)' },
+  activeSegment: { backgroundColor: 'rgba(0, 122, 255, 0.12)' },
   gemaraText: { fontWeight: 'bold', textAlign: 'right', lineHeight: 32, marginBottom: 8 },
   explanationsContainer: { marginTop: 4 },
-  
-  // קופסת פירוש מילולי - בצבע זית
-  literalCard: {
-    backgroundColor: '#556B2F',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 8,
-  },
-  
-  // קופסת פירוש הבנתי - בצבע זהב
-  conceptualCard: {
-    backgroundColor: '#D4AF37',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 8,
-  },
-  
+  literalCard: { backgroundColor: '#556B2F', borderRadius: 8, padding: 12, marginBottom: 8 },
+  conceptualCard: { backgroundColor: '#D4AF37', borderRadius: 8, padding: 12, marginBottom: 8 },
   explanationText: { color: '#FFFFFF', textAlign: 'right', lineHeight: 24 },
-  bottomBar: { padding: 12, borderTopWidth: 1, borderTopColor: '#E0E0E0' },
-  exitButton: { backgroundColor: '#CC2D2D', padding: 12, borderRadius: 8, alignItems: 'center' },
-  exitButtonText: { color: '#FFF', fontWeight: 'bold', fontSize: 15 },
-  
-  // סטייל מודאל
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center' },
   modalContent: { width: '85%', padding: 20, borderRadius: 12 },
   modalTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 16, textAlign: 'center' },
