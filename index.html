@@ -283,7 +283,7 @@
     .btn-sm { padding: 6px 10px; font-size: 12px; min-height: 34px; }
     .btn-xs { padding: 4px 8px; font-size: 11px; min-height: 28px; }
 
-    /* Secondary Filters (No YouTube/Telegram/Direct buttons) */
+    /* Secondary Filters */
     .filters-bar {
       margin-bottom: 14px;
     }
@@ -535,7 +535,7 @@
 
     .seek-feedback.show { opacity: 1; }
 
-    /* Buffering Spinner (רנדול מסתובב) */
+    /* Buffering Spinner */
     .buffer-overlay {
       position: absolute;
       inset: 0;
@@ -902,7 +902,7 @@
         <div class="brand-logo">M</div>
         <div>
           <div class="brand-title">Movie</div>
-          <div class="brand-sub" id="connectionModeLabel">חיפוש מאוחד • אורך מלא</div>
+          <div class="brand-sub" id="connectionModeLabel">חיפוש מאוחד • ללא ברירת מחדל</div>
         </div>
       </div>
       <div class="header-actions">
@@ -920,7 +920,7 @@
 
   <main class="container">
 
-    <!-- Single Unified Search Bar Only (No URL Paste Box, No Source Buttons) -->
+    <!-- Single Unified Search Bar Only -->
     <section class="panel" id="searchPanel">
       <div class="panel-header">
         <div class="panel-title">חיפוש מאוחד (שירים MP3 וסרטים MP4)</div>
@@ -994,7 +994,7 @@
       </div>
     </section>
 
-    <!-- Optional Secondary Filters (No YouTube/Telegram/Direct buttons) -->
+    <!-- Optional Secondary Filters -->
     <section class="filters-bar">
       <div class="chips" id="filterChips">
         <button class="chip active" data-filter="all" type="button">הכל</button>
@@ -1015,14 +1015,14 @@
     <section class="feed-list" id="feedList" aria-live="polite"></section>
 
     <div class="load-more-wrap">
-      <button class="btn-secondary" id="loadMoreBtn" type="button" style="width:100%;padding:13px;">
+      <button class="btn-secondary" id="loadMoreBtn" type="button" style="width:100%;padding:13px;display:none;">
         טען עוד
       </button>
     </div>
 
   </main>
 
-  <!-- Dedicated Audio-Only MP3 Dock (Opens only for MP3 songs; no video player) -->
+  <!-- Dedicated Audio-Only MP3 Dock -->
   <section class="audio-dock" id="audioPlayerDock" aria-label="נגן שמע MP3">
     <audio id="audioElement" preload="metadata"></audio>
     <div class="audio-dock-top">
@@ -1059,7 +1059,7 @@
     </div>
   </section>
 
-  <!-- Sticky Bottom Bar (Keyboard-safe via visualViewport) -->
+  <!-- Sticky Bottom Bar -->
   <div class="sticky-footer-bar" id="stickyFooterBar">
     <div style="font-size:12px;color:var(--muted);">
       ספרייה מקומית: <strong id="localLibCount">0</strong> קבצים
@@ -1120,7 +1120,7 @@
     </div>
   </div>
 
-  <!-- Subtitles Modal (.SRT / .VTT + Saved Preferred Language) -->
+  <!-- Subtitles Modal -->
   <div class="modal-backdrop" id="subtitleModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1161,7 +1161,7 @@
     </div>
   </div>
 
-  <!-- Unified Playback Queue Modal (Mixed MP3 + MP4) -->
+  <!-- Unified Playback Queue Modal -->
   <div class="modal-backdrop" id="playQueueModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1249,7 +1249,6 @@
         if (mins < 60) return `לפני ${mins} דקות`;
         const hours = Math.floor(diff / HOUR);
         if (hours === 1) return "לפני שעה";
-        if (hours === 2) return "לפני שעתיים";
         if (hours < 24) return `לפני ${hours} שעות`;
         const days = Math.floor(diff / DAY);
         if (days === 1) return "אתמול";
@@ -1297,10 +1296,6 @@
         const vv = window.visualViewport;
         const keyboardHeight = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
         stickyBar.style.transform = keyboardHeight > 0 ? `translateY(-${keyboardHeight}px)` : "translateY(0)";
-        const activeEl = document.activeElement;
-        if (keyboardHeight > 80 && activeEl && /^(INPUT|TEXTAREA)$/.test(activeEl.tagName)) {
-          setTimeout(() => activeEl.scrollIntoView({ block: "center", behavior: "smooth" }), 50);
-        }
       }
       if (window.visualViewport) {
         window.visualViewport.addEventListener("resize", syncVisualViewport);
@@ -1308,173 +1303,15 @@
       }
 
       /* =========================================================
-       * 3. CATALOG + DEDUPLICATION (Multi-source unified)
+       * 3. DEDUPLICATION
        * ========================================================= */
-      const now = Date.now();
-      const RAW_SEED = [
-        {
-          id: "vid-101",
-          canonicalKey: "night-tel-aviv",
-          format: "mp4",
-          title: "לילה בתל אביב — הסרט המלא",
-          artist: "קולנוע ישראלי",
-          songTitle: "לילה בתל אביב",
-          sourceLabel: "YouTube",
-          bitrateOrRes: "1080p",
-          sizeMb: 310,
-          durationSec: 596,
-          createdAt: now - 25 * MIN,
-          streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-          downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-          thumb: "https://picsum.photos/seed/yaniv1/320/200",
-          blocked: false
-        },
-        {
-          id: "vid-101-dup",
-          canonicalKey: "night-tel-aviv",
-          format: "mp4",
-          title: "לילה בתל אביב — הסרט המלא (עותק נוסף)",
-          artist: "קולנוע ישראלי",
-          songTitle: "לילה בתל אביב",
-          sourceLabel: "Telegram",
-          bitrateOrRes: "720p",
-          sizeMb: 195,
-          durationSec: 596,
-          createdAt: now - 30 * MIN,
-          streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-          downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-          thumb: "https://picsum.photos/seed/yaniv1/320/200",
-          blocked: false
-        },
-        {
-          id: "song-201",
-          canonicalKey: "eyal-golan-tzlil-meitar",
-          format: "mp3",
-          title: "אייל גולן - צליל מיתר",
-          artist: "אייל גולן",
-          songTitle: "צליל מיתר",
-          sourceLabel: "Telegram",
-          bitrateOrRes: "320 kbps",
-          sizeMb: 9.8,
-          durationSec: 372,
-          createdAt: now - 45 * MIN,
-          streamUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-          downloadUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-          thumb: "https://picsum.photos/seed/song1/320/200",
-          blocked: false
-        },
-        {
-          id: "song-201-dup",
-          canonicalKey: "eyal-golan-tzlil-meitar",
-          format: "mp3",
-          title: "אייל גולן - צליל מיתר (גרסה חלופית)",
-          artist: "אייל גולן",
-          songTitle: "צליל מיתר",
-          sourceLabel: "YouTube",
-          bitrateOrRes: "192 kbps",
-          sizeMb: 6.1,
-          durationSec: 372,
-          createdAt: now - 52 * MIN,
-          streamUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-          downloadUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-          thumb: "https://picsum.photos/seed/song1/320/200",
-          blocked: false
-        },
-        {
-          id: "vid-102-blocked",
-          canonicalKey: "jerusalem-festival",
-          format: "mp4",
-          title: "פסטיבל ירושלים — סרט תיעודי באורך מלא",
-          artist: "הפקות דוקו",
-          songTitle: "פסטיבל ירושלים",
-          sourceLabel: "Web",
-          bitrateOrRes: "1080p",
-          sizeMb: 420,
-          durationSec: 653,
-          createdAt: now - 3 * HOUR,
-          streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-          downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-          thumb: "https://picsum.photos/seed/yaniv5/320/200",
-          blocked: true,
-          blockReason: "חסום בסינון רשת (לדוגמה כושר פליי)"
-        },
-        {
-          id: "vid-102-alt",
-          canonicalKey: "jerusalem-festival",
-          format: "mp4",
-          title: "פסטיבל ירושלים — מקור חלופי מותר",
-          artist: "הפקות דוקו",
-          songTitle: "פסטיבל ירושלים",
-          sourceLabel: "Telegram",
-          bitrateOrRes: "720p",
-          sizeMb: 280,
-          durationSec: 653,
-          createdAt: now - 4 * HOUR,
-          streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-          downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-          thumb: "https://picsum.photos/seed/yaniv5/320/200",
-          blocked: false
-        },
-        {
-          id: "song-203",
-          canonicalKey: "omer-adam-tehom",
-          format: "mp3",
-          title: "עומר אדם - תהום",
-          artist: "עומר אדם",
-          songTitle: "תהום",
-          sourceLabel: "Web",
-          bitrateOrRes: "256 kbps",
-          sizeMb: 7.4,
-          durationSec: 342,
-          createdAt: now - 1 * DAY,
-          streamUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-          downloadUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-          thumb: "https://picsum.photos/seed/song3/320/200",
-          blocked: false
-        },
-        {
-          id: "vid-103",
-          canonicalKey: "eilat-chase",
-          format: "mp4",
-          title: "המרדף באילת — גרסת במאי מלאה",
-          artist: "אקשן ישראלי",
-          songTitle: "המרדף באילת",
-          sourceLabel: "YouTube",
-          bitrateOrRes: "1080p",
-          sizeMb: 510,
-          durationSec: 734,
-          createdAt: now - 3 * DAY,
-          streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
-          downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
-          thumb: "https://picsum.photos/seed/yaniv3/320/200",
-          blocked: false
-        },
-        {
-          id: "song-204",
-          canonicalKey: "eyal-golan-yamim-yagidu",
-          format: "mp3",
-          title: "אייל גולן - ימים יגידו",
-          artist: "אייל גולן",
-          songTitle: "ימים יגידו",
-          sourceLabel: "Web",
-          bitrateOrRes: "320 kbps",
-          sizeMb: 8.2,
-          durationSec: 295,
-          createdAt: now - 4 * DAY,
-          streamUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
-          downloadUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
-          thumb: "https://picsum.photos/seed/song4/320/200",
-          blocked: false
-        }
-      ];
-
       function deduplicateItems(rawList) {
         const byKey = new Map();
         for (const item of rawList) {
           const key = item.canonicalKey || `${item.format}:${normalizeText(item.title)}`;
           const srcEntry = {
             id: item.id,
-            sourceLabel: item.sourceLabel || "Web",
+            sourceLabel: item.sourceLabel || "מקומי",
             bitrateOrRes: item.bitrateOrRes,
             sizeMb: item.sizeMb,
             streamUrl: item.streamUrl,
@@ -1503,14 +1340,14 @@
       }
 
       /* =========================================================
-       * 4. INDEXEDDB STORAGE (Pinned, Local Blobs, Resume)
+       * 4. INDEXEDDB STORAGE
        * ========================================================= */
       let idb = null;
 
       function openIDB() {
         return new Promise((resolve) => {
           if (!("indexedDB" in window)) return resolve(null);
-          const req = indexedDB.open("movie_standalone_v3", 1);
+          const req = indexedDB.open("movie_standalone_v4", 1);
           req.onupgradeneeded = () => {
             const d = req.result;
             if (!d.objectStoreNames.contains("pinned")) d.createObjectStore("pinned", { keyPath: "id" });
@@ -1589,18 +1426,18 @@
       function deleteLocalBlob(id) { return idbRun("localFiles", "readwrite", (s) => s.delete(id)); }
 
       /* =========================================================
-       * 5. WATCH TIME HEARTBEAT & METRICS (MP4 vs MP3)
+       * 5. WATCH TIME HEARTBEAT & METRICS
        * ========================================================= */
       function loadMetrics() {
         try {
-          const d = JSON.parse(localStorage.getItem("mv_metrics_v3") || "null");
+          const d = JSON.parse(localStorage.getItem("mv_metrics_v4") || "null");
           if (d) return d;
         } catch (_) {}
         return { mp4Sec: 0, mp3Sec: 0, items: {} };
       }
 
       function saveMetrics(m) {
-        try { localStorage.setItem("mv_metrics_v3", JSON.stringify(m)); } catch (_) {}
+        try { localStorage.setItem("mv_metrics_v4", JSON.stringify(m)); } catch (_) {}
       }
 
       function getCompletionPct(id) {
@@ -1694,7 +1531,7 @@
         items: [],
         pinnedMap: new Map(),
         localIds: new Set(),
-        deletedIds: new Set(JSON.parse(localStorage.getItem("mv_deleted_ids") || "[]")),
+        deletedIds: new Set(JSON.parse(localStorage.getItem("mv_deleted_ids_v4") || "[]")),
         filter: "all",
         query: "",
         visibleCount: 6,
@@ -1724,23 +1561,6 @@
           return list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         }
 
-        // Smart song artist/title matching inside unified catalog
-        const artists = [...new Set(list.filter((i) => i.format === "mp3").map((i) => normalizeText(i.artist)).filter(Boolean))];
-        const matchedArtist = artists.find((a) => normQ === a || normQ.includes(a));
-        if (matchedArtist) {
-          const rest = normQ.replace(matchedArtist, "").trim();
-          if (rest) {
-            const exact = list.filter((it) =>
-              normalizeText(it.artist) === matchedArtist &&
-              (normalizeText(it.songTitle).includes(rest) || normalizeText(it.title).includes(rest))
-            );
-            if (exact.length) {
-              badge.textContent = "התאמה מדויקת: אמן + שיר";
-              return exact.sort((a, b) => b.createdAt - a.createdAt);
-            }
-          }
-        }
-
         const tokens = normQ.split(" ").filter(Boolean);
         const hits = list.filter((it) => {
           const hay = normalizeText(`${it.title} ${it.artist} ${it.songTitle} ${it.format}`);
@@ -1755,7 +1575,7 @@
       const acList = document.getElementById("autocompleteList");
 
       function getSearchHistory() {
-        try { return JSON.parse(localStorage.getItem("mv_search_hist") || "[]"); } catch (_) { return []; }
+        try { return JSON.parse(localStorage.getItem("mv_search_hist_v4") || "[]"); } catch (_) { return []; }
       }
 
       function saveSearchHistory(term) {
@@ -1763,7 +1583,7 @@
         if (!clean) return;
         const hist = getSearchHistory().filter((x) => x.toLowerCase() !== clean.toLowerCase());
         hist.unshift(clean);
-        try { localStorage.setItem("mv_search_hist", JSON.stringify(hist.slice(0, 10))); } catch (_) {}
+        try { localStorage.setItem("mv_search_hist_v4", JSON.stringify(hist.slice(0, 10))); } catch (_) {}
       }
 
       function renderAutocomplete() {
@@ -1805,6 +1625,21 @@
         acList.classList.add("open");
       }
 
+      async function fetchServerFeed(q = "") {
+        try {
+          const url = q ? `/api/feed?q=${encodeURIComponent(q)}` : "/api/feed";
+          const res = await fetch(url, { signal: AbortSignal.timeout(2500) });
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (Array.isArray(data.items)) {
+            localStorage.setItem("mv_cache_v4", JSON.stringify({ ts: Date.now(), fromServer: true, items: data.items }));
+            document.getElementById("connectionModeLabel").textContent = "מחובר לשרת • ללא ברירת מחדל";
+            return data.items;
+          }
+        } catch (_) {}
+        return null;
+      }
+
       searchInput.addEventListener("focus", renderAutocomplete);
       searchInput.addEventListener("input", () => {
         state.query = searchInput.value;
@@ -1812,17 +1647,28 @@
         renderAutocomplete();
         renderFeed();
       });
-      searchInput.addEventListener("keydown", (e) => {
+      searchInput.addEventListener("keydown", async (e) => {
         if (e.key === "Enter") {
           saveSearchHistory(searchInput.value);
           acList.classList.remove("open");
+          const srv = await fetchServerFeed(searchInput.value.trim());
+          if (srv) {
+            const locals = (await getAllLocalBlobs()).map((r) => ({
+              ...r,
+              canonicalKey: `local-${r.id}`,
+              songTitle: r.title,
+              sourceLabel: "מקומי",
+              blocked: false
+            }));
+            state.items = deduplicateItems([...locals, ...srv]);
+          }
           renderFeed();
         }
       });
 
       acList.addEventListener("click", (e) => {
         if (e.target.closest("#clearHistoryBtn")) {
-          localStorage.removeItem("mv_search_hist");
+          localStorage.removeItem("mv_search_hist_v4");
           renderAutocomplete();
           return;
         }
@@ -1858,7 +1704,7 @@
         if (!visible.length) {
           feedListEl.innerHTML = `
             <div class="panel" style="text-align:center;color:var(--muted);">
-              לא נמצאו תוצאות תואמות. נסה חיפוש אחר או העלה קובץ מהמכשיר.
+              אין תכנים להצגה. לחץ על <strong>➕ מהמכשיר</strong> כדי להעלות קובץ MP3 או MP4, או חבר שרת ל-<code>/api/feed</code>.
             </div>`;
           loadMoreBtn.style.display = "none";
           return;
@@ -1877,7 +1723,7 @@
           card.innerHTML = `
             <div class="card-body">
               <div class="thumb-box">
-                <img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+                ${item.thumb ? `<img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(item.title)}" loading="lazy" />` : `<span style="font-size:24px;">${item.format === "mp3" ? "🎵" : "🎬"}</span>`}
                 <span class="duration-tag">${formatDuration(item.durationSec)}</span>
               </div>
               <div class="card-info">
@@ -1954,7 +1800,7 @@
       });
 
       /* =========================================================
-       * 8. SEEKBAR CONTROLLER & PLAYERS (MP4 Video + MP3 Audio-Only)
+       * 8. SEEKBAR CONTROLLER & PLAYERS
        * ========================================================= */
       function attachSeekbar(mediaEl, prefix) {
         const track = document.getElementById(`${prefix}SeekTrack`);
@@ -2048,7 +1894,7 @@
         });
         el.addEventListener("error", () => {
           setSpinner(spinnerEl, false);
-          showToast(isVideo ? "שגיאה בטעינת הסרטון" : "שגיאה בטעינת השיר");
+          showToast(isVideo ? "שגיאה בטעינת הסרטון (ייתכן חסימת CORS/רשת)" : "שגיאה בטעינת השיר");
         });
       }
 
@@ -2127,7 +1973,7 @@
         const localRec = await getLocalBlob(item.id);
 
         if (!localRec && src.blocked) {
-          showToast(src.blockReason || "המקור חסום בסינון — עבור למקור חלופי מותר");
+          showToast(src.blockReason || "המקור חסום בסינון");
           return;
         }
 
@@ -2137,11 +1983,14 @@
           activeMediaBlobUrl = URL.createObjectURL(localRec.blob);
           url = activeMediaBlobUrl;
         }
+        if (!url) {
+          showToast("אין מקור ניגון זמין לפריט זה");
+          return;
+        }
 
         const resumeAt = await getResumePosition(item.id);
 
         if (item.format === "mp3") {
-          // MP3 -> Dedicated Audio-Only Dock (Never opens video player)
           videoEl.pause();
           videoSheet.classList.remove("open", "pseudo-fullscreen");
           audioDock.classList.add("open");
@@ -2163,7 +2012,6 @@
           return;
         }
 
-        // MP4 -> Full-Length Video Player
         audioEl.pause();
         audioDock.classList.remove("open");
         videoStage.classList.remove("audio-only");
@@ -2188,7 +2036,7 @@
       }
 
       /* =========================================================
-       * 9. SUBTITLES (.SRT -> .VTT + Offset + Saved Language)
+       * 9. SUBTITLES
        * ========================================================= */
       let rawSubText = "";
       let subOffsetSec = 0;
@@ -2266,7 +2114,7 @@
       });
 
       /* =========================================================
-       * 10. DOWNLOAD QUEUE (1-100%, Quality, Storage Check, Resume)
+       * 10. DOWNLOAD QUEUE (1-100%)
        * ========================================================= */
       let dlPendingItem = null;
       let dlSelectedQuality = null;
@@ -2377,24 +2225,8 @@
             updateDownloadQueueUI();
             return;
           }
-          if (!job.url.startsWith("/")) {
-            const a = document.createElement("a");
-            a.href = job.url;
-            a.download = safeName;
-            a.target = "_blank";
-            a.rel = "noopener";
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            job.percent = 100;
-            job.status = "done";
-            job.statusText = "נפתח להורדה ישירה בדפדפן";
-            updateDownloadQueueUI();
-            updateCardProgress(job.item.id, 100, job.statusText);
-            return;
-          }
           job.status = "error";
-          job.statusText = "שגיאה — לחץ לניסיון חוזר";
+          job.statusText = "שגיאה בהורדה — בדוק חיבור או שרת";
           updateDownloadQueueUI();
           updateCardProgress(job.item.id, job.percent, job.statusText);
         }
@@ -2402,7 +2234,8 @@
 
       async function openQualityModal(item) {
         const src = getActiveSource(item);
-        if (src.blocked) return showToast("מקור זה חסום בסינון — עבור למקור חלופי מותר");
+        if (src.blocked) return showToast("מקור זה חסום בסינון");
+        if (!src.downloadUrl && !item.downloadUrl) return showToast("אין קישור הורדה זמין לפריט זה");
 
         dlPendingItem = item;
         const presets = QUALITY_PRESETS[item.format] || QUALITY_PRESETS.mp4;
@@ -2489,6 +2322,8 @@
         const fillEl = document.getElementById("uploadProgressFill");
         const lblEl = document.getElementById("uploadProgressLabel");
         box.style.display = "block";
+        pctEl.textContent = "1%";
+        fillEl.style.width = "1%";
 
         const reader = new FileReader();
         reader.onprogress = (ev) => {
@@ -2514,9 +2349,9 @@
             sourceLabel: "מקומי",
             bitrateOrRes: isAudio ? "MP3 מקומי" : "MP4 מקומי",
             sizeMb: Number((file.size / (1024 * 1024)).toFixed(2)),
-            durationSec: 180,
+            durationSec: 0,
             createdAt: Date.now(),
-            thumb: `https://picsum.photos/seed/${id}/320/200`,
+            thumb: "",
             sources: [{ id, sourceLabel: "מקומי", blocked: false }],
             activeSourceIndex: 0
           };
@@ -2582,7 +2417,7 @@
       document.getElementById("deleteListOnlyBtn").addEventListener("click", async () => {
         if (!pendingDeleteItem) return;
         state.deletedIds.add(pendingDeleteItem.id);
-        try { localStorage.setItem("mv_deleted_ids", JSON.stringify([...state.deletedIds])); } catch (_) {}
+        try { localStorage.setItem("mv_deleted_ids_v4", JSON.stringify([...state.deletedIds])); } catch (_) {}
         await unpinItem(pendingDeleteItem.id);
         await refreshLocalState();
         document.getElementById("deleteModal").classList.remove("open");
@@ -2594,7 +2429,7 @@
       document.getElementById("deleteWithFileBtn").addEventListener("click", async () => {
         if (!pendingDeleteItem) return;
         state.deletedIds.add(pendingDeleteItem.id);
-        try { localStorage.setItem("mv_deleted_ids", JSON.stringify([...state.deletedIds])); } catch (_) {}
+        try { localStorage.setItem("mv_deleted_ids_v4", JSON.stringify([...state.deletedIds])); } catch (_) {}
         await unpinItem(pendingDeleteItem.id);
         await deleteLocalBlob(pendingDeleteItem.id);
         const fn = `${pendingDeleteItem.title.replace(/[^\u0590-\u05FFa-zA-Z0-9 _-]/g, "").trim() || pendingDeleteItem.id}.${pendingDeleteItem.format}`;
@@ -2641,7 +2476,7 @@
             document.getElementById("detailsContent").innerHTML = `
               <div class="queue-item">
                 <p><strong>כותרת:</strong> ${escapeHtml(it.title)}</p>
-                <p><strong>פורמט:</strong> ${escapeHtml(it.format.toUpperCase())} (${escapeHtml(s.bitrateOrRes || it.bitrateOrRes)})</p>
+                <p><strong>פורמט:</strong> ${escapeHtml(it.format.toUpperCase())} (${escapeHtml(s.bitrateOrRes || it.bitrateOrRes || "—")})</p>
                 <p><strong>גודל משוער:</strong> ${s.sizeMb || it.sizeMb || "—"} MB</p>
                 <p><strong>משך:</strong> ${formatDuration(it.durationSec)}</p>
                 <p><strong>סטטוס שמירה:</strong> ${state.localIds.has(it.id) ? "שמור במכשיר" : "זמין להזרמה"}</p>
@@ -2674,9 +2509,12 @@
       });
 
       /* =========================================================
-       * 13. BOOTSTRAP
+       * 13. BOOTSTRAP (No default movies/songs seed)
        * ========================================================= */
       openIDB().then(async () => {
+        // Purge any legacy default-seed cache
+        try { localStorage.removeItem("mv_cache_v3"); } catch (_) {}
+
         setSpinner(document.getElementById("feedSpinner"), true);
         await refreshLocalState();
 
@@ -2685,34 +2523,22 @@
           canonicalKey: `local-${r.id}`,
           songTitle: r.title,
           sourceLabel: "מקומי",
-          thumb: `https://picsum.photos/seed/${r.id}/320/200`,
+          thumb: "",
           blocked: false
         }));
 
-        let serverItems = [];
-        try {
-          const res = await fetch("/api/feed", { signal: AbortSignal.timeout(1500) });
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data.items) && data.items.length) {
-              serverItems = data.items;
-              localStorage.setItem("mv_cache_v3", JSON.stringify({ ts: Date.now(), items: serverItems }));
-              document.getElementById("connectionModeLabel").textContent = "מחובר לשרת • אורך מלא";
-            }
-          }
-        } catch (_) {}
+        let serverItems = (await fetchServerFeed("")) || [];
 
         if (!serverItems.length) {
           try {
-            const cached = JSON.parse(localStorage.getItem("mv_cache_v3") || "null");
-            if (cached && Date.now() - cached.ts < CACHE_TTL_MS && Array.isArray(cached.items)) {
+            const cached = JSON.parse(localStorage.getItem("mv_cache_v4") || "null");
+            if (cached?.fromServer && Date.now() - cached.ts < CACHE_TTL_MS && Array.isArray(cached.items)) {
               serverItems = cached.items;
             }
           } catch (_) {}
         }
 
-        const base = serverItems.length ? serverItems : RAW_SEED;
-        state.items = deduplicateItems([...locals, ...base]);
+        state.items = deduplicateItems([...locals, ...serverItems]);
 
         setSpinner(document.getElementById("feedSpinner"), false);
         renderPlayQueue();
