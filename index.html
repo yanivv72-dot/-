@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0f1a" />
-  <link rel="manifest" href="manifest.webmanifest" />
   <title>Yaniv Archive</title>
   <style>
     :root {
@@ -63,9 +62,14 @@
       font-size: 11px; font-weight: 600; color: var(--text);
       background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
       border-radius: 999px; padding: 5px 10px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44vw;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw;
     }
-    .top-icons { display: flex; gap: 6px; flex-shrink: 0; }
+    .top-icons { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+    .top-upload-shortcut {
+      background: linear-gradient(135deg, var(--cyan), #2563eb);
+      color: #fff; font-size: 12px; font-weight: 800;
+      padding: 7px 11px; border-radius: 10px; white-space: nowrap;
+    }
     .top-icon-btn {
       width: 34px; height: 34px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
@@ -107,6 +111,11 @@
       font-size: 13px; cursor: pointer;
     }
     .ac-row:hover { background: rgba(34, 211, 238, 0.08); }
+    .ac-footer {
+      width: 100%; padding: 11px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: var(--cyan); background: rgba(34, 211, 238, 0.06); font-weight: 700;
+    }
 
     /* Mode Switcher */
     .mode-row { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -128,7 +137,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Featured Network Player Card */
+    /* Featured Player Card */
     .featured-player-card {
       background: linear-gradient(145deg, #162133, #0f1726);
       border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 14px;
@@ -154,9 +163,6 @@
 
     .media-stage-box { position: relative; margin-top: 10px; border-radius: 12px; overflow: hidden; background: #000; }
     .media-stage-box video { width: 100%; max-height: 260px; display: block; }
-    .trailer-box { display: none; position: relative; padding-bottom: 56.25%; height: 0; margin-top: 10px; border-radius: 12px; overflow: hidden; background: #000; }
-    .trailer-box.active { display: block; }
-    .trailer-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
     .buffer-overlay {
       position: absolute; inset: 0; background: rgba(0, 0, 0, 0.62);
@@ -250,7 +256,7 @@
     <div class="brand-text">YANIV ARCHIVE</div>
     <div class="role-pill" id="rolePillBtn">מצב: מנהל ארכיון</div>
     <div class="top-icons">
-      <button class="top-icon-btn" id="topQuickUploadBtn" type="button" title="העלאה מהירה">☁</button>
+      <button class="top-upload-shortcut" id="topUploadShortcutBtn" type="button">➕ העלה</button>
       <button class="top-icon-btn" id="topDownloadsBtn" type="button" title="הורדות">⬇</button>
     </div>
   </header>
@@ -262,7 +268,7 @@
       <div class="search-box">
         <span style="color:var(--cyan);">🔍</span>
         <input type="search" id="searchInput" placeholder="חפש שיר (אמן - שיר) או סרט (כותרת / שנה)..." autocomplete="off" />
-        <button class="icon-small-btn" id="clearSearchBtn" type="button" title="נקה תיבה">✕</button>
+        <button class="icon-small-btn" id="clearSearchBtn" type="button" title="נקה">✕</button>
         <button class="icon-small-btn" id="runSearchBtn" type="button" title="חפש">↵</button>
       </div>
 
@@ -272,6 +278,10 @@
           <button class="link-btn" id="clearHistoryBtn" type="button">מחק היסטוריה</button>
         </div>
         <div id="autocompleteItems"></div>
+        <button class="ac-footer" id="acUploadShortcutBtn" type="button">
+          <span>➕ העלה קובץ מהמכשיר או קישור ישיר</span>
+          <span>☁</span>
+        </button>
       </div>
     </section>
 
@@ -291,7 +301,7 @@
           <div class="poster-thumb" id="featuredPoster">🎬</div>
           <div class="featured-titles">
             <h2 id="featuredTitle">אין פריט פעיל</h2>
-            <div class="featured-sub" id="featuredSubtitle">חפש שיר/סרט למעלה או העלה קובץ</div>
+            <div class="featured-sub" id="featuredSubtitle">חפש למעלה שיר/סרט או לחץ ➕ העלה</div>
             <span class="kind-badge" id="featuredKindBadge">מוכן</span>
           </div>
           <div class="circle-controls">
@@ -307,10 +317,6 @@
             <div class="spin-ring"></div>
             <span>טוען ומרנדר מדיה...</span>
           </div>
-        </div>
-
-        <div class="trailer-box" id="trailerBox">
-          <iframe id="trailerFrame" allowfullscreen allow="autoplay; encrypted-media"></iframe>
         </div>
 
         <audio id="audioPlayer" preload="metadata"></audio>
@@ -333,7 +339,7 @@
           <button class="dark-btn" id="openSubtitlesBtn" type="button">💬 כתוביות</button>
           <button class="dark-btn" id="fullscreenBtn" type="button">⛶ מסך מלא</button>
           <button class="dark-btn" id="muteBtn" type="button">🔊</button>
-          <button class="dark-btn" id="playerUploadBtn" type="button">☁ העלאה מהירה</button>
+          <button class="dark-btn" id="playerUploadBtn" type="button">➕ העלה</button>
         </div>
 
         <!-- Inline 1-100% Download Progress inside Player -->
@@ -376,7 +382,7 @@
       <!-- Search Spinner -->
       <div class="spinner-box" id="homeSpinner">
         <div class="spin-ring"></div>
-        <span>מחפש וטוען מהחדש לישן...</span>
+        <span>מחפש ממקורות פתוחים ללא מפתח...</span>
       </div>
 
       <!-- Chronological Feed -->
@@ -390,12 +396,11 @@
         <button class="dark-btn active" data-kind="all" type="button">הכל</button>
         <button class="dark-btn" data-kind="direct" type="button">קובץ ישיר</button>
         <button class="dark-btn" data-kind="hls" type="button">סטרימינג HLS</button>
-        <button class="dark-btn" data-kind="metadata" type="button">TMDB</button>
       </div>
 
       <div class="spinner-box" id="searchSpinner">
         <div class="spin-ring"></div>
-        <span>מבצע חיפוש מדויק...</span>
+        <span>מבצע חיפוש פתוח...</span>
       </div>
 
       <div id="searchResultsList"></div>
@@ -418,7 +423,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: ARCHIVE / MANAGEMENT (Fast Upload, History Clear, Roles, API) -->
+    <!-- TAB 4: ARCHIVE / UPLOAD / MANAGEMENT -->
     <section class="tab-view" id="viewArchive">
       <div class="panel-card">
         <strong style="display:block;margin-bottom:8px;">תפקיד במערכת</strong>
@@ -430,8 +435,8 @@
       </div>
 
       <div class="panel-card" id="creatorLinkCard">
-        <strong style="display:block;margin-bottom:6px;">העלאה מהירה (MP3 / MP4 / קישור — ללא סינון)</strong>
-        <p class="muted-p">בחר קובץ אחד או יותר מהמכשיר, או הוסף כל כתובת מדיה/סטרימינג שתרצה:</p>
+        <strong style="display:block;margin-bottom:6px;">העלאה מהירה (קובץ מהמכשיר או קישור)</strong>
+        <p class="muted-p">בחר קבצי MP3/MP4 מהטלפון או הדבק קישור מדיה ישיר (.mp4 / .mp3 / .m3u8):</p>
         <input type="file" id="deviceUploadInput" accept=".mp3,.mp4,.m4a,audio/*,video/*" multiple class="dark-input" style="margin-bottom:8px;" />
         <div id="uploadProgWrap" style="display:none;margin-bottom:10px;">
           <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
@@ -442,7 +447,7 @@
         </div>
 
         <input type="text" id="newMediaTitleInput" class="dark-input" placeholder="כותרת (או אמן - שיר)" style="margin-bottom:8px;" />
-        <input type="url" id="newMediaUrlInput" class="dark-input" placeholder="https://... (.m3u8 / .mp4 / .mp3 / קישור)" style="margin-bottom:8px;" />
+        <input type="url" id="newMediaUrlInput" class="dark-input" placeholder="https://... (.mp4 / .mp3 / .m3u8)" style="margin-bottom:8px;" />
         <div style="display:flex;gap:8px;">
           <select id="newMediaModeSelect" class="dark-input" style="flex:1;">
             <option value="video">סרט / סרטון (MP4)</option>
@@ -459,16 +464,6 @@
           <button class="danger-btn" id="clearSearchHistAllBtn" type="button" style="flex:1;">מחק היסטוריית חיפושים</button>
           <button class="danger-btn" id="clearWatchHistBtn" type="button" style="flex:1;">אפס היסטוריית צפייה</button>
         </div>
-      </div>
-
-      <div class="panel-card">
-        <strong style="display:block;margin-bottom:6px;">הגדרות שרת ומפתחות API</strong>
-        <input type="url" id="baseApiUrlInput" class="dark-input" placeholder="BASE_MEDIA_API_URL (לדוגמה: http://localhost:3000)" style="margin-bottom:8px;" />
-        <input type="text" id="tmdbKeyInput" class="dark-input" placeholder="TMDB API Key" style="margin-bottom:8px;" />
-        <input type="text" id="pexelsKeyInput" class="dark-input" placeholder="Pexels API Key" style="margin-bottom:8px;" />
-        <input type="text" id="pixabayKeyInput" class="dark-input" placeholder="Pixabay API Key" style="margin-bottom:8px;" />
-        <input type="text" id="jamendoKeyInput" class="dark-input" placeholder="Jamendo Client ID (אודיו)" style="margin-bottom:8px;" />
-        <button class="cyan-btn" id="saveSettingsBtn" type="button" style="width:100%;">שמור הגדרות</button>
       </div>
 
       <div class="panel-card">
@@ -534,7 +529,7 @@
       <span class="nav-ico-wrap">⬇<span class="nav-badge" id="navDlBadge" style="display:none;">0</span></span>
       <span>הורדות</span>
     </button>
-    <button class="nav-item" data-tab="archive" type="button"><span>📦</span><span>ארכיון/ניהול</span></button>
+    <button class="nav-item" data-tab="archive" type="button"><span>📦</span><span>העלה/ארכיון</span></button>
   </nav>
 
   <div class="toast" id="toast"></div>
@@ -544,7 +539,7 @@
       "use strict";
 
       /* =========================================================
-       * 1. UTILITIES
+       * 1. UTILITIES & SAFE JSONP FOR ITUNES NO-KEY API
        * ========================================================= */
       function escapeHtml(s) {
         return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -577,7 +572,7 @@
         t.textContent = msg;
         t.classList.add("show");
         clearTimeout(t._t);
-        t._t = setTimeout(() => t.classList.remove("show"), 3000);
+        t._t = setTimeout(() => t.classList.remove("show"), 3200);
       }
 
       async function fetchWithTimeout(url, opts = {}, ms = 8500) {
@@ -585,6 +580,23 @@
         const timer = setTimeout(() => ctrl.abort(), ms);
         try { return await fetch(url, { ...opts, signal: ctrl.signal }); }
         finally { clearTimeout(timer); }
+      }
+
+      function fetchJsonp(url, ms = 7000) {
+        return new Promise((resolve, reject) => {
+          const cbName = `__ya_cb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+          const script = document.createElement("script");
+          const cleanup = () => {
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          };
+          const timer = setTimeout(() => { cleanup(); reject(new Error("JSONP timeout")); }, ms);
+          window[cbName] = (data) => { cleanup(); resolve(data); };
+          script.onerror = () => { cleanup(); reject(new Error("JSONP failed")); };
+          script.src = `${url}${url.includes("?") ? "&" : "?"}callback=${cbName}`;
+          document.head.appendChild(script);
+        });
       }
 
       if (window.visualViewport) {
@@ -600,13 +612,13 @@
       }
 
       /* =========================================================
-       * 2. INDEXEDDB (Uploaded & Downloaded Offline Items + Resume)
+       * 2. INDEXEDDB (Local Uploads & Downloaded Files + Resume)
        * ========================================================= */
       let idb = null;
       function openDB() {
         return new Promise((resolve) => {
           if (!("indexedDB" in window)) return resolve(null);
-          const req = indexedDB.open("yaniv_archive_clean_v1", 1);
+          const req = indexedDB.open("yaniv_archive_nokey_v1", 1);
           req.onupgradeneeded = () => {
             const d = req.result;
             if (!d.objectStoreNames.contains("files")) d.createObjectStore("files", { keyPath: "id" });
@@ -659,14 +671,7 @@
         pinnedItems: JSON.parse(localStorage.getItem("ya_pins") || "[]"),
         downloads: new Map(),
         activeItem: null,
-        navStack: [{ tab: "home", query: "", mode: "all" }],
-        settings: {
-          baseApiUrl: localStorage.getItem("ya_base_api_url") || "",
-          tmdbKey: localStorage.getItem("ya_tmdb_key") || "",
-          pexelsKey: localStorage.getItem("ya_pexels_key") || "",
-          pixabayKey: localStorage.getItem("ya_pixabay_key") || "",
-          jamendoKey: localStorage.getItem("ya_jamendo_key") || ""
-        }
+        navStack: [{ tab: "home", query: "", mode: "all" }]
       };
 
       try { window.history.replaceState({ idx: 0 }, ""); } catch (_) {}
@@ -719,7 +724,11 @@
       });
 
       document.querySelectorAll(".nav-item").forEach((b) => b.addEventListener("click", () => navigateTo(b.dataset.tab, true)));
-      document.getElementById("topQuickUploadBtn").addEventListener("click", () => navigateTo("archive", true));
+      document.getElementById("topUploadShortcutBtn").addEventListener("click", () => navigateTo("archive", true));
+      document.getElementById("acUploadShortcutBtn").addEventListener("click", () => {
+        document.getElementById("autocompleteDropdown").classList.remove("open");
+        navigateTo("archive", true);
+      });
       document.getElementById("topDownloadsBtn").addEventListener("click", () => navigateTo("downloads", true));
       document.getElementById("playerUploadBtn").addEventListener("click", () => navigateTo("archive", true));
 
@@ -759,8 +768,7 @@
         `;
       }
 
-      let hbTimer = null;
-      let isSeeking = false;
+      let hbTimer = null, isSeeking = false;
       function stopHeartbeat() { if (hbTimer) clearInterval(hbTimer); hbTimer = null; }
       function startHeartbeat(item, el) {
         stopHeartbeat();
@@ -775,7 +783,7 @@
       }
 
       /* =========================================================
-       * 5. MEDIA SEARCH SERVICE (No Default Content, Exact Query Match)
+       * 5. ZERO-KEY PUBLIC OPEN APIS (Internet Archive, iTunes, Audius, Wikimedia)
        * ========================================================= */
       function sortNewestFirst(list) {
         return [...list].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -784,8 +792,7 @@
       function detectMediaLinkType(url) {
         const clean = (url || "").split("?")[0].toLowerCase();
         if (clean.endsWith(".m3u8") || clean.endsWith(".mpd")) return "hls";
-        if (clean.endsWith(".mp4") || clean.endsWith(".mp3") || clean.endsWith(".m4a")) return "direct";
-        return "proxy";
+        return "direct";
       }
 
       function buildCleanFilename(item, format) {
@@ -803,11 +810,120 @@
         document.getElementById("searchSpinner").classList.toggle("active", active);
       }
 
+      async function searchInternetArchive(q, mode, page) {
+        const iaType = mode === "song" ? "mediatype:audio" : mode === "video" ? "mediatype:movies" : "mediatype:(movies OR audio)";
+        const iaQ = `(title:(${q}) OR creator:(${q}) OR (${q})) AND ${iaType}`;
+        const url = `https://archive.org/advancedsearch.php?q=${encodeURIComponent(iaQ)}&fl[]=identifier,title,creator,mediatype,publicdate,addeddate&sort[]=publicdate+desc&rows=18&page=${page}&output=json`;
+        const res = await fetchWithTimeout(url, {}, 8500);
+        if (!res.ok) return { items: [], count: 0 };
+        const d = await res.json();
+        const docs = d?.response?.docs || [];
+        return {
+          count: docs.length,
+          items: docs.map((doc) => {
+            const isAudio = doc.mediatype === "audio";
+            const title = String(doc.title || doc.identifier);
+            const artist = Array.isArray(doc.creator) ? String(doc.creator[0]) : String(doc.creator || "Internet Archive");
+            const dateVal = doc.publicdate || doc.addeddate;
+            return {
+              id: `ia-${doc.identifier}`,
+              iaIdentifier: String(doc.identifier),
+              mode: isAudio ? "song" : "video",
+              format: isAudio ? "mp3" : "mp4",
+              mediaKind: "direct",
+              title,
+              artist,
+              songTitle: isAudio ? title : "",
+              year: dateVal ? String(dateVal).slice(0, 4) : "",
+              sourceName: "Internet Archive",
+              createdAt: dateVal ? Date.parse(String(dateVal)) || Date.now() : Date.now(),
+              thumb: `https://archive.org/services/img/${encodeURIComponent(String(doc.identifier))}`
+            };
+          })
+        };
+      }
+
+      async function searchItunesSongs(q, page) {
+        const limit = 15;
+        const offset = (page - 1) * limit;
+        const data = await fetchJsonp(
+          `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&limit=${limit}&offset=${offset}`
+        );
+        return (data?.results || [])
+          .filter((tr) => tr.previewUrl)
+          .map((tr) => ({
+            id: `itunes-${tr.trackId}`,
+            mode: "song",
+            format: "mp3",
+            mediaKind: "direct",
+            title: `${tr.artistName} - ${tr.trackName}`,
+            artist: tr.artistName,
+            songTitle: tr.trackName,
+            year: tr.releaseDate ? String(tr.releaseDate).slice(0, 4) : "",
+            sourceName: "iTunes Music",
+            createdAt: tr.releaseDate ? Date.parse(tr.releaseDate) || Date.now() : Date.now(),
+            thumb: (tr.artworkUrl100 || "").replace("100x100bb", "300x300bb"),
+            streamUrl: tr.previewUrl,
+            downloadUrl: tr.previewUrl
+          }));
+      }
+
+      async function searchAudiusSongs(q, page) {
+        if (page > 1) return [];
+        const res = await fetchWithTimeout(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(q)}`, {}, 7000);
+        if (!res.ok) return [];
+        const d = await res.json();
+        return (d?.data || [])
+          .filter((tr) => tr.is_streamable !== false && tr.id)
+          .slice(0, 15)
+          .map((tr) => ({
+            id: `audius-${tr.id}`,
+            mode: "song",
+            format: "mp3",
+            mediaKind: "direct",
+            title: `${tr.user?.name || "Artist"} - ${tr.title}`,
+            artist: tr.user?.name || "Audius",
+            songTitle: tr.title,
+            year: tr.release_date ? String(tr.release_date).slice(0, 4) : "",
+            sourceName: "Audius Full Audio",
+            createdAt: tr.release_date ? Date.parse(tr.release_date) || Date.now() : Date.now(),
+            thumb: tr.artwork?.["480x480"] || tr.artwork?.["150x150"] || "",
+            streamUrl: `https://api.audius.co/v1/tracks/${encodeURIComponent(tr.id)}/stream`,
+            downloadUrl: `https://api.audius.co/v1/tracks/${encodeURIComponent(tr.id)}/stream`
+          }));
+      }
+
+      async function searchWikimediaVideos(q, page) {
+        const offset = (page - 1) * 10;
+        const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q + " filetype:video")}&gsrlimit=10&gsroffset=${offset}&prop=videoinfo&viprop=url|mime|timestamp&format=json&origin=*`;
+        const res = await fetchWithTimeout(url, {}, 7000);
+        if (!res.ok) return [];
+        const d = await res.json();
+        const pages = Object.values(d?.query?.pages || {});
+        return pages
+          .filter((p) => p.videoinfo?.[0]?.url)
+          .map((p) => {
+            const vi = p.videoinfo[0];
+            return {
+              id: `wm-${p.pageid}`,
+              mode: "video",
+              format: "mp4",
+              mediaKind: "direct",
+              title: String(p.title || "").replace(/^File:/i, "").replace(/\.\w+$/, ""),
+              artist: "Wikimedia Commons",
+              sourceName: "Wikimedia Open Video",
+              createdAt: vi.timestamp ? Date.parse(vi.timestamp) || Date.now() : Date.now(),
+              thumb: "",
+              streamUrl: vi.url,
+              downloadUrl: vi.url
+            };
+          });
+      }
+
       async function searchMediaPage({ query, mode, page = 1, append = false }) {
         const q = query.trim();
         const locals = [...state.localMap.values()];
 
-        // If query is empty: show ONLY user's own uploaded/saved items (NO default movies/songs!)
         if (!q) {
           state.items = sortNewestFirst(locals);
           state.hasMore = false;
@@ -817,151 +933,25 @@
 
         const prevScrollY = window.scrollY;
         setSearchSpinners(true);
-        const results = [];
-        const baseUrl = state.settings.baseApiUrl.trim().replace(/\/$/, "");
 
-        // 1. Backend /api/search (if configured)
-        const backendTask = baseUrl
-          ? fetchWithTimeout(`${baseUrl}/api/search?q=${encodeURIComponent(q)}&mode=${mode}&cursor=${page}&sort=date_desc`, {}, 6000)
-              .then((r) => r.ok ? r.json() : { items: [] })
-              .then((d) => (d.items || []).map((it) => ({ ...it, matchedQuery: q })))
-              .catch(() => [])
-          : Promise.resolve([]);
+        const [iaRes, itunesList, audiusList, wmList] = await Promise.all([
+          searchInternetArchive(q, mode, page).catch(() => ({ items: [], count: 0 })),
+          mode !== "video" ? searchItunesSongs(q, page).catch(() => []) : Promise.resolve([]),
+          mode !== "video" ? searchAudiusSongs(q, page).catch(() => []) : Promise.resolve([]),
+          mode !== "song" ? searchWikimediaVideos(q, page).catch(() => []) : Promise.resolve([])
+        ]);
 
-        // 2. Internet Archive exact & broad search (newest -> oldest)
-        const iaType = mode === "song" ? "mediatype:audio" : mode === "video" ? "mediatype:movies" : "mediatype:(movies OR audio)";
-        const iaQ = `(title:(${q}) OR creator:(${q}) OR (${q})) AND ${iaType}`;
-        let iaCount = 0;
-        const iaTask = fetchWithTimeout(
-          `https://archive.org/advancedsearch.php?q=${encodeURIComponent(iaQ)}&fl[]=identifier,title,creator,mediatype,publicdate,addeddate&sort[]=publicdate+desc&rows=20&page=${page}&output=json`,
-          {}, 8500
-        )
-          .then(async (r) => {
-            if (!r.ok) return [];
-            const d = await r.json();
-            const docs = d?.response?.docs || [];
-            iaCount = docs.length;
-            return docs.map((doc) => {
-              const isAudio = doc.mediatype === "audio";
-              const title = String(doc.title || doc.identifier);
-              const artist = Array.isArray(doc.creator) ? String(doc.creator[0]) : String(doc.creator || "Internet Archive");
-              const dateVal = doc.publicdate || doc.addeddate;
-              return {
-                id: `ia-${doc.identifier}`,
-                iaIdentifier: String(doc.identifier),
-                mode: isAudio ? "song" : "video",
-                format: isAudio ? "mp3" : "mp4",
-                mediaKind: "direct",
-                title,
-                artist,
-                songTitle: isAudio ? title : "",
-                year: dateVal ? String(dateVal).slice(0, 4) : "",
-                sourceName: "Internet Archive",
-                createdAt: dateVal ? Date.parse(String(dateVal)) || Date.now() : Date.now(),
-                thumb: `https://archive.org/services/img/${encodeURIComponent(String(doc.identifier))}`,
-                matchedQuery: q
-              };
-            });
-          })
-          .catch(() => []);
-
-        // 3. TMDB (when key provided)
-        let tmdbHasMore = false;
-        const tmdbTask = state.settings.tmdbKey.trim() && mode !== "song"
-          ? fetchWithTimeout(
-              `https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(state.settings.tmdbKey.trim())}&language=he-IL&query=${encodeURIComponent(q)}&page=${page}`,
-              {}, 6000
-            )
-              .then(async (r) => {
-                if (!r.ok) return [];
-                const d = await r.json();
-                tmdbHasMore = page < (d.total_pages || 1);
-                return (d.results || []).map((m) => ({
-                  id: `tmdb-${m.id}`,
-                  tmdbId: m.id,
-                  mode: "video",
-                  format: "tmdb",
-                  mediaKind: "metadata",
-                  title: m.title || m.original_title,
-                  year: String(m.release_date || "").slice(0, 4),
-                  sourceName: "TMDB",
-                  createdAt: m.release_date ? Date.parse(String(m.release_date)) || Date.now() : Date.now(),
-                  thumb: m.poster_path ? `https://image.tmdb.org/t/p/w500${m.poster_path}` : "",
-                  matchedQuery: q
-                }));
-              })
-              .catch(() => [])
-          : Promise.resolve([]);
-
-        // 4. Pexels & Pixabay (both queried so nothing is missed)
-        const pexelsTask = state.settings.pexelsKey.trim() && mode !== "song"
-          ? fetchWithTimeout(`https://api.pexels.com/videos/search?query=${encodeURIComponent(q)}&per_page=10&page=${page}`, {
-              headers: { Authorization: state.settings.pexelsKey.trim() }
-            }, 6000)
-              .then(async (r) => {
-                if (!r.ok) return [];
-                const d = await r.json();
-                return (d.videos || []).map((v) => {
-                  const f = (v.video_files || []).find((x) => x.quality === "hd" && x.file_type === "video/mp4") || v.video_files?.[0];
-                  return {
-                    id: `px-${v.id}`, mode: "video", format: "mp4", mediaKind: "direct",
-                    title: `${q} — ${v.user?.name || v.id}`, sourceName: "Pexels",
-                    createdAt: Date.now(), thumb: v.image || "",
-                    streamUrl: f?.link || "", downloadUrl: f?.link || "", matchedQuery: q
-                  };
-                }).filter((x) => x.streamUrl);
-              })
-              .catch(() => [])
-          : Promise.resolve([]);
-
-        const pixabayTask = state.settings.pixabayKey.trim() && mode !== "song"
-          ? fetchWithTimeout(`https://pixabay.com/api/videos/?key=${encodeURIComponent(state.settings.pixabayKey.trim())}&q=${encodeURIComponent(q)}&per_page=10&page=${page}`, {}, 6000)
-              .then(async (r) => {
-                if (!r.ok) return [];
-                const d = await r.json();
-                return (d.hits || []).map((h) => ({
-                  id: `pb-${h.id}`, mode: "video", format: "mp4", mediaKind: "direct",
-                  title: h.tags || q, sourceName: "Pixabay",
-                  createdAt: Date.now(), thumb: h.videos?.medium?.thumbnail || "",
-                  streamUrl: h.videos?.medium?.url || h.videos?.small?.url || "",
-                  downloadUrl: h.videos?.medium?.url || h.videos?.small?.url || "",
-                  matchedQuery: q
-                })).filter((x) => x.streamUrl);
-              })
-              .catch(() => [])
-          : Promise.resolve([]);
-
-        // 5. Jamendo Audio (when key provided)
-        const jamTask = state.settings.jamendoKey.trim() && mode !== "video"
-          ? fetchWithTimeout(`https://api.jamendo.com/v3.0/tracks/?client_id=${encodeURIComponent(state.settings.jamendoKey.trim())}&format=json&limit=15&offset=${(page - 1) * 15}&search=${encodeURIComponent(q)}`, {}, 6000)
-              .then(async (r) => {
-                if (!r.ok) return [];
-                const d = await r.json();
-                return (d.results || []).map((tr) => ({
-                  id: `jam-${tr.id}`, mode: "song", format: "mp3", mediaKind: "direct",
-                  title: tr.name, artist: tr.artist_name || "Jamendo", songTitle: tr.name,
-                  sourceName: "Jamendo", createdAt: tr.releasedate ? Date.parse(tr.releasedate) || Date.now() : Date.now(),
-                  thumb: tr.image || "", streamUrl: tr.audio || "", downloadUrl: tr.audiodownload || tr.audio || "", matchedQuery: q
-                }));
-              })
-              .catch(() => [])
-          : Promise.resolve([]);
-
-        const [bk, ia, tm, px, pb, jm] = await Promise.all([backendTask, iaTask, tmdbTask, pexelsTask, pixabayTask, jamTask]);
-        results.push(...bk, ...tm, ...px, ...pb, ...ia, ...jm);
-
-        // Match local items accurately too
         const qLower = q.toLowerCase();
         const matchingLocals = locals.filter((it) => `${it.title} ${it.artist || ""} ${it.songTitle || ""} ${it.year || ""}`.toLowerCase().includes(qLower));
 
         const map = new Map(append ? state.items.map((x) => [x.id, x]) : []);
-        for (const it of [...matchingLocals, ...results]) {
+        for (const it of [...matchingLocals, ...iaRes.items, ...audiusList, ...itunesList, ...wmList]) {
           if (!map.has(it.id)) map.set(it.id, it);
         }
 
         state.items = sortNewestFirst([...map.values()]);
         state.page = page;
-        state.hasMore = iaCount >= 20 || tmdbHasMore || px.length >= 10 || pb.length >= 10 || jm.length >= 15;
+        state.hasMore = iaRes.count >= 18 || itunesList.length >= 15 || wmList.length >= 10;
 
         setSearchSpinners(false);
         renderFeeds();
@@ -969,7 +959,7 @@
       }
 
       /* =========================================================
-       * 6. SEARCH INPUT, 250ms DEBOUNCE, AUTOCOMPLETE & HISTORY CLEAR
+       * 6. 250ms DEBOUNCE, AUTOCOMPLETE & HISTORY CLEAR
        * ========================================================= */
       const searchInput = document.getElementById("searchInput");
       const acDrop = document.getElementById("autocompleteDropdown");
@@ -989,14 +979,24 @@
         showToast("היסטוריית החיפושים נמחקה");
       }
 
-      function renderAutocomplete() {
+      function renderAutocomplete(liveSuggestions = []) {
         const q = searchInput.value.trim().toLowerCase();
-        const hist = getHistory().filter((h) => !q || h.toLowerCase().includes(q)).slice(0, 5);
-        const matches = state.items.filter((it) => !q || `${it.title} ${it.artist || ""}`.toLowerCase().includes(q)).slice(0, 5);
+        const hist = getHistory().filter((h) => !q || h.toLowerCase().includes(q)).slice(0, 4);
+        const combined = [...state.items, ...liveSuggestions];
+        const seen = new Set();
+        const picks = [];
+        for (const it of combined) {
+          if (picks.length >= 6) break;
+          const label = it.title || "";
+          if (!seen.has(label.toLowerCase()) && (!q || `${label} ${it.artist || ""}`.toLowerCase().includes(q))) {
+            seen.add(label.toLowerCase());
+            picks.push(it);
+          }
+        }
 
         const html = [
           ...hist.map((h) => `<div class="ac-row" data-hist="${escapeHtml(h)}"><span>🕒 ${escapeHtml(h)}</span><span style="color:var(--muted);font-size:11px;">היסטוריה</span></div>`),
-          ...matches.map((m) => `<div class="ac-row" data-pick="${escapeHtml(m.id)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(m.artist ? `${m.artist} - ${m.title}` : m.title)}</span><span style="color:var(--cyan);font-size:11px;">${escapeHtml(m.format.toUpperCase())}</span></div>`)
+          ...picks.map((m) => `<div class="ac-row" data-pick="${escapeHtml(m.id)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(m.title)}</span><span style="color:var(--cyan);font-size:11px;">${escapeHtml(m.format.toUpperCase())}</span></div>`)
         ].join("");
 
         document.getElementById("autocompleteItems").innerHTML = html || `<div class="ac-row" style="color:var(--muted);">הקלד שם שיר, אמן או סרט ולחץ ↵</div>`;
@@ -1011,17 +1011,34 @@
         searchMediaPage({ query: state.query, mode: state.mode, page: 1, append: false });
       }
 
-      searchInput.addEventListener("focus", renderAutocomplete);
+      searchInput.addEventListener("focus", () => renderAutocomplete());
       searchInput.addEventListener("input", () => {
         state.query = searchInput.value;
         clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-          renderAutocomplete();
-          if (!state.query.trim()) {
+        debounceTimer = setTimeout(async () => {
+          const val = state.query.trim();
+          if (!val) {
+            renderAutocomplete();
             searchMediaPage({ query: "", mode: state.mode, page: 1, append: false });
+            return;
+          }
+          renderAutocomplete();
+          if (val.length >= 2) {
+            const [quickIa, quickItunes] = await Promise.all([
+              searchInternetArchive(val, state.mode, 1).then((r) => r.items).catch(() => []),
+              state.mode !== "video" ? searchItunesSongs(val, 1).catch(() => []) : Promise.resolve([])
+            ]);
+            if (document.activeElement === searchInput) {
+              // Merge quick autocomplete picks into state.items for instant playback on tap
+              const map = new Map(state.items.map((x) => [x.id, x]));
+              for (const x of [...quickIa, ...quickItunes]) if (!map.has(x.id)) map.set(x.id, x);
+              state.items = sortNewestFirst([...map.values()]);
+              renderAutocomplete([...quickIa, ...quickItunes]);
+            }
           }
         }, 250);
       });
+
       searchInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") { e.preventDefault(); triggerSearch(searchInput.value); }
       });
@@ -1082,8 +1099,6 @@
       const videoEl = document.getElementById("videoPlayer");
       const audioEl = document.getElementById("audioPlayer");
       const stageBox = document.getElementById("mediaStageBox");
-      const trailerBox = document.getElementById("trailerBox");
-      const trailerFrame = document.getElementById("trailerFrame");
       const spinner = document.getElementById("playerSpinner");
       const seekTrack = document.getElementById("seekbarTrack");
       const seekBuf = document.getElementById("seekbarBuffer");
@@ -1150,25 +1165,22 @@
           const r = await fetchWithTimeout(`https://archive.org/metadata/${encodeURIComponent(item.iaIdentifier)}`);
           const meta = await r.json();
           const wantAudio = item.mode === "song";
-          const f = (meta.files || []).find((x) => wantAudio ? (x.name || "").endsWith(".mp3") : ((x.name || "").endsWith(".mp4") || (x.name || "").endsWith(".m4v")));
-          if (!f) throw new Error("לא נמצא קובץ הזרמה פתוח");
+          const f = (meta.files || []).find((x) => {
+            const n = (x.name || "").toLowerCase();
+            return wantAudio ? n.endsWith(".mp3") : (n.endsWith(".mp4") || n.endsWith(".m4v") || n.endsWith(".webm"));
+          });
+          if (!f) throw new Error("לא נמצא קובץ הזרמה ישיר בפריט זה");
           item.streamUrl = `https://archive.org/download/${encodeURIComponent(item.iaIdentifier)}/${encodeURI(f.name)}`;
           item.downloadUrl = item.streamUrl;
         }
-        const raw = item.streamUrl || item.downloadUrl || "";
-        const base = state.settings.baseApiUrl.trim().replace(/\/$/, "");
-        if (item.requiresProxy && base && !raw.startsWith(base)) {
-          return `${base}/api/stream?url=${encodeURIComponent(raw)}`;
-        }
-        return raw;
+        return item.streamUrl || item.downloadUrl || "";
       }
 
       async function loadToPlayer(item, autoPlay = true) {
         state.activeItem = item;
         document.getElementById("featuredTitle").textContent = item.title;
         document.getElementById("featuredSubtitle").textContent = `${item.artist || item.sourceName}${item.year ? ` • ${item.year}` : ""}`;
-        document.getElementById("featuredKindBadge").textContent =
-          item.mediaKind === "hls" ? "HLS (.m3u8)" : (item.mediaKind === "metadata" ? "TMDB" : item.format.toUpperCase());
+        document.getElementById("featuredKindBadge").textContent = item.mediaKind === "hls" ? "HLS (.m3u8)" : item.format.toUpperCase();
         document.getElementById("featuredPoster").innerHTML = `${item.mode === "song" ? "🎵" : "🎬"}${item.thumb ? `<img src="${escapeHtml(item.thumb)}" alt="" onerror="this.remove()">` : ""}`;
         document.getElementById("pinStateLabel").textContent = state.pinnedItems.some((p) => p.id === item.id) ? "שמור בארכיון ✓" : "שמירה מהירה";
 
@@ -1176,29 +1188,13 @@
         navigateTo("home", false);
         stopHeartbeat();
         videoEl.pause(); audioEl.pause();
-        trailerFrame.src = ""; trailerBox.classList.remove("active");
-
-        if (item.format === "tmdb") {
-          stageBox.style.display = "none";
-          const ep = `https://api.themoviedb.org/3/movie/${item.tmdbId}/videos?api_key=${encodeURIComponent(state.settings.tmdbKey)}&language=en-US`;
-          try {
-            const d = await (await fetchWithTimeout(ep)).json();
-            const yt = (d.results || []).find((v) => v.site === "YouTube");
-            if (yt) {
-              trailerBox.classList.add("active");
-              trailerFrame.src = `https://www.youtube.com/embed/${yt.key}?rel=0`;
-              document.getElementById("playerStatusPill").textContent = "טריילר TMDB";
-            } else showToast("לא נמצא טריילר ב-TMDB");
-          } catch (_) { showToast("שגיאה בטעינת טריילר"); }
-          return;
-        }
 
         document.getElementById("playerStatusPill").textContent = "טוען...";
         try {
           if (activeObjUrl) { URL.revokeObjectURL(activeObjUrl); activeObjUrl = null; }
           const localRec = state.localMap.get(item.id) || state.localMap.get(`${item.id}_${item.mode === "song" ? "mp3" : "mp4"}`);
           const url = localRec?.blob ? (activeObjUrl = URL.createObjectURL(localRec.blob)) : await resolveStream(item);
-          if (!url) throw new Error("חסר מקור");
+          if (!url) throw new Error("קישור זה אינו מאפשר הזרמה ישירה מהדפדפן");
           const resumeAt = await getResumePos(item.id);
 
           if (item.mode === "song") {
@@ -1287,7 +1283,7 @@
       document.getElementById("subPlusBtn").addEventListener("click", () => { subOffset = +(subOffset + 0.5).toFixed(1); attachSub(); });
 
       /* =========================================================
-       * 8. FAST DOWNLOADS (1-100% + Inline Player Bar + MP3/MP4)
+       * 8. FAST DOWNLOADS (1-100% + Inline Bar + Direct Save)
        * ========================================================= */
       function renderDownloads() {
         const list = [...state.downloads.values()];
@@ -1326,7 +1322,6 @@
       }
 
       async function triggerDownload(item, format) {
-        if (item.format === "tmdb") return showToast("לפריט TMDB יש טריילר ומטא-דאטה בלבד");
         const filename = buildCleanFilename(item, format);
         const jobId = `${item.id}_${format}`;
         const job = state.downloads.get(jobId) || {
@@ -1339,11 +1334,8 @@
         showToast(`מוריד: ${filename}`);
 
         try {
-          const streamUrl = await resolveStream(item);
-          const base = state.settings.baseApiUrl.trim().replace(/\/$/, "");
-          const targetUrl = (item.requiresProxy || detectMediaLinkType(streamUrl) === "hls") && base
-            ? `${base}/api/download?url=${encodeURIComponent(streamUrl)}&format=${format}&quality=${encodeURIComponent(state.selectedQuality)}&filename=${encodeURIComponent(filename)}`
-            : streamUrl;
+          const targetUrl = await resolveStream(item);
+          if (!targetUrl) throw new Error("אין קישור הורדה זמין");
 
           const headers = job.received > 0 ? { Range: `bytes=${job.received}-` } : {};
           const res = await fetch(targetUrl, { headers, signal: job.controller.signal });
@@ -1359,7 +1351,7 @@
             job.chunks.push(value);
             job.received += value.byteLength;
             const now = Date.now();
-            if (now - lastT >= 300) {
+            if (now - lastT >= 350) {
               const bps = ((job.received - lastB) / (now - lastT)) * 1000;
               speed = bps >= 1048576 ? `${(bps / 1048576).toFixed(1)} MB/s` : `${Math.round(bps / 1024)} KB/s`;
               lastT = now; lastB = job.received;
@@ -1386,8 +1378,22 @@
           job.percent = 100; job.status = "done"; job.statusText = "✓ הורד בהצלחה";
           renderDownloads();
         } catch (err) {
-          job.status = err.name === "AbortError" ? "cancelled" : "error";
-          job.statusText = err.name === "AbortError" ? "מושהה / בוטל" : `שגיאה (${err.message})`;
+          if (err.name === "AbortError") {
+            job.status = "cancelled";
+            job.statusText = "מושהה / בוטל";
+          } else {
+            // Direct link fallback if external server blocks fetch CORS
+            const fallbackUrl = item.downloadUrl || item.streamUrl;
+            if (fallbackUrl) {
+              const a = document.createElement("a");
+              a.href = fallbackUrl; a.download = filename; a.target = "_blank"; a.rel = "noopener";
+              document.body.appendChild(a); a.click(); a.remove();
+              job.percent = 100; job.status = "done"; job.statusText = "✓ נפתח להורדה ישירה";
+            } else {
+              job.status = "error";
+              job.statusText = `שגיאה (${err.message})`;
+            }
+          }
           renderDownloads();
         }
       }
@@ -1522,8 +1528,8 @@
             </div>
             <div class="feed-btns">
               <button class="cyan-btn" data-feed-play="${escapeHtml(it.id)}" type="button">▶ נגן</button>
-              ${it.format !== "tmdb" ? `<button class="dark-btn" data-feed-dl-mp4="${escapeHtml(it.id)}" type="button">⬇ MP4</button>` : ""}
-              ${it.format !== "tmdb" ? `<button class="dark-btn" data-feed-dl-mp3="${escapeHtml(it.id)}" type="button">⬇ MP3</button>` : ""}
+              <button class="dark-btn" data-feed-dl-mp4="${escapeHtml(it.id)}" type="button">⬇ MP4</button>
+              <button class="dark-btn" data-feed-dl-mp3="${escapeHtml(it.id)}" type="button">⬇ MP3</button>
             </div>
           </div>`;
       }
@@ -1535,7 +1541,7 @@
 
         const emptyMsg = state.query
           ? `<div class="panel-card" style="text-align:center;"><p class="muted-p" style="margin:0;">לא נמצאו תוצאות עבור "${escapeHtml(state.query)}".</p></div>`
-          : `<div class="panel-card" style="text-align:center;"><p class="muted-p" style="margin:0;">אין סרטים או שירים בברירת מחדל. חפש למעלה או העלה קובץ דרך ☁.</p></div>`;
+          : `<div class="panel-card" style="text-align:center;"><p class="muted-p" style="margin:0;">הקלד שם שיר, אמן או סרט בשורת החיפוש למעלה — או לחץ על <strong>➕ העלה</strong>.</p></div>`;
 
         const html = filtered.length ? filtered.map(renderCardHtml).join("") : emptyMsg;
         document.getElementById("homeFeedList").innerHTML = html;
@@ -1592,11 +1598,17 @@
         const url = document.getElementById("newMediaUrlInput").value.trim();
         const mode = document.getElementById("newMediaModeSelect").value;
         try { new URL(url); } catch (_) { return showToast("כתובת לא תקינה"); }
+
+        if (/youtube\.com|youtu\.be|tiktok\.com|t\.me|telegram/i.test(url)) {
+          showToast("קישור מרשת חיצונית דורש שרת מתווך — השתמש בחיפוש או בהעלאת קובץ/קישור ישיר");
+          return;
+        }
+
         const kind = detectMediaLinkType(url);
         const item = {
           id: `net-${Date.now()}`, mode, format: kind === "hls" ? "m3u8" : (mode === "song" ? "mp3" : "mp4"),
-          mediaKind: kind, title: title || "קובץ / קישור חדש", sourceName: "העלאה חופשית",
-          createdAt: Date.now(), streamUrl: url, downloadUrl: url, requiresProxy: kind === "proxy"
+          mediaKind: kind, title: title || "קובץ / קישור ישיר", sourceName: "קישור ישיר",
+          createdAt: Date.now(), streamUrl: url, downloadUrl: url
         };
         state.items.unshift(item);
         document.getElementById("newMediaTitleInput").value = "";
@@ -1605,37 +1617,15 @@
         loadToPlayer(item, true);
       });
 
-      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-        state.settings.baseApiUrl = document.getElementById("baseApiUrlInput").value.trim();
-        state.settings.tmdbKey = document.getElementById("tmdbKeyInput").value.trim();
-        state.settings.pexelsKey = document.getElementById("pexelsKeyInput").value.trim();
-        state.settings.pixabayKey = document.getElementById("pixabayKeyInput").value.trim();
-        state.settings.jamendoKey = document.getElementById("jamendoKeyInput").value.trim();
-        try {
-          localStorage.setItem("ya_base_api_url", state.settings.baseApiUrl);
-          localStorage.setItem("ya_tmdb_key", state.settings.tmdbKey);
-          localStorage.setItem("ya_pexels_key", state.settings.pexelsKey);
-          localStorage.setItem("ya_pixabay_key", state.settings.pixabayKey);
-          localStorage.setItem("ya_jamendo_key", state.settings.jamendoKey);
-        } catch (_) {}
-        showToast("ההגדרות נשמרו");
-        if (state.query) searchMediaPage({ query: state.query, mode: state.mode, page: 1, append: false });
-      });
-
       document.querySelectorAll("[data-close]").forEach((b) => {
         b.addEventListener("click", () => document.getElementById(b.dataset.close).classList.remove("open"));
       });
 
       /* =========================================================
-       * 11. BOOTSTRAP (No Default Movies/Songs)
+       * 11. BOOTSTRAP (Zero API Keys, No Default Content)
        * ========================================================= */
       (async () => {
         applyRole();
-        document.getElementById("baseApiUrlInput").value = state.settings.baseApiUrl;
-        document.getElementById("tmdbKeyInput").value = state.settings.tmdbKey;
-        document.getElementById("pexelsKeyInput").value = state.settings.pexelsKey;
-        document.getElementById("pixabayKeyInput").value = state.settings.pixabayKey;
-        document.getElementById("jamendoKeyInput").value = state.settings.jamendoKey;
         await openDB();
         await refreshOfflineList();
         state.items = sortNewestFirst([...state.localMap.values()]);
