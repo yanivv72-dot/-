@@ -1,23 +1,42 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0f1a" />
+  <meta name="theme-color" id="metaThemeColor" content="#0b1120" />
   <title>Yaniv Archive</title>
   <style>
     :root {
-      --bg: #0a0f1a;
-      --surface: #111827;
-      --surface-2: #182235;
-      --border: rgba(148, 163, 184, 0.16);
-      --cyan: #22d3ee;
-      --gold: #f59e0b;
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top, #172542 0%, #0b1120 55%);
+      --surface: #11192c;
+      --surface-2: #19243d;
+      --border: rgba(148, 163, 184, 0.18);
       --text: #f1f5f9;
       --muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-2: #22d3ee;
       --success: #10b981;
+      --gold: #f59e0b;
       --danger: #ef4444;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 40%);
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #0ea5e9;
+      --success: #059669;
+      --gold: #d97706;
+      --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -32,8 +51,8 @@
 
     body {
       margin: 0;
-      padding: 0 0 calc(150px + var(--safe-bottom)) 0;
-      background: radial-gradient(circle at top, #132138 0%, var(--bg) 48%);
+      padding: 0 0 calc(86px + var(--safe-bottom)) 0;
+      background: var(--bg-grad);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Heebo", "Assistant", Arial, sans-serif;
       overscroll-behavior: none;
@@ -41,6 +60,11 @@
       min-height: 100vh;
       overflow-x: clip;
       -webkit-overflow-scrolling: touch;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body.has-audio {
+      padding-bottom: calc(195px + var(--safe-bottom));
     }
 
     button, input, select { font-family: inherit; color: inherit; }
@@ -52,134 +76,144 @@
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 12px 14px;
-      background: rgba(10, 15, 26, 0.95);
-      backdrop-filter: blur(12px);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-    }
-    .brand-text { font-size: 17px; font-weight: 900; letter-spacing: 0.4px; color: var(--gold); }
-    .top-actions { display: flex; gap: 6px; align-items: center; }
-    .top-btn {
-      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
-      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+      box-shadow: var(--shadow);
     }
 
-    .main-wrap { max-width: 680px; margin: 0 auto; padding: 12px 14px 20px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-weight: 900; font-size: 14px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 900; color: var(--gold); letter-spacing: 0.3px; }
+
+    .top-actions { display: flex; gap: 6px; align-items: center; }
+    .pill-btn {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+
+    .main-wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
-    /* Exact Search Bar + "חפש" Button */
+    /* Search Bar & Live Suggestions (Zero History) */
     .search-section { position: relative; margin-bottom: 12px; }
     .search-box {
       display: flex; align-items: center; gap: 6px;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1.5px solid var(--cyan); border-radius: 14px; padding: 6px 8px;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+      background: var(--surface);
+      border: 2px solid var(--accent-2);
+      border-radius: 16px;
+      padding: 6px 8px;
+      box-shadow: var(--shadow);
     }
     .search-box input {
       flex: 1; background: transparent; border: none; outline: none;
-      font-size: 15px; padding: 6px 4px; min-width: 0;
+      font-size: 15px; padding: 7px 6px; min-width: 0;
     }
     .search-go-btn {
-      background: linear-gradient(135deg, var(--cyan), #2563eb);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff; font-weight: 800; font-size: 13px;
-      padding: 8px 14px; border-radius: 10px; flex-shrink: 0;
+      padding: 9px 16px; border-radius: 12px; flex-shrink: 0;
     }
     .clear-x-btn {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08); color: var(--muted);
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--surface-2); color: var(--muted);
       display: grid; place-items: center; font-size: 13px; flex-shrink: 0;
     }
 
     .autocomplete-card {
       position: absolute; top: calc(100% + 6px); right: 0; left: 0; z-index: 45;
-      background: rgba(17, 24, 39, 0.98); border: 1px solid var(--border);
-      border-radius: 14px; overflow: hidden; max-height: 270px; overflow-y: auto;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65); display: none;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; max-height: 260px; overflow-y: auto;
+      box-shadow: var(--shadow); display: none;
     }
     .autocomplete-card.open { display: block; }
-    .ac-header {
-      padding: 8px 14px; font-size: 11px; color: var(--muted);
-      display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);
-    }
     .ac-row {
-      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      padding: 11px 14px; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       font-size: 13px; cursor: pointer;
     }
-    .ac-row:hover { background: rgba(34, 211, 238, 0.08); }
+    .ac-row:last-child { border-bottom: none; }
+    .ac-row:hover { background: var(--surface-2); }
 
     /* Mode Switcher */
-    .mode-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .mode-chip {
-      flex: 1; padding: 8px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      padding: 9px 8px; border-radius: 12px; font-size: 13px; font-weight: 700;
       background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      box-shadow: var(--shadow);
     }
-    .mode-chip.active { border-color: var(--cyan); color: #fff; background: rgba(34, 211, 238, 0.14); }
+    .mode-chip.active {
+      border-color: var(--accent-2); color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
 
     /* Spinners */
     .spinner-box {
       display: none; flex-direction: column; align-items: center; justify-content: center;
-      gap: 8px; padding: 18px; color: var(--cyan); font-size: 13px; font-weight: 600;
+      gap: 8px; padding: 20px; color: var(--accent); font-size: 13px; font-weight: 700;
     }
     .spinner-box.active { display: flex; }
     .spin-ring {
-      width: 30px; height: 30px; border: 3px solid rgba(34, 211, 238, 0.22);
-      border-top-color: var(--cyan); border-radius: 50%; animation: spin 0.75s linear infinite;
+      width: 32px; height: 32px; border: 3px solid rgba(14, 165, 233, 0.22);
+      border-top-color: var(--accent); border-radius: 50%; animation: spin 0.75s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Video Player Card (MP4 - Never Autoplays) */
+    /* Video Player Card (Never Autoplays) */
     .video-player-card {
-      background: linear-gradient(145deg, #162133, #0f1726);
-      border: 1px solid var(--cyan); border-radius: 18px; padding: 14px; margin-bottom: 14px;
-      display: none;
+      background: var(--surface); border: 1.5px solid var(--accent-2);
+      border-radius: 18px; padding: 14px; margin-bottom: 14px;
+      box-shadow: var(--shadow); display: none;
     }
     .video-player-card.open { display: block; }
-    .player-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .player-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .player-title { font-size: 15px; font-weight: 800; margin: 0 0 3px; }
     .player-sub { font-size: 12px; color: var(--muted); }
 
-    .video-stage {
-      position: relative; width: 100%; border-radius: 12px; overflow: hidden; background: #000;
-      min-height: 190px;
-    }
-    .video-stage video { width: 100%; max-height: 280px; display: block; }
+    .video-stage { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: #000; min-height: 200px; }
+    .video-stage video { width: 100%; max-height: 300px; display: block; }
 
     .video-play-overlay {
-      position: absolute; inset: 0; background: rgba(10, 15, 26, 0.48);
+      position: absolute; inset: 0; background: rgba(10, 15, 26, 0.5);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-      z-index: 8; cursor: pointer;
+      color: #fff; z-index: 8; cursor: pointer;
     }
     .video-play-overlay.hidden { display: none; }
     .big-play-btn {
-      width: 60px; height: 60px; border-radius: 50%;
-      background: #fff; color: #0a0f1a; font-size: 22px; font-weight: 900;
-      display: grid; place-items: center; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+      width: 62px; height: 62px; border-radius: 50%;
+      background: #fff; color: #0f172a; font-size: 22px; font-weight: 900;
+      display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .buffer-overlay {
-      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.62);
+      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.65); color: #fff;
       display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
       font-size: 12px; font-weight: 700; pointer-events: none; z-index: 10;
     }
     .buffer-overlay.active { display: flex; }
 
     .seekbar-wrap { margin: 10px 0 6px; user-select: none; }
-    .seekbar-track { position: relative; height: 7px; background: rgba(255, 255, 255, 0.16); border-radius: 999px; cursor: pointer; touch-action: none; }
-    .seekbar-buffer { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: rgba(255, 255, 255, 0.35); border-radius: 999px; }
-    .seekbar-fill { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: var(--cyan); border-radius: 999px; }
-    .seekbar-thumb { position: absolute; top: 50%; left: 0%; width: 15px; height: 15px; border-radius: 50%; background: var(--cyan); transform: translate(-50%, -50%); }
+    .seekbar-track { position: relative; height: 7px; background: rgba(148, 163, 184, 0.25); border-radius: 999px; cursor: pointer; touch-action: none; }
+    .seekbar-buffer { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: rgba(148, 163, 184, 0.45); border-radius: 999px; }
+    .seekbar-fill { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: var(--accent-2); border-radius: 999px; }
+    .seekbar-thumb { position: absolute; top: 50%; left: 0%; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
     .time-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 5px; }
 
-    .player-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .player-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
 
-    /* Dedicated Audio Bar for Songs (MP3 - Never Autoplays) */
+    /* Dedicated Audio Bar for Songs (MP3 — Never Autoplays) */
     .audio-bar {
-      position: fixed; bottom: calc(58px + var(--safe-bottom)); right: 10px; left: 10px;
-      max-width: 660px; margin: 0 auto; z-index: 46;
-      background: rgba(17, 24, 39, 0.98); border: 1.5px solid var(--success);
+      position: fixed; bottom: calc(60px + var(--safe-bottom)); right: 10px; left: 10px;
+      max-width: 700px; margin: 0 auto; z-index: 46;
+      background: var(--surface); border: 2px solid var(--success);
       border-radius: 16px; padding: 10px 12px; display: none;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      box-shadow: var(--shadow);
     }
     .audio-bar.open { display: block; }
     .audio-top { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
@@ -192,52 +226,75 @@
     .audio-title { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .audio-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Feed Cards */
-    .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
-    .feed-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+    /* Cards & Buttons */
+    .panel-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
     }
-    .feed-top { display: flex; gap: 10px; align-items: center; }
-    .feed-thumb { width: 64px; height: 64px; border-radius: 10px; background: var(--surface-2); overflow: hidden; flex-shrink: 0; display: grid; place-items: center; font-size: 24px; }
+    .feed-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; margin-bottom: 10px; box-shadow: var(--shadow);
+    }
+    .feed-top { display: flex; gap: 12px; align-items: center; }
+    .feed-thumb {
+      width: 66px; height: 66px; border-radius: 12px; background: var(--surface-2);
+      overflow: hidden; flex-shrink: 0; display: grid; place-items: center; font-size: 24px;
+    }
     .feed-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .feed-info { flex: 1; min-width: 0; }
-    .feed-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .feed-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .feed-meta { font-size: 11px; color: var(--muted); line-height: 1.45; }
-    .feed-btns { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
-    .feed-btns button { flex: 1 1 82px; }
+    .feed-btns { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .feed-btns button { flex: 1 1 85px; }
 
-    .cyan-btn { background: linear-gradient(135deg, var(--cyan), #2563eb); color: #fff; font-weight: 700; padding: 8px 11px; border-radius: 10px; font-size: 12px; }
-    .green-btn { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; font-weight: 700; padding: 8px 11px; border-radius: 10px; font-size: 12px; }
-    .dark-btn { background: var(--surface-2); border: 1px solid var(--border); padding: 8px 11px; border-radius: 10px; font-size: 12px; font-weight: 600; }
-    .danger-btn { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; }
-    .link-btn { font-size: 12px; color: var(--cyan); font-weight: 600; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-weight: 800; padding: 9px 12px; border-radius: 11px; font-size: 12px;
+    }
+    .btn-green {
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--success); font-weight: 800; padding: 9px 12px; border-radius: 11px; font-size: 12px;
+    }
+    .btn-dark {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 9px 12px; border-radius: 11px; font-size: 12px; font-weight: 700;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
+      color: var(--danger); padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+    }
+    .field {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 12px; font-size: 14px; outline: none;
+    }
+    .field:focus { border-color: var(--accent-2); }
+    .link-btn { font-size: 12px; color: var(--accent); font-weight: 700; }
     .muted-p { font-size: 12px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
 
-    .prog-bar { width: 100%; height: 7px; background: #0a0f1a; border-radius: 999px; overflow: hidden; margin: 6px 0; }
-    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), #3b82f6); transition: width 0.12s linear; }
+    .prog-bar { width: 100%; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.12s linear; }
 
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; right: 0; left: 0; z-index: 50;
-      background: rgba(10, 15, 26, 0.98); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 6px 4px calc(6px + var(--safe-bottom));
+      box-shadow: var(--shadow);
     }
-    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); padding: 4px 0; }
-    .nav-item.active { color: var(--cyan); font-weight: 700; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); padding: 4px 0; }
+    .nav-item.active { color: var(--accent); font-weight: 800; }
     .nav-ico-wrap { position: relative; display: inline-block; }
-    .nav-badge { position: absolute; top: -4px; left: -10px; background: var(--cyan); color: #0a0f1a; font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 999px; }
+    .nav-badge { position: absolute; top: -4px; left: -10px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 999px; }
 
-    /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); z-index: 80; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 80; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
 
     .toast {
       position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
-      background: var(--surface-2); border: 1px solid var(--cyan); color: var(--text);
-      padding: 9px 15px; border-radius: 12px; font-size: 13px; font-weight: 600; z-index: 95; display: none; max-width: 92vw; text-align: center;
+      background: var(--surface); border: 1.5px solid var(--accent-2); color: var(--text);
+      padding: 9px 15px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 95; display: none; max-width: 92vw; text-align: center; box-shadow: var(--shadow);
     }
     .toast.show { display: block; }
   </style>
@@ -245,29 +302,28 @@
 <body>
 
   <header class="top-bar">
-    <div class="brand-text">YANIV ARCHIVE</div>
+    <div class="brand">
+      <div class="brand-badge">YA</div>
+      <div class="brand-title">Yaniv Archive</div>
+    </div>
     <div class="top-actions">
-      <button class="top-btn" id="topLibraryBtn" type="button">📚 הספרייה שלי (<span id="topLibCount">0</span>)</button>
-      <button class="top-btn" id="topDownloadsBtn" type="button">⬇ הורדות</button>
+      <button class="pill-btn" id="themeToggleBtn" type="button">☀ אור</button>
+      <button class="pill-btn" id="topImportBtn" type="button">➕ ייבוא</button>
     </div>
   </header>
 
   <main class="main-wrap">
 
-    <!-- Unified Exact Search Box + "חפש" Button -->
+    <!-- Unified Search Box (Zero History, Live Suggestions, Explicit "חפש" Button) -->
     <section class="search-section" id="searchSection">
       <div class="search-box">
-        <span style="color:var(--cyan);">🔍</span>
-        <input type="search" id="searchInput" placeholder="הזן שם סרט, סרטון או שיר..." autocomplete="off" />
+        <span style="color:var(--accent);">🔍</span>
+        <input type="search" id="searchInput" placeholder="שם סרט, סרטון, זמר או שיר..." autocomplete="off" />
         <button class="clear-x-btn" id="clearSearchBtn" type="button" title="נקה">✕</button>
         <button class="search-go-btn" id="searchBtn" type="button">חפש</button>
       </div>
 
       <div class="autocomplete-card" id="autocompleteDropdown">
-        <div class="ac-header">
-          <span>השלמת חיפוש והיסטוריה</span>
-          <button class="link-btn" id="clearHistoryBtn" type="button">מחק היסטוריה</button>
-        </div>
         <div id="autocompleteItems"></div>
       </div>
     </section>
@@ -275,28 +331,28 @@
     <!-- Mode Filter Pills -->
     <div class="mode-row">
       <button class="mode-chip active" data-mode="all" type="button">הכל</button>
-      <button class="mode-chip" data-mode="video" type="button">🎬 סרטים (MP4)</button>
-      <button class="mode-chip" data-mode="song" type="button">🎵 שירים (MP3)</button>
+      <button class="mode-chip" data-mode="video" type="button">🎬 סרטים (ס/)</button>
+      <button class="mode-chip" data-mode="song" type="button">🎵 שירים (ש/)</button>
     </div>
 
-    <!-- TAB 1: SEARCH & VIDEO PLAYER -->
+    <!-- TAB 1: SEARCH & PLAYER -->
     <section class="tab-view active" id="viewSearch">
 
-      <!-- Video Player Card (Paused by default — NO Autoplay!) -->
+      <!-- Video Player Card (Never Autoplays) -->
       <article class="video-player-card" id="videoPlayerCard">
         <div class="player-head">
           <div style="min-width:0;flex:1;">
             <h2 class="player-title" id="videoTitle">סרטון</h2>
-            <div class="player-sub" id="videoSubtitle">במצב המתנה — לחץ הפעל לניגון</div>
+            <div class="player-sub" id="videoSubtitle">במצב המתנה — לחץ הפעל</div>
           </div>
-          <button class="dark-btn" id="closeVideoBtn" type="button">סגור</button>
+          <button class="btn-dark" id="closeVideoBtn" type="button">סגור</button>
         </div>
 
         <div class="video-stage" id="videoStage">
           <video id="videoElement" playsinline preload="metadata"></video>
           <div class="video-play-overlay" id="videoBigPlayOverlay">
             <button class="big-play-btn" type="button" aria-label="הפעל סרטון">▶</button>
-            <span style="font-size:12px;font-weight:700;">לחץ להפעלה (Autoplay כבוי)</span>
+            <span style="font-size:12px;font-weight:700;">לחץ להפעלה</span>
           </div>
           <div class="buffer-overlay" id="videoSpinner">
             <div class="spin-ring"></div>
@@ -317,59 +373,83 @@
         </div>
 
         <div class="player-controls">
-          <button class="dark-btn" id="videoBack10Btn" type="button">⏪ -10s</button>
-          <button class="cyan-btn" id="videoPlayPauseBtn" type="button">▶ הפעל</button>
-          <button class="dark-btn" id="videoFwd10Btn" type="button">+10s ⏩</button>
-          <button class="dark-btn" id="videoDlMp4Btn" type="button">⬇ הורד MP4</button>
-          <button class="green-btn" id="videoSaveAppBtn" type="button">🔖 שמור באפליקציה</button>
+          <button class="btn-dark" id="videoBack10Btn" type="button">⏪ -10s</button>
+          <button class="btn-primary" id="videoPlayPauseBtn" type="button">▶ הפעל</button>
+          <button class="btn-dark" id="videoFwd10Btn" type="button">+10s ⏩</button>
+          <button class="btn-dark" id="videoFullscreenBtn" type="button">⛶ מסך מלא</button>
+          <button class="btn-dark" id="videoDlMp4Btn" type="button">⬇ הורד לתיקיית ס/</button>
+          <button class="btn-green" id="videoSaveAppBtn" type="button">🔖 שמור באפליקציה</button>
         </div>
       </article>
 
       <!-- Search Spinner -->
       <div class="spinner-box" id="searchSpinner">
         <div class="spin-ring"></div>
-        <span>מחפש תוצאות מדויקות מהחדש לישן...</span>
+        <span>מחפש בכל המנועים החינמיים ללא צנזור...</span>
       </div>
 
       <div id="resultsList"></div>
-      <button class="dark-btn" id="loadMoreBtn" type="button" style="width:100%;padding:12px;display:none;">עוד</button>
+      <button class="btn-dark" id="loadMoreBtn" type="button" style="width:100%;padding:13px;display:none;">עוד</button>
     </section>
 
-    <!-- TAB 2: DOWNLOADS (MP4 & MP3 Progress 1-100%) -->
+    <!-- TAB 2: IMPORT FROM NETWORK & DEVICE -->
+    <section class="tab-view" id="viewImport">
+      <div class="panel-card">
+        <strong style="display:block;margin-bottom:6px;">ייבוא מכל מקום ברשת (יוטיוב / טלגרם / טיקטוק / קישור ישיר)</strong>
+        <p class="muted-p">הדבק כתובת מדיה לייבוא ישיר ללא צנזור (קישורי רשתות חברתיות נפתחים דרך השרת כשזמין; קישורי MP4/MP3/M3U8 ישירים פועלים מידית).</p>
+        <input type="text" id="importTitleInput" class="field" placeholder="שם הסרט או אמן - שיר (אופציונלי)" style="margin-bottom:8px;" />
+        <input type="url" id="importUrlInput" class="field" placeholder="https://... (YouTube / TikTok / Telegram / MP4 / MP3 / M3U8)" style="margin-bottom:8px;" />
+        <div style="display:flex;gap:8px;">
+          <select id="importModeSelect" class="field" style="flex:1;">
+            <option value="video">סרט / סרטון (MP4 ← תיקיית ס/)</option>
+            <option value="song">שיר (MP3 ← תיקיית ש/)</option>
+          </select>
+          <button class="btn-primary" id="submitImportUrlBtn" type="button">ייבא עכשיו</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <strong style="display:block;margin-bottom:6px;">העלאת קבצים מהפלאפון (MP3 / MP4)</strong>
+        <input type="file" id="deviceUploadInput" accept=".mp3,.mp4,.m4a,audio/*,video/*" multiple class="field" />
+        <div id="uploadProgWrap" style="display:none;margin-top:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><span id="uploadProgText">מעלה...</span><strong id="uploadProgPct" style="color:var(--accent);">1%</strong></div>
+          <div class="prog-bar"><div class="prog-fill" id="uploadProgFill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DOWNLOADS TO PHONE (Folders: ש/ for Songs, ס/ for Movies) -->
     <section class="tab-view" id="viewDownloads">
       <div class="panel-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong>הורדות לטלפון (MP4 / MP3 • 1%–100%)</strong>
+          <strong>הורדות לפלאפון (תיקייה ש/ לשירים • ס/ לסרטים)</strong>
           <button class="link-btn" id="clearDoneDlBtn" type="button">נקה שהושלמו</button>
         </div>
         <div id="downloadsListBox"></div>
       </div>
     </section>
 
-    <!-- TAB 3: INTERNAL APP LIBRARY ("שמור באפליקציה") -->
+    <!-- TAB 4: INTERNAL APP LIBRARY ("שמור באפליקציה") -->
     <section class="tab-view" id="viewLibrary">
       <div class="panel-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong>הספרייה הפנימית באפליקציה</strong>
-          <button class="danger-btn" id="clearSearchHistBtn" type="button">מחק היסטוריית חיפוש</button>
-        </div>
-        <p class="muted-p">שירים וסרטונים ששמרת בלחיצה על "שמור באפליקציה" זמינים כאן לניגון מהיר ללא תלות בתיקיית ההורדות של המכשיר.</p>
+        <strong style="display:block;margin-bottom:6px;">הספרייה הפנימית באפליקציה (<span id="libCountLabel">0</span>)</strong>
+        <p class="muted-p">שירים וסרטונים שנשמרו באפליקציה זמינים כאן לניגון מהיר בכל עת ללא תלות בתיקיית ההורדות.</p>
         <div id="internalLibraryList"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- Dedicated Audio Bar for Songs (MP3 — Never Autoplays!) -->
+  <!-- Dedicated Audio Bar for Songs (MP3 — Never Autoplays) -->
   <section class="audio-bar" id="audioBar" aria-label="פס נגינת אודיו">
     <audio id="audioElement" preload="metadata"></audio>
     <div class="audio-top">
       <div class="audio-thumb" id="audioThumb">🎵</div>
       <div class="audio-info">
         <div class="audio-title" id="audioTitle">שם השיר</div>
-        <div class="audio-sub" id="audioSub">במצב המתנה — לחץ הפעל להאזנה</div>
+        <div class="audio-sub" id="audioSub">במצב המתנה — לחץ הפעל</div>
       </div>
-      <button class="dark-btn" id="closeAudioBtn" type="button" style="padding:5px 8px;">✕</button>
+      <button class="btn-dark" id="closeAudioBtn" type="button" style="padding:5px 9px;">✕</button>
     </div>
 
     <div class="seekbar-wrap" dir="ltr" style="margin:6px 0 4px;">
@@ -385,11 +465,11 @@
     </div>
 
     <div class="player-controls" style="margin-top:4px;">
-      <button class="dark-btn" id="audioBack10Btn" type="button">-10s</button>
-      <button class="cyan-btn" id="audioPlayPauseBtn" type="button">▶ הפעל</button>
-      <button class="dark-btn" id="audioFwd10Btn" type="button">+10s</button>
-      <button class="dark-btn" id="audioDlMp3Btn" type="button">⬇ הורד MP3</button>
-      <button class="green-btn" id="audioSaveAppBtn" type="button">🔖 שמור באפליקציה</button>
+      <button class="btn-dark" id="audioBack10Btn" type="button">-10s</button>
+      <button class="btn-primary" id="audioPlayPauseBtn" type="button">▶ הפעל</button>
+      <button class="btn-dark" id="audioFwd10Btn" type="button">+10s</button>
+      <button class="btn-dark" id="audioDlMp3Btn" type="button">⬇ הורד לתיקיית ש/</button>
+      <button class="btn-green" id="audioSaveAppBtn" type="button">🔖 שמור באפליקציה</button>
     </div>
   </section>
 
@@ -399,15 +479,16 @@
       <h3 style="margin:0 0 8px;">יציאה מ-Yaniv Archive</h3>
       <p class="muted-p">האם ברצונך לצאת מהאפליקציה?</p>
       <div style="display:flex;gap:8px;margin-top:12px;">
-        <button class="dark-btn" id="cancelExitBtn" type="button" style="flex:1;">הישאר</button>
-        <button class="cyan-btn" id="confirmExitBtn" type="button" style="flex:1;">צא</button>
+        <button class="btn-dark" id="cancelExitBtn" type="button" style="flex:1;">הישאר</button>
+        <button class="btn-primary" id="confirmExitBtn" type="button" style="flex:1;">צא</button>
       </div>
     </div>
   </div>
 
-  <!-- 3-Tab Fixed Bottom Navigation -->
+  <!-- 4-Tab Fixed Bottom Navigation -->
   <nav class="bottom-nav" id="bottomNav">
-    <button class="nav-item active" data-tab="search" type="button"><span>🔍</span><span>חיפוש וניגון</span></button>
+    <button class="nav-item active" data-tab="search" type="button"><span>🔍</span><span>חיפוש</span></button>
+    <button class="nav-item" data-tab="import" type="button"><span>➕</span><span>ייבוא רשת</span></button>
     <button class="nav-item" data-tab="downloads" type="button">
       <span class="nav-ico-wrap">⬇<span class="nav-badge" id="navDlBadge" style="display:none;">0</span></span>
       <span>הורדות</span>
@@ -422,7 +503,24 @@
       "use strict";
 
       /* =========================================================
-       * 1. UTILITIES
+       * 1. LIGHT / DARK THEME TOGGLE
+       * ========================================================= */
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const metaTheme = document.getElementById("metaThemeColor");
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "light" ? "🌙 חושך" : "☀ אור";
+        if (metaTheme) metaTheme.setAttribute("content", theme === "light" ? "#f1f5f9" : "#0b1120");
+        try { localStorage.setItem("ya_theme", theme); } catch (_) {}
+      }
+      applyTheme(localStorage.getItem("ya_theme") || "dark");
+      themeBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      /* =========================================================
+       * 2. UTILITIES & NO-KEY FETCH HELPERS
        * ========================================================= */
       function escapeHtml(s) {
         return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -430,16 +528,22 @@
 
       function fmtTime(sec) {
         const t = Math.max(0, Math.floor(sec || 0));
-        const h = Math.floor(t / 3600);
-        const m = Math.floor((t % 3600) / 60);
-        const s = t % 60;
+        const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
         return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
       }
 
-      function fmtDate(ts) {
+      function fmtDateRelative(ts) {
         if (!ts) return "";
         const d = new Date(ts);
-        return d.toLocaleDateString("he-IL");
+        const dateStr = d.toLocaleDateString("he-IL");
+        const diff = Math.max(0, Date.now() - ts);
+        const mins = Math.floor(diff / 60000);
+        if (mins < 60) return `לפני ${Math.max(1, mins)} דק׳ • ${dateStr}`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return `לפני ${hrs} שע׳ • ${dateStr}`;
+        const days = Math.floor(hrs / 24);
+        if (days < 14) return `לפני ${days} ימים • ${dateStr}`;
+        return dateStr;
       }
 
       function showToast(msg) {
@@ -459,7 +563,7 @@
 
       function fetchJsonp(url, ms = 7500) {
         return new Promise((resolve, reject) => {
-          const cbName = `__ya_jsonp_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+          const cbName = `__ya_cb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
           const script = document.createElement("script");
           const cleanup = () => {
             clearTimeout(timer);
@@ -479,48 +583,45 @@
           const vv = window.visualViewport;
           const kbH = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
           document.getElementById("bottomNav").style.display = kbH > 120 ? "none" : "grid";
-          const act = document.activeElement;
-          if (kbH > 80 && act && /^(INPUT|TEXTAREA)$/.test(act.tagName)) {
-            setTimeout(() => act.scrollIntoView({ block: "center", behavior: "smooth" }), 50);
-          }
         });
       }
 
       /* =========================================================
-       * 2. INDEXEDDB: INTERNAL APP LIBRARY ("שמור באפליקציה")
+       * 3. INDEXEDDB: INTERNAL APP LIBRARY (ZERO HISTORY!)
        * ========================================================= */
       let idb = null;
       function openDB() {
         return new Promise((resolve) => {
           if (!("indexedDB" in window)) return resolve(null);
-          const req = indexedDB.open("yaniv_archive_internal_v1", 1);
+          const req = indexedDB.open("yaniv_archive_clean_final_v1", 1);
           req.onupgradeneeded = () => {
-            const d = req.result;
-            if (!d.objectStoreNames.contains("library")) d.createObjectStore("library", { keyPath: "id" });
+            if (!req.result.objectStoreNames.contains("library")) {
+              req.result.createObjectStore("library", { keyPath: "id" });
+            }
           };
           req.onsuccess = () => { idb = req.result; resolve(idb); };
           req.onerror = () => resolve(null);
         });
       }
 
-      function dbRun(store, mode, op) {
+      function dbRun(mode, op) {
         return new Promise((resolve) => {
           if (!idb) return resolve(null);
           try {
-            const tx = idb.transaction(store, mode);
-            const req = op(tx.objectStore(store));
+            const tx = idb.transaction("library", mode);
+            const req = op(tx.objectStore("library"));
             req.onsuccess = () => resolve(req.result ?? true);
             req.onerror = () => resolve(null);
           } catch (_) { resolve(null); }
         });
       }
 
-      const dbSaveLibraryItem = (rec) => dbRun("library", "readwrite", (s) => s.put(rec));
-      const dbGetAllLibrary = async () => (await dbRun("library", "readonly", (s) => s.getAll())) || [];
-      const dbDeleteLibraryItem = (id) => dbRun("library", "readwrite", (s) => s.delete(id));
+      const dbSaveLib = (rec) => dbRun("readwrite", (s) => s.put(rec));
+      const dbGetAllLib = async () => (await dbRun("readonly", (s) => s.getAll())) || [];
+      const dbDelLib = (id) => dbRun("readwrite", (s) => s.delete(id));
 
       /* =========================================================
-       * 3. STATE & ANDROID BACK STACK (navStack + popstate)
+       * 4. STATE & ANDROID BACK STACK
        * ========================================================= */
       const state = {
         tab: "search",
@@ -528,23 +629,23 @@
         query: "",
         page: 1,
         hasMore: false,
-        items: [],
+        items: [], // No default movies/songs on startup
         libraryMap: new Map(),
         downloads: new Map(),
         activeVideoItem: null,
         activeAudioItem: null,
-        navStack: [{ tab: "search", query: "" }]
+        navStack: ["search"]
       };
 
       try { window.history.replaceState({ idx: 0 }, ""); } catch (_) {}
 
-      function navigateTo(tab, pushHistory = true) {
+      function navigateTo(tab, push = true) {
         state.tab = tab;
         document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
         document.querySelectorAll(".tab-view").forEach((v) => v.classList.remove("active"));
         document.getElementById(`view${tab[0].toUpperCase() + tab.slice(1)}`).classList.add("active");
-        if (pushHistory) {
-          state.navStack.push({ tab, query: state.query });
+        if (push) {
+          state.navStack.push(tab);
           try { window.history.pushState({ idx: state.navStack.length - 1 }, ""); } catch (_) {}
         }
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -559,8 +660,7 @@
         }
         if (state.navStack.length > 1) {
           state.navStack.pop();
-          const prev = state.navStack[state.navStack.length - 1];
-          navigateTo(prev.tab, false);
+          navigateTo(state.navStack[state.navStack.length - 1], false);
           return;
         }
         document.getElementById("exitModal").classList.add("open");
@@ -574,11 +674,10 @@
       });
 
       document.querySelectorAll(".nav-item").forEach((b) => b.addEventListener("click", () => navigateTo(b.dataset.tab, true)));
-      document.getElementById("topLibraryBtn").addEventListener("click", () => navigateTo("library", true));
-      document.getElementById("topDownloadsBtn").addEventListener("click", () => navigateTo("downloads", true));
+      document.getElementById("topImportBtn").addEventListener("click", () => navigateTo("import", true));
 
       /* =========================================================
-       * 4. SEARCH ENGINE (Exact Match, All Supported Sources, Chronological)
+       * 5. ALL FREE NO-KEY SEARCH ENGINES (FIXED & UNCENSORED)
        * ========================================================= */
       function sortNewestFirst(list) {
         return [...list].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -588,15 +687,14 @@
         const clean = (s) => String(s || "").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ").trim();
         if (format === "mp3") {
           const a = clean(item.artist), s = clean(item.songTitle || item.title);
-          return `${a && s && !s.includes(a) ? `${a} - ${s}` : (s || item.id)}.mp3`;
+          return `${a && s && !s.toLowerCase().includes(a.toLowerCase()) ? `${a} - ${s}` : (s || item.id)}.mp3`;
         }
         return `${clean(item.title) || item.id}.mp4`;
       }
 
-      // Query all open & optional backend sources (YouTube/Telegram/External via /api/search if hosted)
-      async function searchBackendEndpoint(q, mode, page) {
+      async function searchBackendNoKey(q, mode, page) {
         try {
-          const res = await fetchWithTimeout(`/api/search?q=${encodeURIComponent(q)}&mode=${mode}&cursor=${page}&sort=date_desc`, {}, 3500);
+          const res = await fetchWithTimeout(`/api/search?q=${encodeURIComponent(q)}&mode=${mode}&page=${page}`, {}, 4500);
           if (!res.ok) return [];
           const d = await res.json();
           return d.items || [];
@@ -607,8 +705,8 @@
 
       async function searchInternetArchive(q, mode, page) {
         const iaType = mode === "song" ? "mediatype:audio" : mode === "video" ? "mediatype:movies" : "mediatype:(movies OR audio)";
-        const escapedPhrase = q.replace(/"/g, "");
-        const iaQ = `(title:"${escapedPhrase}" OR creator:"${escapedPhrase}" OR (${escapedPhrase})) AND ${iaType}`;
+        const esc = q.replace(/"/g, "");
+        const iaQ = `(title:"${esc}" OR creator:"${esc}" OR (${esc})) AND ${iaType}`;
         const url = `https://archive.org/advancedsearch.php?q=${encodeURIComponent(iaQ)}&fl[]=identifier,title,creator,mediatype,publicdate,addeddate&sort[]=publicdate+desc&rows=20&page=${page}&output=json`;
         const res = await fetchWithTimeout(url, {}, 8500);
         if (!res.ok) return { items: [], count: 0 };
@@ -630,7 +728,7 @@
               artist,
               songTitle: isAudio ? title : "",
               sourceName: "Internet Archive",
-              createdAt: dateVal ? Date.parse(String(dateVal)) || Date.now() : Date.now(),
+              createdAt: dateVal ? Date.parse(String(dateVal)) || 0 : 0,
               thumb: `https://archive.org/services/img/${encodeURIComponent(String(doc.identifier))}`
             };
           })
@@ -638,8 +736,7 @@
       }
 
       async function searchItunesSongs(q, page) {
-        const limit = 15;
-        const offset = (page - 1) * limit;
+        const limit = 15, offset = (page - 1) * limit;
         const data = await fetchJsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&limit=${limit}&offset=${offset}`);
         return (data?.results || [])
           .filter((tr) => tr.previewUrl)
@@ -651,7 +748,7 @@
             artist: tr.artistName,
             songTitle: tr.trackName,
             sourceName: "iTunes Music",
-            createdAt: tr.releaseDate ? Date.parse(tr.releaseDate) || Date.now() : Date.now(),
+            createdAt: tr.releaseDate ? Date.parse(tr.releaseDate) || 0 : 0,
             thumb: (tr.artworkUrl100 || "").replace("100x100bb", "300x300bb"),
             streamUrl: tr.previewUrl,
             downloadUrl: tr.previewUrl
@@ -673,11 +770,32 @@
             title: `${tr.user?.name || "Artist"} - ${tr.title}`,
             artist: tr.user?.name || "Audius",
             songTitle: tr.title,
-            sourceName: "Audius Full Audio",
-            createdAt: tr.release_date ? Date.parse(tr.release_date) || Date.now() : Date.now(),
+            sourceName: "Audius",
+            createdAt: tr.release_date ? Date.parse(tr.release_date) || 0 : 0,
             thumb: tr.artwork?.["480x480"] || tr.artwork?.["150x150"] || "",
             streamUrl: `https://api.audius.co/v1/tracks/${encodeURIComponent(tr.id)}/stream`,
             downloadUrl: `https://api.audius.co/v1/tracks/${encodeURIComponent(tr.id)}/stream`
+          }));
+      }
+
+      async function searchOpenverseAudio(q, page) {
+        const res = await fetchWithTimeout(`https://api.openverse.org/v1/audio/?q=${encodeURIComponent(q)}&page=${page}&page_size=10`, {}, 7000);
+        if (!res.ok) return [];
+        const d = await res.json();
+        return (d?.results || [])
+          .filter((r) => r.url)
+          .map((r) => ({
+            id: `ov-${r.id}`,
+            mode: "song",
+            format: "mp3",
+            title: r.title || "Openverse Audio",
+            artist: r.creator || r.source || "Openverse",
+            songTitle: r.title || "",
+            sourceName: `Openverse (${r.source || "Audio"})`,
+            createdAt: r.created_on ? Date.parse(r.created_on) || 0 : 0,
+            thumb: r.thumbnail || "",
+            streamUrl: r.url,
+            downloadUrl: r.url
           }));
       }
 
@@ -697,8 +815,8 @@
               format: "mp4",
               title: String(p.title || "").replace(/^File:/i, "").replace(/\.\w+$/, ""),
               artist: "Wikimedia Commons",
-              sourceName: "Wikimedia Open Video",
-              createdAt: vi.timestamp ? Date.parse(vi.timestamp) || Date.now() : Date.now(),
+              sourceName: "Wikimedia Video",
+              createdAt: vi.timestamp ? Date.parse(vi.timestamp) || 0 : 0,
               thumb: "",
               streamUrl: vi.url,
               downloadUrl: vi.url
@@ -719,23 +837,23 @@
         const prevScrollY = window.scrollY;
         document.getElementById("searchSpinner").classList.add("active");
 
-        const [bk, iaRes, itunes, audius, wm] = await Promise.all([
-          searchBackendEndpoint(q, state.mode, page),
+        const [bk, iaRes, itunes, audius, ov, wm] = await Promise.all([
+          searchBackendNoKey(q, state.mode, page),
           searchInternetArchive(q, state.mode, page).catch(() => ({ items: [], count: 0 })),
           state.mode !== "video" ? searchItunesSongs(q, page).catch(() => []) : Promise.resolve([]),
           state.mode !== "video" ? searchAudiusSongs(q, page).catch(() => []) : Promise.resolve([]),
+          state.mode !== "video" ? searchOpenverseAudio(q, page).catch(() => []) : Promise.resolve([]),
           state.mode !== "song" ? searchWikimediaVideos(q, page).catch(() => []) : Promise.resolve([])
         ]);
 
         const map = new Map(append ? state.items.map((x) => [x.id, x]) : []);
-        for (const it of [...bk, ...iaRes.items, ...audius, ...itunes, ...wm]) {
+        for (const it of [...bk, ...iaRes.items, ...audius, ...itunes, ...ov, ...wm]) {
           if (!map.has(it.id)) map.set(it.id, it);
         }
 
-        // Strict chronological newest -> oldest sort
         state.items = sortNewestFirst([...map.values()]);
         state.page = page;
-        state.hasMore = iaRes.count >= 20 || itunes.length >= 15 || wm.length >= 10 || bk.length >= 10;
+        state.hasMore = iaRes.count >= 20 || itunes.length >= 15 || ov.length >= 10 || wm.length >= 10 || bk.length >= 10;
 
         document.getElementById("searchSpinner").classList.remove("active");
         renderResults();
@@ -743,62 +861,57 @@
       }
 
       /* =========================================================
-       * 5. SEARCH INPUT, "חפש" BUTTON, AUTOCOMPLETE & HISTORY
+       * 6. SEARCH INPUT & LIVE SUGGESTIONS (NO HISTORY!)
        * ========================================================= */
       const searchInput = document.getElementById("searchInput");
       const acDrop = document.getElementById("autocompleteDropdown");
       let debounceTimer = null;
 
-      function getHistory() { try { return JSON.parse(localStorage.getItem("ya_hist") || "[]"); } catch (_) { return []; } }
-      function pushHistory(term) {
-        const c = term.trim();
-        if (!c) return;
-        const h = getHistory().filter((x) => x.toLowerCase() !== c.toLowerCase());
-        h.unshift(c);
-        try { localStorage.setItem("ya_hist", JSON.stringify(h.slice(0, 12))); } catch (_) {}
-      }
-      function clearHistory() {
-        try { localStorage.removeItem("ya_hist"); } catch (_) {}
-        renderAutocomplete();
-        showToast("היסטוריית החיפוש נמחקה");
-      }
-
-      function renderAutocomplete(livePicks = []) {
+      function renderLiveSuggestions(livePicks = []) {
         const q = searchInput.value.trim().toLowerCase();
-        const hist = getHistory().filter((h) => !q || h.toLowerCase().includes(q)).slice(0, 4);
-        const picks = [...state.items, ...livePicks].slice(0, 6);
-        const html = [
-          ...hist.map((h) => `<div class="ac-row" data-hist="${escapeHtml(h)}"><span>🕒 ${escapeHtml(h)}</span><span style="color:var(--muted);font-size:11px;">היסטוריה</span></div>`),
-          ...picks.map((m) => `<div class="ac-row" data-pick="${escapeHtml(m.id)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(m.title)}</span><span style="color:var(--cyan);font-size:11px;">${escapeHtml(m.format.toUpperCase())}</span></div>`)
-        ].join("");
-        document.getElementById("autocompleteItems").innerHTML = html || `<div class="ac-row" style="color:var(--muted);">הקלד מילת חיפוש ולחץ "חפש"</div>`;
+        if (!q) { acDrop.classList.remove("open"); return; }
+
+        const combined = [...state.items, ...livePicks];
+        const seen = new Set();
+        const picks = [];
+        for (const it of combined) {
+          if (picks.length >= 7) break;
+          const label = it.title || "";
+          if (!seen.has(label.toLowerCase()) && `${label} ${it.artist || ""}`.toLowerCase().includes(q)) {
+            seen.add(label.toLowerCase());
+            picks.push(it);
+          }
+        }
+
+        document.getElementById("autocompleteItems").innerHTML = picks.length
+          ? picks.map((m) => `
+              <div class="ac-row" data-pick="${escapeHtml(m.id)}">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(m.title)}</span>
+                <span style="color:var(--accent);font-size:11px;font-weight:700;">${escapeHtml(m.format.toUpperCase())}</span>
+              </div>`).join("")
+          : `<div class="ac-row" style="color:var(--muted);">לחץ "חפש" לחיפוש בכל המנועים...</div>`;
         acDrop.classList.add("open");
       }
 
       function onSearchSubmit() {
         const q = searchInput.value.trim();
         if (!q) return showToast("הזן טקסט לחיפוש");
-        pushHistory(q);
         acDrop.classList.remove("open");
         navigateTo("search", true);
         executeExactSearch(q, 1, false);
       }
 
-      searchInput.addEventListener("focus", () => renderAutocomplete());
       searchInput.addEventListener("input", () => {
         clearTimeout(debounceTimer);
         const val = searchInput.value.trim();
+        if (!val) { acDrop.classList.remove("open"); return; }
         debounceTimer = setTimeout(async () => {
-          if (val.length >= 2) {
-            const quick = await searchItunesSongs(val, 1).catch(() => []);
-            if (document.activeElement === searchInput) {
-              const map = new Map(state.items.map((x) => [x.id, x]));
-              quick.forEach((x) => { if (!map.has(x.id)) map.set(x.id, x); });
-              state.items = sortNewestFirst([...map.values()]);
-              renderAutocomplete(quick);
-            }
-          } else {
-            renderAutocomplete();
+          const quick = await searchItunesSongs(val, 1).catch(() => []);
+          if (document.activeElement === searchInput) {
+            const map = new Map(state.items.map((x) => [x.id, x]));
+            quick.forEach((x) => { if (!map.has(x.id)) map.set(x.id, x); });
+            state.items = sortNewestFirst([...map.values()]);
+            renderLiveSuggestions(quick);
           }
         }, 250);
       });
@@ -812,15 +925,11 @@
         acDrop.classList.remove("open");
         renderResults();
       });
-      document.getElementById("clearHistoryBtn").addEventListener("click", clearHistory);
-      document.getElementById("clearSearchHistBtn").addEventListener("click", clearHistory);
 
       acDrop.addEventListener("click", (e) => {
-        const h = e.target.closest("[data-hist]");
         const p = e.target.closest("[data-pick]");
         acDrop.classList.remove("open");
-        if (h) { searchInput.value = h.dataset.hist; onSearchSubmit(); }
-        else if (p) {
+        if (p) {
           const item = state.items.find((x) => x.id === p.dataset.pick);
           if (item) selectMediaItem(item);
         }
@@ -838,7 +947,7 @@
       });
 
       /* =========================================================
-       * 6. VIDEO & AUDIO PLAYERS (ZERO AUTOPLAY + FIXED PLAY BUTTON)
+       * 7. VIDEO & AUDIO PLAYERS (ZERO AUTOPLAY + SYNCHRONOUS PLAY)
        * ========================================================= */
       const videoCard = document.getElementById("videoPlayerCard");
       const videoEl = document.getElementById("videoElement");
@@ -850,10 +959,8 @@
       const audioEl = document.getElementById("audioElement");
       const audioPlayBtn = document.getElementById("audioPlayPauseBtn");
 
-      // Explicitly forbid autoplay on both media elements
       videoEl.autoplay = false;
       audioEl.autoplay = false;
-
       let activeBlobUrl = null;
 
       function attachSeekbar(mediaEl, prefix) {
@@ -925,19 +1032,10 @@
       videoEl.addEventListener("error", () => {
         videoSpinner.classList.remove("active");
         document.getElementById("videoSubtitle").textContent = "שגיאה בטעינת הסרטון";
-        showToast("לא ניתן לטעון את זרם הווידאו");
       });
 
-      audioEl.addEventListener("playing", () => {
-        audioPlayBtn.textContent = "⏸ השהה";
-        document.getElementById("audioSub").textContent = "מנגן כעת • MP3";
-      });
-      audioEl.addEventListener("pause", () => {
-        audioPlayBtn.textContent = "▶ הפעל";
-      });
-      audioEl.addEventListener("error", () => {
-        document.getElementById("audioSub").textContent = "שגיאה בטעינת האודיו";
-      });
+      audioEl.addEventListener("playing", () => { audioPlayBtn.textContent = "⏸ השהה"; document.getElementById("audioSub").textContent = "מנגן כעת • MP3"; });
+      audioEl.addEventListener("pause", () => { audioPlayBtn.textContent = "▶ הפעל"; });
 
       async function resolveStreamUrl(item) {
         if (item.iaIdentifier && !item.streamUrl) {
@@ -948,14 +1046,13 @@
             const n = (x.name || "").toLowerCase();
             return wantAudio ? n.endsWith(".mp3") : (n.endsWith(".mp4") || n.endsWith(".m4v") || n.endsWith(".webm"));
           });
-          if (!f) throw new Error("לא נמצא קובץ הזרמה ישיר בפריט זה");
+          if (!f) throw new Error("לא נמצא קובץ הזרמה ישיר");
           item.streamUrl = `https://archive.org/download/${encodeURIComponent(item.iaIdentifier)}/${encodeURI(f.name)}`;
           item.downloadUrl = item.streamUrl;
         }
         return item.streamUrl || item.downloadUrl || "";
       }
 
-      // Selects media into PAUSED/READY state ONLY (Never autoplays!)
       async function selectMediaItem(item) {
         if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
         const savedRec = state.libraryMap.get(item.id);
@@ -965,8 +1062,9 @@
           videoEl.pause();
           state.activeAudioItem = item;
           audioBar.classList.add("open");
+          document.body.classList.add("has-audio");
           document.getElementById("audioTitle").textContent = item.title;
-          document.getElementById("audioSub").textContent = "טוען נתונים (ניגון אוטומטי כבוי)...";
+          document.getElementById("audioSub").textContent = "טוען נתונים (מצב המתנה)...";
           document.getElementById("audioThumb").innerHTML = item.thumb ? `<img src="${escapeHtml(item.thumb)}" alt="" onerror="this.remove()">` : "🎵";
           aSeek.reset();
           audioEl.pause();
@@ -976,25 +1074,25 @@
             url = savedRec?.blob ? (activeBlobUrl = URL.createObjectURL(savedRec.blob)) : await resolveStreamUrl(item);
             audioEl.src = url;
             audioEl.load();
-            audioEl.pause(); // Strictly enforce no autoplay
-            document.getElementById("audioSub").textContent = "מוכן להאזנה — לחץ הפעל (▶)";
+            audioEl.pause();
+            document.getElementById("audioSub").textContent = "מוכן להאזנה — לחץ ▶";
           } catch (err) {
             document.getElementById("audioSub").textContent = err.message;
           }
           return;
         }
 
-        // Video (MP4)
         audioEl.pause();
         state.activeVideoItem = item;
         videoCard.classList.add("open");
         document.getElementById("videoTitle").textContent = item.title;
-        document.getElementById("videoSubtitle").textContent = "מכין סרטון (ניגון אוטומטי כבוי)...";
+        document.getElementById("videoSubtitle").textContent = "מכין סרטון (מצב המתנה)...";
         videoBigPlayOverlay.classList.remove("hidden");
         videoPlayBtn.textContent = "▶ הפעל";
         vSeek.reset();
         videoEl.pause();
         videoSpinner.classList.add("active");
+        navigateTo("search", false);
         videoCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
         try {
@@ -1002,7 +1100,7 @@
           if (!url) throw new Error("לא נמצא מקור וידאו");
           videoEl.src = url;
           videoEl.load();
-          videoEl.pause(); // Strictly remain paused until user clicks Play
+          videoEl.pause();
           videoSpinner.classList.remove("active");
           document.getElementById("videoSubtitle").textContent = "מצב המתנה — לחץ הפעל לצפייה";
         } catch (err) {
@@ -1012,111 +1110,133 @@
         }
       }
 
-      // Synchronous user-gesture Play handlers (fixes Android WebView Play bug)
       function handleVideoPlayToggle() {
-        if (!videoEl.src) return showToast("הסרטון עדיין נטען או חסר מקור");
+        if (!videoEl.src) return showToast("הסרטון עדיין נטען");
         if (videoEl.paused) {
           const p = videoEl.play();
-          if (p && typeof p.catch === "function") {
-            p.catch((err) => showToast(`לא ניתן להפעיל: ${err.message}`));
-          }
-        } else {
-          videoEl.pause();
-        }
+          if (p?.catch) p.catch((e) => showToast(`שגיאה בהפעלה: ${e.message}`));
+        } else videoEl.pause();
       }
 
       videoPlayBtn.addEventListener("click", handleVideoPlayToggle);
       videoBigPlayOverlay.addEventListener("click", handleVideoPlayToggle);
       document.getElementById("videoBack10Btn").addEventListener("click", () => { if (videoEl.src) videoEl.currentTime = Math.max(0, videoEl.currentTime - 10); });
       document.getElementById("videoFwd10Btn").addEventListener("click", () => { if (videoEl.src) videoEl.currentTime = Math.min(videoEl.duration || Infinity, videoEl.currentTime + 10); });
+      document.getElementById("videoFullscreenBtn").addEventListener("click", async () => {
+        if (document.fullscreenElement) return document.exitFullscreen().catch(() => {});
+        try { await document.getElementById("videoStage").requestFullscreen(); } catch (_) { showToast("מסך מלא אינו נתמך"); }
+      });
       document.getElementById("closeVideoBtn").addEventListener("click", () => { videoEl.pause(); videoCard.classList.remove("open"); });
 
       function handleAudioPlayToggle() {
         if (!audioEl.src) return showToast("השיר עדיין נטען");
         if (audioEl.paused) {
           const p = audioEl.play();
-          if (p && typeof p.catch === "function") {
-            p.catch((err) => showToast(`שגיאה בהפעלת אודיו: ${err.message}`));
-          }
-        } else {
-          audioEl.pause();
-        }
+          if (p?.catch) p.catch((e) => showToast(`שגיאה בהפעלה: ${e.message}`));
+        } else audioEl.pause();
       }
 
       audioPlayBtn.addEventListener("click", handleAudioPlayToggle);
       document.getElementById("audioBack10Btn").addEventListener("click", () => { if (audioEl.src) audioEl.currentTime = Math.max(0, audioEl.currentTime - 10); });
       document.getElementById("audioFwd10Btn").addEventListener("click", () => { if (audioEl.src) audioEl.currentTime = Math.min(audioEl.duration || Infinity, audioEl.currentTime + 10); });
-      document.getElementById("closeAudioBtn").addEventListener("click", () => { audioEl.pause(); audioBar.classList.remove("open"); });
-
-      /* =========================================================
-       * 7. SAVE INSIDE APP ("שמור באפליקציה") & FAST DOWNLOADS (MP4/MP3)
-       * ========================================================= */
-      async function saveInsideApp(item) {
-        showToast(`שומר "${item.title}" בספרייה הפנימית...`);
-        let cachedBlob = null;
-        try {
-          const url = await resolveStreamUrl(item);
-          if (url) {
-            const res = await fetchWithTimeout(url, {}, 25000);
-            if (res.ok) cachedBlob = await res.blob();
-          }
-        } catch (_) {
-          // Even if external CORS blocks blob caching, save item metadata for instant app access
-        }
-
-        const record = {
-          id: item.id,
-          mode: item.mode,
-          format: item.format,
-          title: item.title,
-          artist: item.artist || "",
-          songTitle: item.songTitle || "",
-          sourceName: item.sourceName || "",
-          thumb: item.thumb || "",
-          streamUrl: item.streamUrl || "",
-          downloadUrl: item.downloadUrl || "",
-          iaIdentifier: item.iaIdentifier || "",
-          createdAt: item.createdAt || Date.now(),
-          savedAt: Date.now(),
-          blob: cachedBlob
-        };
-        await dbSaveLibraryItem(record);
-        await refreshInternalLibrary();
-        showToast(cachedBlob ? "נשמר באפליקציה (מוכן לניגון גם אופליין)!" : "נשמר בספרייה הפנימית באפליקציה!");
-      }
-
-      async function refreshInternalLibrary() {
-        const list = sortNewestFirst(await dbGetAllLibrary());
-        state.libraryMap = new Map(list.map((r) => [r.id, r]));
-        document.getElementById("topLibCount").textContent = String(list.length);
-        document.getElementById("internalLibraryList").innerHTML = list.length
-          ? list.map((it) => `
-            <div class="feed-item">
-              <div class="feed-top">
-                <div class="feed-thumb">${it.thumb ? `<img src="${escapeHtml(it.thumb)}" alt="" onerror="this.remove()">` : (it.mode === "song" ? "🎵" : "🎬")}</div>
-                <div class="feed-info">
-                  <div class="feed-title">${escapeHtml(it.title)}</div>
-                  <div class="feed-meta">${escapeHtml(it.format.toUpperCase())} • ${it.blob ? "שמור אופליין באפליקציה" : "שמור לגישה מהירה"} • ${escapeHtml(fmtDate(it.savedAt))}</div>
-                </div>
-              </div>
-              <div class="feed-btns">
-                <button class="cyan-btn" data-lib-play="${escapeHtml(it.id)}" type="button">▶ בחר לנגן</button>
-                <button class="dark-btn" data-lib-dl="${escapeHtml(it.id)}" type="button">⬇ הורד ${it.mode === "song" ? "MP3" : "MP4"}</button>
-                <button class="danger-btn" data-lib-del="${escapeHtml(it.id)}" type="button">הסר</button>
-              </div>
-            </div>`).join("")
-          : `<p class="muted-p" style="margin:0;">הספרייה הפנימית ריקה. לחץ "שמור באפליקציה" על כל שיר או סרטון.</p>`;
-      }
-
-      document.getElementById("internalLibraryList").addEventListener("click", async (e) => {
-        const p = e.target.closest("[data-lib-play]");
-        const d = e.target.closest("[data-lib-dl]");
-        const del = e.target.closest("[data-lib-del]");
-        if (p) { const it = state.libraryMap.get(p.dataset.libPlay); if (it) selectMediaItem(it); }
-        if (d) { const it = state.libraryMap.get(d.dataset.libDl); if (it) fastDownloadToDevice(it, it.mode === "song" ? "mp3" : "mp4"); }
-        if (del) { await dbDeleteLibraryItem(del.dataset.libDel); await refreshInternalLibrary(); showToast("הוסר מהספרייה הפנימית"); }
+      document.getElementById("closeAudioBtn").addEventListener("click", () => {
+        audioEl.pause();
+        audioBar.classList.remove("open");
+        document.body.classList.remove("has-audio");
       });
 
+      /* =========================================================
+       * 8. IMPORT FROM NETWORK & DEVICE UPLOAD
+       * ========================================================= */
+      document.getElementById("submitImportUrlBtn").addEventListener("click", async () => {
+        const title = document.getElementById("importTitleInput").value.trim();
+        const url = document.getElementById("importUrlInput").value.trim();
+        const mode = document.getElementById("importModeSelect").value;
+        try { new URL(url); } catch (_) { return showToast("הזן כתובת URL תקינה"); }
+
+        let ingested = null;
+        try {
+          const res = await fetchWithTimeout("/api/ingest", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url, mode, title })
+          }, 15000);
+          if (res.ok) ingested = await res.json();
+        } catch (_) {}
+
+        if (!ingested) {
+          if (/youtube\.com|youtu\.be|tiktok\.com|t\.me|telegram/i.test(url)) {
+            return showToast("לייבוא מיוטיוב/טיקטוק/טלגרם הפעל את server.js, או הדבק קישור MP4/MP3/M3U8 ישיר");
+          }
+          ingested = {
+            id: `imp-${Date.now()}`,
+            mode,
+            format: mode === "song" ? "mp3" : "mp4",
+            title: title || decodeURIComponent(url.split("/").pop()?.split("?")[0] || "קישור מדיה"),
+            artist: "ייבוא רשת",
+            sourceName: "ייבוא ישיר",
+            createdAt: Date.now(),
+            streamUrl: url,
+            downloadUrl: url
+          };
+        }
+
+        state.items.unshift(ingested);
+        state.items = sortNewestFirst(state.items);
+        document.getElementById("importTitleInput").value = "";
+        document.getElementById("importUrlInput").value = "";
+        renderResults();
+        showToast("יובא בהצלחה!");
+        selectMediaItem(ingested);
+      });
+
+      document.getElementById("deviceUploadInput").addEventListener("change", async (e) => {
+        const files = [...e.target.files];
+        if (!files.length) return;
+        const wrap = document.getElementById("uploadProgWrap");
+        wrap.style.display = "block";
+        let lastRec = null;
+
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i];
+          const isAudio = f.type.includes("audio") || /\.(mp3|m4a)$/i.test(f.name);
+          const format = isAudio ? "mp3" : "mp4";
+          document.getElementById("uploadProgText").textContent = `מעלה (${i + 1}/${files.length}): ${f.name}`;
+
+          const buf = await new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onprogress = (ev) => {
+              if (ev.lengthComputable) {
+                const p = Math.max(1, Math.round((ev.loaded / ev.total) * 100));
+                document.getElementById("uploadProgPct").textContent = `${p}%`;
+                document.getElementById("uploadProgFill").style.width = `${p}%`;
+              }
+            };
+            r.onload = () => res(r.result);
+            r.onerror = () => rej(r.error);
+            r.readAsArrayBuffer(f);
+          });
+
+          const blob = new Blob([buf], { type: isAudio ? "audio/mpeg" : "video/mp4" });
+          lastRec = {
+            id: `local-${Date.now()}-${i}`, mode: isAudio ? "song" : "video", format,
+            title: f.name.replace(/\.(mp3|mp4|m4a)$/i, ""), artist: "קובץ מהמכשיר",
+            sourceName: "קובץ מקומי", createdAt: Date.now(), savedAt: Date.now(), blob
+          };
+          await dbSaveLib(lastRec);
+          state.items.unshift(lastRec);
+        }
+
+        await refreshInternalLibrary();
+        wrap.style.display = "none"; e.target.value = "";
+        renderResults();
+        showToast("הקובץ הועלה בהצלחה!");
+        if (lastRec) selectMediaItem(lastRec);
+      });
+
+      /* =========================================================
+       * 9. DOWNLOADS TO FOLDERS "ש/" & "ס/" + INTERNAL SAVE
+       * ========================================================= */
       function renderDownloads() {
         const list = [...state.downloads.values()];
         const active = list.filter((d) => d.status === "downloading");
@@ -1128,8 +1248,8 @@
           ? list.map((d) => `
             <div style="padding:8px 0;border-top:1px solid var(--border);">
               <div style="display:flex;justify-content:space-between;font-size:13px;gap:8px;">
-                <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(d.filename)}</strong>
-                <span style="color:var(--cyan);">${d.percent}%</span>
+                <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(d.folder)}/${escapeHtml(d.filename)}</strong>
+                <span style="color:var(--accent);">${d.percent}%</span>
               </div>
               <div class="prog-bar"><div class="prog-fill" style="width:${d.percent}%;"></div></div>
               <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
@@ -1143,25 +1263,27 @@
           : `<p class="muted-p" style="margin:0;">אין הורדות פעילות.</p>`;
       }
 
-      async function fastDownloadToDevice(item, format) {
+      async function fastDownloadToPhone(item, format) {
+        const folder = format === "mp3" ? "ש" : "ס";
         const filename = buildCleanFilename(item, format);
         const jobId = `${item.id}_${format}`;
         const job = state.downloads.get(jobId) || {
-          id: jobId, item, format, filename, chunks: [], received: 0, percent: 1, status: "downloading", statusText: "מתחיל הורדה מהירה...", controller: null
+          id: jobId, item, format, folder, filename, chunks: [], received: 0, percent: 1,
+          status: "downloading", statusText: `מוריד לתיקיית ${folder}/...`, controller: null
         };
         job.status = "downloading";
         job.controller = new AbortController();
         state.downloads.set(jobId, job);
         renderDownloads();
-        showToast(`מוריד ${format.toUpperCase()}: ${filename}`);
+        showToast(`מוריד לתיקייה ${folder}/: ${filename}`);
 
         try {
           const url = await resolveStreamUrl(item);
           if (!url) throw new Error("לא נמצא קישור הורדה");
 
           if (window.AndroidBridge?.downloadDirectUrl) {
-            window.AndroidBridge.downloadDirectUrl(url, filename);
-            job.percent = 100; job.status = "done"; job.statusText = "✓ נשלח למנהל ההורדות המהיר של הטלפון";
+            window.AndroidBridge.downloadDirectUrl(url, filename, folder);
+            job.percent = 100; job.status = "done"; job.statusText = `✓ נשמר בפלאפון בתיקייה ${folder}/`;
             renderDownloads();
             return;
           }
@@ -1180,24 +1302,30 @@
             job.chunks.push(value);
             job.received += value.byteLength;
             const now = Date.now();
-            if (now - lastT >= 300) {
+            if (now - lastT >= 350) {
               const bps = ((job.received - lastB) / (now - lastT)) * 1000;
               speed = bps >= 1048576 ? `${(bps / 1048576).toFixed(1)} MB/s` : `${Math.round(bps / 1024)} KB/s`;
               lastT = now; lastB = job.received;
             }
             job.percent = total > 0 ? Math.min(100, Math.max(1, Math.round((job.received / total) * 100))) : Math.min(99, job.percent + 5);
-            job.statusText = `${job.percent}% • ${speed}`;
+            job.statusText = `${job.percent}% • ${speed} ← ${folder}/`;
             renderDownloads();
           }
 
           const blob = new Blob(job.chunks, { type: format === "mp3" ? "audio/mpeg" : "video/mp4" });
-          const a = document.createElement("a");
-          const objUrl = URL.createObjectURL(blob);
-          a.href = objUrl; a.download = filename;
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+          if (window.AndroidBridge?.saveBase64File) {
+            const r = new FileReader();
+            r.onloadend = () => window.AndroidBridge.saveBase64File(filename, blob.type, String(r.result).split(",")[1], folder);
+            r.readAsDataURL(blob);
+          } else {
+            const a = document.createElement("a");
+            const objUrl = URL.createObjectURL(blob);
+            a.href = objUrl; a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+          }
 
-          job.percent = 100; job.status = "done"; job.statusText = "✓ הורד בהצלחה לטלפון";
+          job.percent = 100; job.status = "done"; job.statusText = `✓ הושלם (${folder}/${filename})`;
           renderDownloads();
         } catch (err) {
           if (err.name === "AbortError") {
@@ -1208,7 +1336,7 @@
               const a = document.createElement("a");
               a.href = directUrl; a.download = filename; a.target = "_blank"; a.rel = "noopener";
               document.body.appendChild(a); a.click(); a.remove();
-              job.percent = 100; job.status = "done"; job.statusText = "✓ הופעל בהורדה ישירה בדפדפן";
+              job.percent = 100; job.status = "done"; job.statusText = `✓ הופעל להורדה (${filename})`;
             } else {
               job.status = "error"; job.statusText = `שגיאה (${err.message})`;
             }
@@ -1221,20 +1349,69 @@
         const c = e.target.closest("[data-dl-cancel]");
         const r = e.target.closest("[data-dl-retry]");
         if (c) state.downloads.get(c.dataset.dlCancel)?.controller?.abort();
-        if (r) { const j = state.downloads.get(r.dataset.dlRetry); if (j) fastDownloadToDevice(j.item, j.format); }
+        if (r) { const j = state.downloads.get(r.dataset.dlRetry); if (j) fastDownloadToPhone(j.item, j.format); }
       });
       document.getElementById("clearDoneDlBtn").addEventListener("click", () => {
         for (const [k, j] of state.downloads.entries()) if (j.status === "done") state.downloads.delete(k);
         renderDownloads();
       });
 
-      document.getElementById("videoDlMp4Btn").addEventListener("click", () => state.activeVideoItem && fastDownloadToDevice(state.activeVideoItem, "mp4"));
+      async function saveInsideApp(item) {
+        showToast(`שומר באפליקציה: ${item.title}...`);
+        let cachedBlob = null;
+        try {
+          const url = await resolveStreamUrl(item);
+          if (url) {
+            const res = await fetchWithTimeout(url, {}, 20000);
+            if (res.ok) cachedBlob = await res.blob();
+          }
+        } catch (_) {}
+
+        await dbSaveLib({ ...item, savedAt: Date.now(), blob: cachedBlob });
+        await refreshInternalLibrary();
+        renderResults();
+        showToast("נשמר בספרייה הפנימית באפליקציה!");
+      }
+
+      async function refreshInternalLibrary() {
+        const list = sortNewestFirst(await dbGetAllLib());
+        state.libraryMap = new Map(list.map((r) => [r.id, r]));
+        document.getElementById("libCountLabel").textContent = String(list.length);
+        document.getElementById("internalLibraryList").innerHTML = list.length
+          ? list.map((it) => `
+            <div class="feed-item">
+              <div class="feed-top">
+                <div class="feed-thumb">${it.thumb ? `<img src="${escapeHtml(it.thumb)}" alt="" onerror="this.remove()">` : (it.mode === "song" ? "🎵" : "🎬")}</div>
+                <div class="feed-info">
+                  <div class="feed-title">${escapeHtml(it.title)}</div>
+                  <div class="feed-meta">${escapeHtml(it.format.toUpperCase())} • ${it.blob ? "שמור אופליין" : "שמור באפליקציה"} • ${escapeHtml(fmtDateRelative(it.savedAt))}</div>
+                </div>
+              </div>
+              <div class="feed-btns">
+                <button class="btn-primary" data-lib-play="${escapeHtml(it.id)}" type="button">▶ בחר לנגן</button>
+                <button class="btn-dark" data-lib-dl="${escapeHtml(it.id)}" type="button">⬇ לתיקיית ${it.mode === "song" ? "ש/" : "ס/"}</button>
+                <button class="btn-danger" data-lib-del="${escapeHtml(it.id)}" type="button">הסר</button>
+              </div>
+            </div>`).join("")
+          : `<p class="muted-p" style="margin:0;">הספרייה הפנימית ריקה.</p>`;
+      }
+
+      document.getElementById("internalLibraryList").addEventListener("click", async (e) => {
+        const p = e.target.closest("[data-lib-play]");
+        const d = e.target.closest("[data-lib-dl]");
+        const del = e.target.closest("[data-lib-del]");
+        if (p) { const it = state.libraryMap.get(p.dataset.libPlay); if (it) selectMediaItem(it); }
+        if (d) { const it = state.libraryMap.get(d.dataset.libDl); if (it) fastDownloadToPhone(it, it.mode === "song" ? "mp3" : "mp4"); }
+        if (del) { await dbDelLib(del.dataset.libDel); await refreshInternalLibrary(); renderResults(); }
+      });
+
+      document.getElementById("videoDlMp4Btn").addEventListener("click", () => state.activeVideoItem && fastDownloadToPhone(state.activeVideoItem, "mp4"));
       document.getElementById("videoSaveAppBtn").addEventListener("click", () => state.activeVideoItem && saveInsideApp(state.activeVideoItem));
-      document.getElementById("audioDlMp3Btn").addEventListener("click", () => state.activeAudioItem && fastDownloadToDevice(state.activeAudioItem, "mp3"));
+      document.getElementById("audioDlMp3Btn").addEventListener("click", () => state.activeAudioItem && fastDownloadToPhone(state.activeAudioItem, "mp3"));
       document.getElementById("audioSaveAppBtn").addEventListener("click", () => state.activeAudioItem && saveInsideApp(state.activeAudioItem));
 
       /* =========================================================
-       * 8. RESULTS RENDERING & PAGINATION ("עוד")
+       * 10. RESULTS RENDERING & PAGINATION ("עוד")
        * ========================================================= */
       function renderResults() {
         const list = sortNewestFirst(state.items).filter((it) => state.mode === "all" || it.mode === state.mode);
@@ -1242,7 +1419,7 @@
 
         if (!list.length) {
           box.innerHTML = `<div class="panel-card" style="text-align:center;"><p class="muted-p" style="margin:0;">${
-            state.query ? `לא נמצאו תוצאות עבור "${escapeHtml(state.query)}".` : "הזן שם סרט, סרטון או שיר בתיבת החיפוש ולחץ \"חפש\"."
+            state.query ? `לא נמצאו תוצאות עבור "${escapeHtml(state.query)}".` : "הקלד שם סרט, סרטון, זמר או שיר ולחץ \"חפש\"."
           }</p></div>`;
           document.getElementById("loadMoreBtn").style.display = "none";
           return;
@@ -1251,19 +1428,20 @@
         box.innerHTML = list.map((it) => {
           const isSaved = state.libraryMap.has(it.id);
           const dlFmt = it.mode === "song" ? "MP3" : "MP4";
+          const folder = it.mode === "song" ? "ש/" : "ס/";
           return `
             <div class="feed-item">
               <div class="feed-top">
                 <div class="feed-thumb">${it.thumb ? `<img src="${escapeHtml(it.thumb)}" alt="" onerror="this.remove()">` : (it.mode === "song" ? "🎵" : "🎬")}</div>
                 <div class="feed-info">
                   <div class="feed-title">${escapeHtml(it.title)}</div>
-                  <div class="feed-meta">${escapeHtml(dlFmt)} • ${escapeHtml(it.sourceName)} • ${escapeHtml(fmtDate(it.createdAt))}</div>
+                  <div class="feed-meta">${escapeHtml(dlFmt)} • ${escapeHtml(it.sourceName)}<br>${escapeHtml(fmtDateRelative(it.createdAt))}</div>
                 </div>
               </div>
               <div class="feed-btns">
-                <button class="cyan-btn" data-pick-item="${escapeHtml(it.id)}" type="button">▶ ${it.mode === "song" ? "טען לפס שמע" : "טען סרטון"}</button>
-                <button class="dark-btn" data-dl-item="${escapeHtml(it.id)}" type="button">⬇ הורד ${dlFmt}</button>
-                <button class="green-btn" data-save-app="${escapeHtml(it.id)}" type="button">${isSaved ? "✓ שמור באפליקציה" : "🔖 שמור באפליקציה"}</button>
+                <button class="btn-primary" data-pick-item="${escapeHtml(it.id)}" type="button">▶ ${it.mode === "song" ? "טען לפס אודיו" : "טען סרטון"}</button>
+                <button class="btn-dark" data-dl-item="${escapeHtml(it.id)}" type="button">⬇ הורד ל-${folder}</button>
+                <button class="btn-green" data-save-app="${escapeHtml(it.id)}" type="button">${isSaved ? "✓ שמור" : "🔖 שמור באפליקציה"}</button>
               </div>
             </div>`;
         }).join("");
@@ -1280,13 +1458,11 @@
         const dl = e.target.closest("[data-dl-item]");
         const save = e.target.closest("[data-save-app]");
         if (pick) { const it = state.items.find((x) => x.id === pick.dataset.pickItem); if (it) selectMediaItem(it); }
-        if (dl) { const it = state.items.find((x) => x.id === dl.dataset.dlItem); if (it) fastDownloadToDevice(it, it.mode === "song" ? "mp3" : "mp4"); }
+        if (dl) { const it = state.items.find((x) => x.id === dl.dataset.dlItem); if (it) fastDownloadToPhone(it, it.mode === "song" ? "mp3" : "mp4"); }
         if (save) { const it = state.items.find((x) => x.id === save.dataset.saveApp); if (it) saveInsideApp(it); }
       });
 
-      /* =========================================================
-       * 9. BOOTSTRAP
-       * ========================================================= */
+      /* Bootstrap */
       (async () => {
         await openDB();
         await refreshInternalLibrary();
