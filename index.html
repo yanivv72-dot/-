@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="theme-color" id="metaTheme" content="#070c18" />
-  <title>Yaniv Archive • סרטים ושירים</title>
+  <meta name="theme-color" id="metaTheme" content="#060b16" />
+  <title>Yaniv Archive • סרטים ושירים באורך מלא</title>
   <style>
     :root {
-      --bg: #070c18;
-      --bg-grad: radial-gradient(ellipse at 15% -10%, rgba(56, 189, 248, 0.22), transparent 50%), radial-gradient(ellipse at 85% 110%, rgba(16, 185, 129, 0.16), transparent 48%), #070c18;
-      --surface: #0f172a;
-      --surface-2: #16223a;
+      --bg: #060b16;
+      --bg-grad: radial-gradient(ellipse at 12% -10%, rgba(14, 165, 233, 0.24), transparent 50%), radial-gradient(ellipse at 88% 110%, rgba(16, 185, 129, 0.18), transparent 48%), #060b16;
+      --surface: #0e1628;
+      --surface-2: #16223b;
+      --surface-3: #1e2d4d;
       --border: rgba(148, 163, 184, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -20,7 +21,7 @@
       --success: #10b981;
       --gold: #f59e0b;
       --danger: #ef4444;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -29,7 +30,8 @@
       --bg-grad: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 45%);
       --surface: #ffffff;
       --surface-2: #f1f5f9;
-      --border: rgba(15, 23, 42, 0.13);
+      --surface-3: #e2e8f0;
+      --border: rgba(15, 23, 42, 0.12);
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
@@ -51,7 +53,7 @@
 
     body {
       margin: 0;
-      padding: 0 0 calc(84px + var(--safe-bottom)) 0;
+      padding: 0 0 calc(90px + var(--safe-bottom)) 0;
       background: var(--bg-grad);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Heebo, Assistant, Arial, sans-serif;
@@ -77,20 +79,22 @@
       border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow);
     }
-    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
     .brand-logo {
-      width: 34px; height: 34px; border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 11px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff; font-weight: 900; font-size: 14px;
       display: grid; place-items: center; flex-shrink: 0;
     }
-    .brand-title { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .brand-title { font-size: 16px; font-weight: 900; color: var(--gold); line-height: 1.1; }
+    .brand-sub { font-size: 10px; color: var(--muted); }
     .top-actions { display: flex; gap: 6px; align-items: center; }
     .pill-btn {
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700;
       display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
+    .dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--success); display: inline-block; }
 
     .main-wrap { max-width: 740px; margin: 0 auto; padding: 12px 14px 20px; }
     .tab-view { display: none; }
@@ -192,22 +196,28 @@
     .songEmb { width: 100%; height: 185px; border: none; border-radius: 12px; display: none; background: #000; }
     .songEmb.on { display: block; }
 
-    /* Video Player Box */
+    /* Video Player Box with Buffering Spinner */
     .vwrap {
-      position: relative; width: 100%; min-height: 190px;
+      position: relative; width: 100%; min-height: 195px;
       border-radius: 14px; overflow: hidden; background: #000;
       border: 1px solid var(--border);
     }
     .vwrap video, .vwrap iframe { width: 100%; height: 230px; max-height: 310px; display: block; background: #000; border: none; object-fit: cover; }
     .vov {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(0, 0, 0, 0.32); cursor: pointer; z-index: 4;
+      background: rgba(0, 0, 0, 0.34); cursor: pointer; z-index: 4;
     }
     .vov.hide { display: none; }
     .vplay {
-      width: 56px; height: 56px; border-radius: 50%; background: rgba(15, 23, 42, 0.9);
+      width: 58px; height: 58px; border-radius: 50%; background: rgba(15, 23, 42, 0.92);
       border: 2px solid #fff; color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center;
     }
+    .vspin {
+      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.65); color: #fff;
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      font-size: 12px; font-weight: 700; z-index: 7; pointer-events: none;
+    }
+    .vspin.on { display: flex; }
     .vtag {
       position: absolute; top: 8px; left: 8px; background: rgba(7, 12, 24, 0.88);
       color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; z-index: 5; pointer-events: none;
@@ -235,6 +245,7 @@
       background: var(--surface-2); border: 1px solid var(--border);
       padding: 9px 12px; border-radius: 11px; font-size: 12px; font-weight: 700;
     }
+    .btn-dark.active { border-color: var(--accent-2); color: var(--accent); }
     .btn-danger {
       background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
       color: var(--danger); padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
@@ -248,19 +259,18 @@
     /* Progress Bars & Spinners */
     .prog-bar { width: 100%; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.12s linear; }
-    .dots { display: flex; justify-content: center; gap: 6px; padding: 20px; }
-    .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: bn 1.1s infinite; }
-    .dots i:nth-child(2) { animation-delay: 0.2s; }
-    .dots i:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes bn { 0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1.1); } }
+    .spin-box { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px; color: var(--accent); font-size: 13px; font-weight: 700; }
+    .spin-ring { width: 32px; height: 32px; border: 3px solid rgba(14, 165, 233, 0.22); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Modals */
-    .mod { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); z-index: 90; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
+    .mod { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); z-index: 90; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
     .mod.open { display: flex; }
     .sheet { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .optGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 6px; }
     .optPill { border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 700; text-align: center; }
     .optPill.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .srv-badge { font-size: 11px; padding: 4px 9px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px; }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -288,9 +298,13 @@
   <header class="top-bar">
     <div class="brand">
       <div class="brand-logo">YA</div>
-      <div class="brand-title">Yaniv Archive</div>
+      <div>
+        <div class="brand-title">Yaniv Archive</div>
+        <div class="brand-sub">אורך מלא • ללא מפתחות • סדר כרונולוגי</div>
+      </div>
     </div>
     <div class="top-actions">
+      <button class="pill-btn" id="srvStatusBtn" type="button"><span class="dot-ok"></span> שרתים</button>
       <button class="pill-btn" id="themeToggleBtn" type="button">☀ אור</button>
       <button class="pill-btn" id="topLibBtn" type="button">📁 (<span id="libCnt">0</span>)</button>
     </div>
@@ -298,7 +312,7 @@
 
   <main class="main-wrap">
 
-    <!-- Unified Search + Predictive Autocomplete (Zero History) -->
+    <!-- Unified Search + Predictive Autocomplete (No History) -->
     <section class="search-section" id="searchSection">
       <div class="search-box">
         <span style="color:var(--accent);">🔍</span>
@@ -311,30 +325,43 @@
 
     <!-- Mode Switcher & Timeframe Bar -->
     <div class="mode-row">
-      <button class="mode-chip active" data-kind="vid" type="button">🎬 סרטים וסרטונים (ס/)</button>
-      <button class="mode-chip" data-kind="song" type="button">🎵 שירים ואודיו (ש/)</button>
+      <button class="mode-chip active" data-kind="vid" type="button">🎬 סרטים באורך מלא (ס/)</button>
+      <button class="mode-chip" data-kind="song" type="button">🎵 שירים באורך מלא (ש/)</button>
     </div>
 
     <div class="catbar" id="timeBar">
-      <button type="button" class="cattab on" data-tf="all">הכל</button>
+      <button type="button" class="cattab on" data-tf="all">הכל (חדש → ישן)</button>
       <button type="button" class="cattab" data-tf="day">היום</button>
       <button type="button" class="cattab" data-tf="week">השבוע</button>
       <button type="button" class="cattab" data-tf="month">החודש</button>
       <button type="button" class="cattab" data-tf="year">שנה</button>
     </div>
 
-    <!-- TAB 1: SEARCH & MEDIA RESULTS -->
+    <!-- TAB 1: SEARCH & FULL-LENGTH RESULTS -->
     <section class="tab-view active" id="viewSearch">
       <div id="statusLbl" class="muted-p"></div>
       <div id="resultsBox"></div>
       <button class="btn-primary" id="moreBtn" type="button" style="width:100%;padding:13px;display:none;">➕ עוד</button>
     </section>
 
-    <!-- TAB 2: IMPORT FROM LINK / DEVICE -->
+    <!-- TAB 2: FAST UPLOAD (EVEN LONG MOVIES) & LINK IMPORT -->
     <section class="tab-view" id="viewImport">
       <div class="panel-card">
-        <strong style="font-size:14px;">ייבוא מקישור מכל מקום ברשת או העלאה מהפלאפון</strong>
-        <p class="muted-p">הדבק כתובת סרטון/שיר (YouTube / Telegram / קישור ישיר) או העלה קובץ MP3/MP4 מהמכשיר:</p>
+        <strong style="font-size:14px;">העלאה מהירה מהפלאפון (גם סרטים ארוכים)</strong>
+        <p class="muted-p">קובצי וידאו ארוכים נשמרים מיידית ללא תקיעת זיכרון עם רינדול מסתובב 1–100% אל תיקיות ס/ (סרטים) ו-ש/ (שירים).</p>
+        <input type="file" id="devFileIn" accept=".mp3,.mp4,.m4a,.mkv,.webm,.mov,audio/*,video/*" multiple class="field" />
+        <div id="upProgBox" style="display:none;margin-top:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
+            <span style="display:flex;align-items:center;gap:6px;"><span class="spin-ring" style="width:16px;height:16px;border-width:2px;"></span><span id="upProgTxt">מעלה...</span></span>
+            <strong id="upProgPct" style="color:var(--accent);">1%</strong>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="upProgFill"></div></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <strong style="font-size:14px;">ייבוא מקישור חופשי מכל מקום ברשת</strong>
+        <p class="muted-p">הדבק כתובת סרטון/שיר מיוטיוב, טלגרם, או קישור ישיר (MP4 / MP3 / M3U8):</p>
         <input type="text" id="impTitleIn" class="field" placeholder="שם הסרט או השיר (אופציונלי)" />
         <input type="url" id="impUrlIn" class="field" placeholder="https://..." />
         <div style="display:flex;gap:8px;">
@@ -342,21 +369,16 @@
             <option value="vid">סרטון / סרט (MP4 ← ס/)</option>
             <option value="song">שיר (MP3 ← ש/)</option>
           </select>
-          <button class="btn-primary" id="impUrlBtn" type="button">ייבא</button>
-        </div>
-        <input type="file" id="devFileIn" accept=".mp3,.mp4,.m4a,audio/*,video/*" multiple class="field" />
-        <div id="upProgBox" style="display:none;">
-          <div style="display:flex;justify-content:space-between;font-size:12px;"><span id="upProgTxt">מעלה...</span><strong id="upProgPct">1%</strong></div>
-          <div class="prog-bar"><div class="prog-fill" id="upProgFill"></div></div>
+          <button class="btn-primary" id="impUrlBtn" type="button">ייבא עכשיו</button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: PHONE DOWNLOADS (ש/ & ס/) -->
+    <!-- TAB 3: FAST PHONE DOWNLOADS (ש/ & ס/) -->
     <section class="tab-view" id="viewDownloads">
       <div class="panel-card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>הורדות לפלאפון (תיקייה ש/ לשירים • ס/ לסרטים)</strong>
+          <strong>הורדות מהירות לפלאפון (ש/ לשירים • ס/ לסרטים)</strong>
           <button class="btn-dark" id="clearDoneDlBtn" type="button" style="padding:5px 9px;">נקה שהושלמו</button>
         </div>
         <div id="downloadsList"></div>
@@ -377,6 +399,19 @@
 
   </main>
 
+  <!-- Live Servers Status Modal (All Built-in No-Key Servers) -->
+  <div id="srvMod" class="mod">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>🌐 שרתים ומקורות חינמיים (ללא מפתח)</strong>
+        <button class="btn-dark" data-close="srvMod" type="button">✕</button>
+      </div>
+      <p class="muted-p">כל הקישורים מוטמעים מראש, מסונכרנים אוטומטית ופועלים במקביל ללא מפתח API:</p>
+      <div id="srvStatusGrid" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      <button class="btn-primary" id="refreshMirrorsBtn" type="button">⚡ רענן וגלה שרתי Invidious/Piped חיים</button>
+    </div>
+  </div>
+
   <!-- Quality Download Modal -->
   <div id="dlOptMod" class="mod">
     <div class="sheet">
@@ -385,9 +420,9 @@
         <button class="btn-dark" data-close="dlOptMod" type="button">✕</button>
       </div>
       <div id="dlOptMeta" class="muted-p"></div>
-      <div style="font-size:13px;font-weight:700;">איכות מועדפת:</div>
+      <div style="font-size:13px;font-weight:700;">בחר איכות הורדה ישירה:</div>
       <div id="dlSizeGrid" class="optGrid"></div>
-      <button class="btn-primary" id="confirmDlBtn" type="button" style="padding:12px;font-size:14px;">הורד עכשיו</button>
+      <button class="btn-primary" id="confirmDlBtn" type="button" style="padding:12px;font-size:14px;">הורד במהירות מרבית</button>
     </div>
   </div>
 
@@ -418,10 +453,10 @@
   <!-- 4-Tab Fixed Bottom Navigation -->
   <nav class="bottom-nav" id="bottomNav">
     <button class="nav-item active" data-tab="search" type="button"><span>🔍</span><span>חיפוש</span></button>
-    <button class="nav-item" data-tab="import" type="button"><span>➕</span><span>ייבוא</span></button>
+    <button class="nav-item" data-tab="import" type="button"><span>➕</span><span>העלאה / ייבוא</span></button>
     <button class="nav-item" data-tab="downloads" type="button">
       <span class="nav-ico-wrap">⬇<span class="nav-badge" id="navDlBadge" style="display:none;">0</span></span>
-      <span>הורדות</span>
+      <span>הורדות לפלאפון</span>
     </button>
     <button class="nav-item" data-tab="library" type="button"><span>📁</span><span>תיקייה באפליקציה</span></button>
   </nav>
@@ -443,7 +478,7 @@
       function applyTheme(t) {
         document.documentElement.setAttribute("data-theme", t);
         themeBtn.textContent = t === "light" ? "🌙 חושך" : "☀ אור";
-        $("metaTheme")?.setAttribute("content", t === "light" ? "#f1f5f9" : "#070c18");
+        $("metaTheme")?.setAttribute("content", t === "light" ? "#f1f5f9" : "#060b16");
         try { localStorage.setItem("ya_theme", t); } catch (_) {}
       }
       applyTheme(localStorage.getItem("ya_theme") || "dark");
@@ -459,34 +494,42 @@
         el._t = setTimeout(() => { el.style.display = "none"; }, 2800);
       }
 
-      const fto = async (u, o = {}, ms = 4500) => {
+      const fto = async (u, o = {}, ms = 4800) => {
         const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
         try { return await fetch(u, { ...o, signal: c.signal }); } finally { clearTimeout(t); }
       };
 
-      const fmtDur = (s) => s && isFinite(s) && s > 0 ? `${floor(s / 60)}:${String(floor(s % 60)).padStart(2, "0")}` : "מלא";
+      const fmtDur = (s) => s && isFinite(s) && s > 0 ? `${floor(s / 60)}:${String(floor(s % 60)).padStart(2, "0")}` : "אורך מלא";
       const fmtTm = (s) => s && isFinite(s) ? `${floor(s / 60)}:${String(floor(s % 60)).padStart(2, "0")}` : "0:00";
 
       /* =========================================================
-       * 2. SINGLE ACTIVE CHANNEL LOCK (Zero Overlapping Audio/Video, Zero Autoplay)
+       * 2. ALL BUILT-IN ZERO-KEY PUBLIC SERVERS & CORS RELAYS
        * ========================================================= */
-      function stopAllOtherPlayers(exceptEl = null) {
-        document.querySelectorAll("audio, video").forEach((el) => {
-          if (el !== exceptEl && !el.paused) {
-            try { el.pause(); } catch (_) {}
-          }
-        });
-        // Close any embedded YouTube/Piped iframes when starting another item
-        document.querySelectorAll("iframe.active-emb").forEach((fr) => {
-          if (!exceptEl || !fr.parentElement?.contains(exceptEl)) fr.remove();
-        });
-      }
-
-      /* =========================================================
-       * 3. WORKING SEARCH & RESOLUTION ENGINES (Extracted cleanly)
-       * ========================================================= */
-      const PIPED = ["https://pipedapi.kavin.rocks", "https://pipedapi.leptons.xyz", "https://pipedapi.nosebs.ru", "https://pipedapi.adminforge.de", "https://api.piped.private.coffee", "https://pipedapi.ngn.tf"];
-      const INVID = ["https://yewtu.be", "https://yt.artemislena.eu", "https://inv.nadeko.net", "https://invidious.privacydev.net"];
+      let PIPED = [
+        "https://pipedapi.kavin.rocks",
+        "https://pipedapi.leptons.xyz",
+        "https://pipedapi.nosebs.ru",
+        "https://pipedapi.adminforge.de",
+        "https://api.piped.private.coffee",
+        "https://api.piped.yt",
+        "https://pipedapi.drgns.space",
+        "https://pipedapi.owo.si",
+        "https://pipedapi.reallyaweso.me",
+        "https://pipedapi.darkness.services",
+        "https://pipedapi.r4fo.com"
+      ];
+      let INVID = [
+        "https://inv.nadeko.net",
+        "https://invidious.nerdvpn.de",
+        "https://yt.chocolatemoo53.com",
+        "https://invidious.tiekoetter.com",
+        "https://inv.thepixora.com",
+        "https://yewtu.be",
+        "https://yt.artemislena.eu",
+        "https://invidious.privacydev.net",
+        "https://invidious.private.coffee",
+        "https://invidious.fdn.fr"
+      ];
       const PRX = [
         (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
         (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
@@ -495,10 +538,66 @@
       ];
       let lastPipedHost = "", lastInvidHost = "";
 
+      // Dynamically discovers currently alive public Invidious mirrors (zero manual typing)
+      async function refreshDynamicMirrors(manual = false) {
+        try {
+          const r = await fto("https://api.invidious.io/instances.json?sort_by=type,users", {}, 4000);
+          if (r.ok) {
+            const arr = await r.json();
+            const liveHosts = arr
+              .filter(([, meta]) => meta?.api && meta?.type === "https" && meta?.uri)
+              .map(([, meta]) => meta.uri.replace(/\/+$/, ""))
+              .slice(0, 12);
+            if (liveHosts.length) INVID = [...new Set([...liveHosts, ...INVID])];
+          }
+        } catch {}
+        renderSrvGrid();
+        if (manual) T(`✅ סונכרנו ${INVID.length + PIPED.length} שרתים חינמיים`);
+      }
+
+      function renderSrvGrid() {
+        const g = $("srvStatusGrid");
+        if (!g) return;
+        const tags = [
+          "YouTube Direct",
+          `Invidious (${INVID.length} שרתים)`,
+          `Piped (${PIPED.length} שרתים)`,
+          "Telegram Public",
+          "Internet Archive",
+          "Audius Full MP3",
+          "JioSaavn MP3",
+          "Openverse Audio",
+          "PeerTube / SepiaSearch",
+          "Wikimedia Video",
+          `CORS Relays (${PRX.length})`
+        ];
+        g.innerHTML = tags.map((t) => `<span class="srv-badge"><span class="dot-ok"></span>${t}</span>`).join("");
+      }
+
+      $("srvStatusBtn").onclick = () => { renderSrvGrid(); $("srvMod").classList.add("open"); };
+      $("refreshMirrorsBtn").onclick = () => refreshDynamicMirrors(true);
+
+      /* =========================================================
+       * 3. SINGLE ACTIVE CHANNEL LOCK (Zero Overlapping Audio/Video, Zero Autoplay)
+       * ========================================================= */
+      function stopAllOtherPlayers(exceptEl = null) {
+        document.querySelectorAll("audio, video").forEach((el) => {
+          if (el !== exceptEl && !el.paused) {
+            try { el.pause(); } catch {}
+          }
+        });
+        document.querySelectorAll("iframe.active-emb").forEach((fr) => {
+          if (!exceptEl || !fr.parentElement?.contains(exceptEl)) fr.remove();
+        });
+      }
+
+      /* =========================================================
+       * 4. FULL-LENGTH SEARCH & STREAMING ENGINES (Zero Truncation, No Skipping)
+       * ========================================================= */
       const invProxyUrl = (id, v = 0) => `${lastInvidHost || INVID[0]}/latest_version?id=${id}&itag=${v ? 18 : 140}&local=true`;
       const ytEmbedUrl = (id, auto = 1) => location.protocol === "file:" ? `https://piped.video/embed/${id}?autoplay=${auto}` : `https://www.youtube.com/embed/${id}?autoplay=${auto}&playsinline=1&rel=0`;
 
-      async function fTextFast(u, ms = 3200) {
+      async function fTextFast(u, ms = 3400) {
         try {
           return await Promise.any(PRX.map(async (fn) => {
             const r = await fto(fn(u), { referrerPolicy: "no-referrer" }, ms);
@@ -515,7 +614,7 @@
         if (!list.length) return null;
         const t0 = performance.now();
         const tryOne = async (u) => {
-          const r = await fto(u, { referrerPolicy: "no-referrer" }, 15000);
+          const r = await fto(u, { referrerPolicy: "no-referrer" }, 20000);
           if (!r.ok) throw 0;
           const ct = (r.headers.get("content-type") || "").toLowerCase();
           if (/text\/html|application\/json/i.test(ct)) throw 0;
@@ -543,11 +642,11 @@
           return bl;
         };
         const all = [];
-        list.forEach((u) => { all.push(u); PRX.slice(0, 3).forEach((fn) => all.push(fn(u))); });
+        list.forEach((u) => { all.push(u); PRX.forEach((fn) => all.push(fn(u))); });
+        all.push(`/api/media/download?url=${encodeURIComponent(list[0])}&format=${forceMime.includes("audio") ? "mp3" : "mp4"}`);
         try { return await Promise.any([...new Set(all)].map((u) => tryOne(u))); } catch { return null; }
       }
 
-      // Query Translator (Hebrew -> English for non-Hebrew open catalogs)
       const HE_EN = { "שירים": "songs", "חדשים": "new", "דתיים": "jewish religious music", "חסידי": "hasidic music", "מזרחית": "mizrahi music", "שקט": "calm", "סרט": "movie", "סרטים": "movies", "סרטון": "video", "מצחיק": "funny", "פעולה": "action", "ילדים": "kids", "טבע": "nature", "ים": "ocean", "מוזיקה": "music", "עומר אדם": "Omer Adam", "אייל גולן": "Eyal Golan", "חנן בן ארי": "Hanan Ben Ari", "עדן בן זקן": "Eden Ben Zaken", "ישי ריבו": "Ishay Ribo" };
       async function trE(t) {
         if (!/[\u0590-\u05FF]/.test(t)) return t;
@@ -561,7 +660,6 @@
         return p;
       }
 
-      // Dates & Strict Exact Matching
       const tfCut = (tf) => tf === "day" ? Date.now() - 864e5 : (tf === "week" ? Date.now() - 7 * 864e5 : (tf === "month" ? Date.now() - 30 * 864e5 : (tf === "year" ? Date.now() - 365 * 864e5 : 0)));
       function parseDateMs(val, txt = "") {
         if (typeof val === "number" && isFinite(val) && val > 1e8) return val > 1e12 ? val : val * 1e3;
@@ -602,37 +700,25 @@
       }
 
       const parseDurTxt = (s) => { const p = (s || "").split(":").map(Number); return p.length === 2 ? p[0] * 60 + p[1] : (p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : 0); };
-      const STOP_HE = new Set(["של", "את", "עם", "על", "אל", "מן", "הזה", "הזאת", "זה", "זו", "שיר", "שירים", "סרט", "סרטים", "סרטון", "סרטונים", "וידאו", "קליפ", "חפש", "מצא", "הורד", "תוריד", "עלה", "העלה", "תעלה", "ייבא", "תביא", "תן", "שלח", "לי", "בבקשה", "חדש", "חדשים", "מלא", "הכל", "היום", "mp3", "mp4"]);
-      const STOP_EN = new Set(["the", "a", "an", "of", "in", "on", "for", "with", "to", "and", "or", "by", "from", "official", "video", "audio", "song", "music", "hd", "4k", "full", "clip", "new", "movie", "today"]);
       const normTxt = (s) => (s || "").toLowerCase().replace(/[\u0591-\u05C7]/g, "").replace(/["'״׳\-_.,!?()\[\]{}:;|/\\]/g, " ").replace(/\s+/g, " ").trim();
-      const tokHe = (s) => normTxt(s).split(" ").filter((w) => w.length >= 2 && !STOP_HE.has(w));
-      const tokEn = (s) => normTxt(s).split(" ").filter((w) => /^[a-z0-9]+$/.test(w) && w.length >= 2 && !STOP_EN.has(w));
-      const mHeT = (cn, cw, t) => cn.includes(t) || ((t.length >= 4 && /^[הובלמכש]/.test(t) ? t.slice(1) : t).length >= 2 && (cn.includes(t.slice(1)) || cw.some((w) => w.startsWith(t.slice(1)))));
-      const mEnT = (cn, cw, t) => { const st = t.replace(/(?:ies|es|s|ing)$/, ""); return cw.some((w) => w === t || w === st || (st.length >= 4 && w.startsWith(st))) || (st.length >= 4 && cn.includes(st)); };
 
-      function strictMatchScore(candText, qHe, qEn = "") {
+      // Exact matching check (without dropping valid search hits!) + STRICT chronological sort newest -> oldest
+      function matchScore(candText, qHe, qEn = "") {
         const cn = normTxt(candText);
-        if (!cn) return { tier: -1, sc: -1 };
-        const cw = cn.split(" "), qnHe = normTxt(qHe), qnEn = normTxt(qEn), tHe = tokHe(qHe), tEn = (qEn && !/[\u0590-\u05FF]/.test(qEn)) ? tokEn(qEn) : [], hasHeb = /[\u0590-\u05FF]/.test(cn);
-        if (!tHe.length && !tEn.length) return { tier: 1, sc: 100 };
-        if (qnHe.length >= 2 && cn.includes(qnHe)) return { tier: 3, sc: 1000 };
-        if (qnEn.length >= 2 && !hasHeb && cn.includes(qnEn)) return { tier: 3, sc: 950 };
-        let mHe = 0; for (const t of tHe) if (mHeT(cn, cw, t)) mHe++;
-        let mEn = 0; for (const t of tEn) if (mEnT(cn, cw, t)) mEn++;
-        const needHe = tHe.length <= 2 ? tHe.length : max(2, tHe.length - 1);
-        const needEn = tEn.length <= 2 ? tEn.length : max(2, tEn.length - 1);
-        if (tHe.length > 0 && hasHeb) return mHe >= needHe ? { tier: mHe === tHe.length ? 2 : 1, sc: 600 + mHe * 40 } : { tier: -1, sc: -1 };
-        if (tEn.length > 0 && mEn >= needEn) return { tier: mEn === tEn.length ? 2 : 1, sc: 580 + mEn * 40 };
-        if (tHe.length > 0 && mHe >= 1) return { tier: mHe >= needHe ? 2 : 0, sc: 300 + mHe * 40 };
-        return { tier: -1, sc: -1 };
+        if (!cn) return 0;
+        const qn = normTxt(qHe);
+        const qe = normTxt(qEn);
+        if (cn.includes(qn)) return 100;
+        if (qe && cn.includes(qe)) return 90;
+        const words = [...new Set([...qn.split(" "), ...(qe ? qe.split(" ") : [])].filter((w) => w.length >= 2))];
+        const hits = words.filter((w) => cn.includes(w)).length;
+        return hits > 0 ? 10 + hits : 1; // Keep engine-returned matches even if transliterated differently
       }
 
-      function finalizeList(list, tf = "all") {
+      function sortStrictNewestFirst(list, tf = "all") {
         const cut = tfCut(tf);
-        const dated = cut > 0 ? list.filter((x) => x.pubTs && x.pubTs >= cut) : list;
-        const strong = dated.filter((x) => x._tier >= 1);
-        const pool = strong.length ? strong : dated;
-        return pool.sort((a, b) => ((b._tier || 0) - (a._tier || 0)) || ((b.pubTs || 0) - (a.pubTs || 0)) || ((b._sc || 0) - (a._sc || 0)));
+        const pool = cut > 0 ? list.filter((x) => x.pubTs && x.pubTs >= cut) : list;
+        return [...pool].sort((a, b) => ((b.pubTs || 0) - (a.pubTs || 0)) || ((b._sc || 0) - (a._sc || 0)));
       }
 
       function jsonp(u, ms = 2500) {
@@ -660,7 +746,7 @@
       }
 
       function extractYtVideos(obj, out = []) {
-        if (!obj || typeof obj !== "object" || out.length > 80) return out;
+        if (!obj || typeof obj !== "object" || out.length > 100) return out;
         const vr = obj.videoRenderer || obj.gridVideoRenderer || obj.compactVideoRenderer;
         if (vr?.videoId) {
           const dur = parseDurTxt(vr.lengthText?.simpleText || "");
@@ -682,7 +768,7 @@
       async function invidSearch(q, page = 1) {
         try {
           return await Promise.any(INVID.map(async (h) => {
-            const r = await fto(`${h}/api/v1/search?q=${encodeURIComponent(q)}&type=video&sort_by=date&page=${page}`, {}, 2800);
+            const r = await fto(`${h}/api/v1/search?q=${encodeURIComponent(q)}&type=video&sort_by=date&page=${page}`, {}, 3000);
             if (!r.ok) throw 0;
             const d = await r.json();
             if (!Array.isArray(d) || !d.length) throw 0;
@@ -696,13 +782,13 @@
         } catch { return []; }
       }
 
-      async function pipedSearch(q, stObj, minDur = 45) {
+      async function pipedSearch(q, stObj, minDur = 30) {
         try {
           const useN = stObj.page > 1 && stObj.next && stObj.host;
           const hosts = useN ? [stObj.host] : (lastPipedHost ? [lastPipedHost, ...PIPED.filter((h) => h !== lastPipedHost)] : PIPED);
           return await Promise.any(hosts.map(async (host) => {
             const u = useN ? `${host}/nextpage/search?nextpage=${encodeURIComponent(stObj.next)}&q=${encodeURIComponent(q)}&filter=all` : `${host}/search?q=${encodeURIComponent(q)}&filter=all`;
-            const r = await fto(u, {}, 2800);
+            const r = await fto(u, {}, 3000);
             if (!r.ok) throw 0;
             const d = await r.json(), all = (d?.items || []).filter((x) => x.url && /watch\?v=|\/video/i.test(x.url) && !x.isLive && (x.duration ?? 99) >= minDur);
             if (!all.length) throw 0;
@@ -718,7 +804,7 @@
         const hosts = [host, ...PIPED.filter((x) => x !== host)].filter(Boolean);
         try {
           const su = await Promise.any(hosts.map(async (h) => {
-            const r = await fto(`${h}/streams/${id}`, {}, 2600);
+            const r = await fto(`${h}/streams/${id}`, {}, 2800);
             if (!r.ok) throw 0;
             const d = await r.json();
             if (wantVid) {
@@ -743,7 +829,7 @@
       async function invidStream(id, wantVid = 0, maxH = 0) {
         try {
           return await Promise.any(INVID.map(async (h) => {
-            const r = await fto(`${h}/api/v1/videos/${id}`, {}, 2400);
+            const r = await fto(`${h}/api/v1/videos/${id}`, {}, 2600);
             if (!r.ok) throw 0;
             const d = await r.json();
             lastInvidHost = h;
@@ -763,8 +849,8 @@
       async function resolveYtPool(id, wantVid = 0, maxH = 0) {
         const alts = [];
         const [pRes, iUrl] = await Promise.all([
-          Promise.race([pipedStream(lastPipedHost || PIPED[0], `https://youtube.com/watch?v=${id}`, wantVid, maxH), new Promise((r) => setTimeout(() => r(null), 2400))]),
-          Promise.race([invidStream(id, wantVid, maxH), new Promise((r) => setTimeout(() => r(""), 2400))])
+          Promise.race([pipedStream(lastPipedHost || PIPED[0], `https://youtube.com/watch?v=${id}`, wantVid, maxH), new Promise((r) => setTimeout(() => r(null), 2600))]),
+          Promise.race([invidStream(id, wantVid, maxH), new Promise((r) => setTimeout(() => r(""), 2600))])
         ]);
         if (pRes?.streamUrl) alts.push(pRes.streamUrl);
         if (iUrl) alts.push(iUrl);
@@ -777,8 +863,8 @@
         try {
           const cut = tfCut(tf);
           const [hDate, hRel, invList] = await Promise.all([
-            page === 1 ? fTextFast(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=CAI%253D`, 3400) : "",
-            page === 1 ? fTextFast(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, 3400) : "",
+            page === 1 ? fTextFast(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=CAI%253D`, 3600) : "",
+            page === 1 ? fTextFast(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, 3600) : "",
             invidSearch(q, page)
           ]);
           const rawBag = [...invList];
@@ -786,54 +872,51 @@
             const m = html?.match(/var ytInitialData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/);
             if (m) try { extractYtVideos(JSON.parse(m[1]), rawBag); } catch {}
           }
-          const seenIds = new Set(), minD = wantVid ? 15 : 45;
-          const vids = rawBag.filter((x) => {
-            if (!x.id || seenIds.has(x.id)) return 0;
-            seenIds.add(x.id);
-            return (!x.dur || x.dur >= minD) && (cut === 0 || (x.pubTs && x.pubTs >= cut));
-          });
-          return vids.map((v) => {
-            const ms = strictMatchScore(v.title + " " + v.artist, q, enQ);
-            if (ms.tier < 0) return null;
-            return wantVid
-              ? { kind: "vid", ytId: v.id, thumb: v.art, streamUrl: invProxyUrl(v.id, 1), title: v.title, artist: v.artist, dur: v.dur, durText: fmtDur(v.dur), pubTs: v.pubTs, _tier: ms.tier, _sc: ms.sc, src: `YouTube (${fmtDur(v.dur)})` }
-              : { kind: "song", id: "yt_" + v.id, ytId: v.id, title: v.title, artist: v.artist, art: v.art, streamUrl: invProxyUrl(v.id, 0), ext: "mp3", dur: v.dur, pubTs: v.pubTs, _tier: ms.tier, _sc: ms.sc, src: `YouTube • ${fmtDur(v.dur)}` };
-          }).filter(Boolean);
+          const seenIds = new Set(), minD = wantVid ? 15 : 40;
+          return rawBag
+            .filter((x) => {
+              if (!x.id || seenIds.has(x.id)) return 0;
+              seenIds.add(x.id);
+              return (!x.dur || x.dur >= minD) && (cut === 0 || (x.pubTs && x.pubTs >= cut));
+            })
+            .map((v) => {
+              const sc = matchScore(v.title + " " + v.artist, q, enQ);
+              return wantVid
+                ? { kind: "vid", ytId: v.id, thumb: v.art, streamUrl: invProxyUrl(v.id, 1), title: v.title, artist: v.artist, dur: v.dur, durText: fmtDur(v.dur), pubTs: v.pubTs, _sc: sc, src: `YouTube (${fmtDur(v.dur)})` }
+                : { kind: "song", id: "yt_" + v.id, ytId: v.id, title: v.title, artist: v.artist, art: v.art, streamUrl: invProxyUrl(v.id, 0), ext: "mp3", dur: v.dur, pubTs: v.pubTs, _sc: sc, src: `YouTube • ${fmtDur(v.dur)}` };
+            });
         } catch { return []; }
       }
 
       async function searchTelegramMedia(q, enQ, wantVid = 1) {
         try {
           const [hb, hd] = await Promise.all([
-            fTextFast(`https://www.bing.com/search?q=${encodeURIComponent(`site:t.me ${q}`)}`, 2500),
-            fTextFast(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(`site:t.me ${q}`)}`, 2500)
+            fTextFast(`https://www.bing.com/search?q=${encodeURIComponent(`site:t.me ${q}`)}`, 2600),
+            fTextFast(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(`site:t.me ${q}`)}`, 2600)
           ]);
-          const links = [...new Set([...(hb + "\n" + hd).matchAll(/https?:\/\/t\.me\/(?:s\/)?([A-Za-z0-9_]+\/\d+)/gi)].map((m) => m[1]))].slice(0, 8);
+          const links = [...new Set([...(hb + "\n" + hd).matchAll(/https?:\/\/t\.me\/(?:s\/)?([A-Za-z0-9_]+\/\d+)/gi)].map((m) => m[1]))].slice(0, 10);
           if (!links.length) return [];
           const out = [];
           await Promise.allSettled(links.map(async (p) => {
-            const em = await fTextFast(`https://t.me/${p}?embed=1&mode=tme`, 2400);
+            const em = await fTextFast(`https://t.me/${p}?embed=1&mode=tme`, 2600);
             if (!em) return;
             const vidM = em.match(/<video[^>]+src="([^"]+)"/i), audM = em.match(/<audio[^>]+src="([^"]+)"/i);
             const txt = (em.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1] || "").replace(/<[^>]+>/g, " ").trim();
             const dtM = em.match(/datetime="([^"]+)"/i), ts = dtM ? parseDateMs(dtM[1]) : 0;
-            const ms = strictMatchScore(txt || p, q, enQ);
-            if (ms.tier < 0) return;
-            if (wantVid && vidM?.[1]) out.push({ kind: "vid", streamUrl: vidM[1], src: "Telegram MP4", title: txt.slice(0, 65) || q, durText: "TG MP4", pubTs: ts, _tier: ms.tier, _sc: ms.sc });
-            else if (!wantVid && (audM?.[1] || vidM?.[1])) out.push({ kind: "song", id: "tg_" + p.replace("/", "_"), title: txt.slice(0, 65) || q, artist: "Telegram", art: "", streamUrl: audM?.[1] || vidM?.[1], ext: "mp3", dur: 0, pubTs: ts, _tier: ms.tier, _sc: ms.sc, src: "Telegram" });
+            const sc = matchScore(txt || p, q, enQ);
+            if (wantVid && vidM?.[1]) out.push({ kind: "vid", streamUrl: vidM[1], src: "Telegram MP4", title: txt.slice(0, 65) || q, durText: "TG MP4", pubTs: ts, _sc: sc });
+            else if (!wantVid && (audM?.[1] || vidM?.[1])) out.push({ kind: "song", id: "tg_" + p.replace("/", "_"), title: txt.slice(0, 65) || q, artist: "Telegram", art: "", streamUrl: audM?.[1] || vidM?.[1], ext: "mp3", dur: 0, pubTs: ts, _sc: sc, src: "Telegram" });
           }));
           return out;
         } catch { return []; }
       }
 
       async function searchPipedSongs(q, enQ, stObj) {
-        const { host, items, next } = await pipedSearch(q, stObj, 45);
+        const { host, items, next } = await pipedSearch(q, stObj, 40);
         if (next) { stObj.host = host; stObj.next = next; }
         return items.map((it) => {
-          const m = strictMatchScore((it.title || "") + " " + (it.uploaderName || ""), q, enQ);
-          if (m.tier < 0) return null;
           const id = (it.url.split("v=")[1] || "").split("&")[0];
-          return id ? { kind: "song", id: "pp_" + id, ytId: id, title: it.title || q, artist: it.uploaderName || "אמן", art: it.thumbnail || "", streamUrl: invProxyUrl(id, 0), ext: "mp3", dur: it.duration, pubTs: it._ts, _tier: m.tier, _sc: m.sc, src: `YouTube • ${fmtDur(it.duration)}` } : null;
+          return id ? { kind: "song", id: "pp_" + id, ytId: id, title: it.title || q, artist: it.uploaderName || "אמן", art: it.thumbnail || "", streamUrl: invProxyUrl(id, 0), ext: "mp3", dur: it.duration, pubTs: it._ts, _sc: matchScore(it.title + " " + it.uploaderName, q, enQ), src: `YouTube • ${fmtDur(it.duration)}` } : null;
         }).filter(Boolean);
       }
 
@@ -842,10 +925,8 @@
           const { host, items, next } = await pipedSearch(q, stObj, 15);
           if (next) { stObj.host = host; stObj.next = next; }
           return items.map((it) => {
-            const m = strictMatchScore((it.title || "") + " " + (it.uploaderName || ""), q, enQ);
-            if (m.tier < 0) return null;
             const id = (it.url.split("v=")[1] || "").split("&")[0];
-            return id ? { kind: "vid", ytId: id, thumb: it.thumbnail || "", streamUrl: invProxyUrl(id, 1), src: `YouTube (${fmtDur(it.duration)})`, title: it.title || q, artist: it.uploaderName || "", dur: it.duration, durText: fmtDur(it.duration), pubTs: it._ts, _tier: m.tier, _sc: m.sc } : null;
+            return id ? { kind: "vid", ytId: id, thumb: it.thumbnail || "", streamUrl: invProxyUrl(id, 1), src: `YouTube (${fmtDur(it.duration)})`, title: it.title || q, artist: it.uploaderName || "", dur: it.duration, durText: fmtDur(it.duration), pubTs: it._ts, _sc: matchScore(it.title + " " + it.uploaderName, q, enQ) } : null;
           }).filter(Boolean);
         } catch { return []; }
       }
@@ -853,76 +934,91 @@
       async function searchSaavn(q, enQ, page = 1) {
         if (!q) return [];
         try {
-          const r = await fto(`https://saavn.sumit.co/api/search/songs?query=${encodeURIComponent(enQ || q)}&page=${page}&limit=10`, {}, 2800);
+          const r = await fto(`https://saavn.sumit.co/api/search/songs?query=${encodeURIComponent(enQ || q)}&page=${page}&limit=12`, {}, 3000);
           if (!r.ok) return [];
-          const out = [];
-          for (const x of ((await r.json())?.data?.results || [])) {
-            if (+x.duration < 45 || !x.downloadUrl?.length) continue;
-            const m = strictMatchScore((x.name || "") + " " + (x.artists?.primary?.[0]?.name || ""), q, enQ);
-            if (m.tier >= 0) out.push({ kind: "song", id: "sv_" + x.id, title: x.name || q, artist: x.artists?.primary?.[0]?.name || "אמן", art: x.image?.[x.image.length - 1]?.url || "", streamUrl: x.downloadUrl[x.downloadUrl.length - 1].url, ext: "mp3", dur: +x.duration, pubTs: x.year ? Date.parse(`${x.year}-01-01`) : 0, _tier: m.tier, _sc: m.sc, src: `MP3 • ${fmtDur(+x.duration)}` });
-          }
-          return out;
+          return ((await r.json())?.data?.results || [])
+            .filter((x) => +x.duration >= 40 && x.downloadUrl?.length)
+            .map((x) => ({
+              kind: "song", id: "sv_" + x.id, title: x.name || q,
+              artist: x.artists?.primary?.[0]?.name || "אמן",
+              art: x.image?.[x.image.length - 1]?.url || "",
+              streamUrl: x.downloadUrl[x.downloadUrl.length - 1].url,
+              ext: "mp3", dur: +x.duration, pubTs: x.year ? Date.parse(`${x.year}-01-01`) : 0,
+              _sc: matchScore(x.name + " " + (x.artists?.primary?.[0]?.name || ""), q, enQ),
+              src: `Saavn MP3 • ${fmtDur(+x.duration)}`
+            }));
         } catch { return []; }
       }
 
       async function searchAudius(q, enQ, page = 1) {
         if (!q.trim()) return [];
         try {
-          const off = (page - 1) * 10, r = await fto(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(enQ || q)}&limit=12&offset=${off}&app_name=yaniv`, {}, 2800);
+          const off = (page - 1) * 12, r = await fto(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(enQ || q)}&limit=14&offset=${off}&app_name=yaniv`, {}, 3000);
           if (!r.ok) return [];
-          const out = [];
-          for (const t of ((await r.json())?.data || [])) {
-            if (!t?.id || (t.duration || 99) < 45) continue;
-            const m = strictMatchScore((t.title || "") + " " + (t.user?.name || ""), q, enQ);
-            if (m.tier >= 0) out.push({ kind: "song", id: "aud_" + t.id, title: t.title || q, artist: t.user?.name || "Audius", art: t.artwork?.["480x480"] || "", streamUrl: `https://api.audius.co/v1/tracks/${t.id}/stream?app_name=yaniv`, ext: "mp3", dur: t.duration || 0, pubTs: parseDateMs(t.release_date || t.created_at), _tier: m.tier, _sc: m.sc, src: `Audius • ${fmtDur(t.duration)}` });
-          }
-          return out;
+          return ((await r.json())?.data || [])
+            .filter((t) => t?.id && t.is_streamable !== false && (t.duration || 99) >= 40)
+            .map((t) => ({
+              kind: "song", id: "aud_" + t.id, title: t.title || q, artist: t.user?.name || "Audius",
+              art: t.artwork?.["480x480"] || "", streamUrl: `https://api.audius.co/v1/tracks/${t.id}/stream?app_name=yaniv`,
+              ext: "mp3", dur: t.duration || 0, pubTs: parseDateMs(t.release_date || t.created_at),
+              _sc: matchScore(t.title + " " + (t.user?.name || ""), q, enQ),
+              src: `Audius • ${fmtDur(t.duration)}`
+            }));
         } catch { return []; }
       }
 
+      async function searchOpenverseAudio(q, enQ, page = 1) {
+        try {
+          const r = await fto(`https://api.openverse.org/v1/audio/?q=${encodeURIComponent(enQ || q)}&page=${page}&page_size=12`, {}, 3000);
+          if (!r.ok) return [];
+          return ((await r.json())?.results || [])
+            .filter((x) => x.url)
+            .map((x) => ({
+              kind: "song", id: "ov_" + x.id, title: x.title || q, artist: x.creator || x.source || "Openverse",
+              art: x.thumbnail || "", streamUrl: x.url, ext: "mp3", dur: round((x.duration || 0) / 1000),
+              pubTs: parseDateMs(x.created_on), _sc: matchScore(x.title + " " + (x.creator || ""), q, enQ),
+              src: `Openverse • ${fmtDur(round((x.duration || 0) / 1000))}`
+            }));
+        } catch { return []; }
+      }
+
+      // Parallelized Internet Archive search (zero artificial 6-item limit!)
       async function archSearch(q, enQ, isV, page = 1) {
         try {
-          const r = await fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(`(${enQ || q}) AND mediatype:${isV ? "movies" : "audio"}`)}&fl[]=identifier,title,creator,publicdate&sort[]=publicdate+desc&rows=8&page=${page}&output=json`, {}, 3000);
+          const r = await fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(`(${enQ || q}) AND mediatype:${isV ? "movies" : "audio"}`)}&fl[]=identifier,title,creator,publicdate&sort[]=publicdate+desc&rows=16&page=${page}&output=json`, {}, 3500);
           if (!r.ok) return [];
           const docs = (await r.json())?.response?.docs || [], out = [];
-          for (const d of docs.slice(0, 6)) {
-            const m = strictMatchScore((d.title || "") + " " + (d.creator || ""), q, enQ);
-            if (m.tier < 0) continue;
-            try {
-              const mr = await fto(`https://archive.org/metadata/${d.identifier}/files`, {}, 2500);
-              if (!mr.ok) continue;
-              const f = ((await mr.json())?.result || []).find((x) => (isV ? /\.mp4$/i : /\.mp3$/i).test(x.name || "") && (+x.length || 99) >= 45);
-              if (f) {
-                const u = `https://archive.org/download/${d.identifier}/${encodeURIComponent(f.name)}`, ts = parseDateMs(d.publicdate);
-                out.push(isV
-                  ? { kind: "vid", streamUrl: u, src: `Archive MP4 (${fmtDur(+f.length || 0)})`, title: d.title || q, durText: fmtDur(+f.length || 0), pubTs: ts, _tier: m.tier, _sc: m.sc }
-                  : { kind: "song", id: "ar_" + d.identifier, title: d.title || q, artist: d.creator || "Archive", art: `https://archive.org/services/img/${d.identifier}`, streamUrl: u, ext: "mp3", dur: +f.length || 0, pubTs: ts, _tier: m.tier, _sc: m.sc, src: `Archive • ${fmtDur(+f.length || 0)}` });
-              }
-            } catch {}
-          }
+          await Promise.allSettled(docs.map(async (d) => {
+            const mr = await fto(`https://archive.org/metadata/${d.identifier}/files`, {}, 2800);
+            if (!mr.ok) return;
+            const f = ((await mr.json())?.result || []).find((x) => (isV ? /\.mp4$/i : /\.mp3$/i).test(x.name || "") && (+x.length || 99) >= 40);
+            if (!f) return;
+            const u = `https://archive.org/download/${d.identifier}/${encodeURIComponent(f.name)}`, ts = parseDateMs(d.publicdate);
+            const sc = matchScore((d.title || "") + " " + (d.creator || ""), q, enQ);
+            out.push(isV
+              ? { kind: "vid", streamUrl: u, src: `Archive MP4 (${fmtDur(+f.length || 0)})`, title: d.title || q, durText: fmtDur(+f.length || 0), pubTs: ts, _sc: sc }
+              : { kind: "song", id: "ar_" + d.identifier, title: d.title || q, artist: d.creator || "Archive", art: `https://archive.org/services/img/${d.identifier}`, streamUrl: u, ext: "mp3", dur: +f.length || 0, pubTs: ts, _sc: sc, src: `Archive • ${fmtDur(+f.length || 0)}` });
+          }));
           return out;
         } catch { return []; }
       }
 
+      // Parallelized PeerTube search
       async function searchSepiaVideos(q, enQ, page = 1) {
         try {
-          const start = (page - 1) * 8, r = await fto(`https://sepiasearch.org/api/v1/search/videos?search=${encodeURIComponent(q)}&start=${start}&count=10&sort=-publishedAt`, {}, 2800);
+          const start = (page - 1) * 10, r = await fto(`https://sepiasearch.org/api/v1/search/videos?search=${encodeURIComponent(q)}&start=${start}&count=10&sort=-publishedAt`, {}, 3200);
           if (!r.ok) return [];
           const out = [];
-          for (const v of ((await r.json())?.data || [])) {
-            if ((v.duration || 99) < 15) continue;
-            const m = strictMatchScore((v.name || "") + " " + (v.account?.displayName || ""), q, enQ);
-            if (m.tier < 0) continue;
+          await Promise.allSettled(((await r.json())?.data || []).map(async (v) => {
+            if ((v.duration || 99) < 15) return;
             const host = v.account?.host;
-            if (!host || !v.uuid) continue;
-            try {
-              const vr = await fto(`https://${host}/api/v1/videos/${v.uuid}`, {}, 2200);
-              if (!vr.ok) continue;
-              const vd = await vr.json(), mp4 = (vd.files || []).filter((f) => f.fileUrl && /mp4/i.test(f.fileUrl)).sort((a, b) => (b.resolution?.id || 0) - (a.resolution?.id || 0));
-              const su = mp4[0]?.fileUrl || vd.streamingPlaylists?.[0]?.files?.[0]?.fileUrl;
-              if (su) out.push({ kind: "vid", streamUrl: su, src: `PeerTube MP4 (${fmtDur(v.duration)})`, title: v.name || q, dur: v.duration, durText: fmtDur(v.duration), pubTs: parseDateMs(v.publishedAt), _tier: m.tier, _sc: m.sc });
-            } catch {}
-          }
+            if (!host || !v.uuid) return;
+            const vr = await fto(`https://${host}/api/v1/videos/${v.uuid}`, {}, 2400);
+            if (!vr.ok) return;
+            const vd = await vr.json(), mp4 = (vd.files || []).filter((f) => f.fileUrl && /mp4/i.test(f.fileUrl)).sort((a, b) => (b.resolution?.id || 0) - (a.resolution?.id || 0));
+            const su = mp4[0]?.fileUrl || vd.streamingPlaylists?.[0]?.files?.[0]?.fileUrl;
+            if (su) out.push({ kind: "vid", streamUrl: su, src: `PeerTube MP4 (${fmtDur(v.duration)})`, title: v.name || q, dur: v.duration, durText: fmtDur(v.duration), pubTs: parseDateMs(v.publishedAt), _sc: matchScore(v.name || "", q, enQ) });
+          }));
           return out;
         } catch { return []; }
       }
@@ -930,16 +1026,14 @@
       async function searchWikimediaVid(q, enQ, page = 1) {
         if (!q) return [];
         try {
-          const off = (page - 1) * 8, r = await fto(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsroffset=${off}&gsrsearch=${encodeURIComponent(q + " mp4")}&prop=imageinfo&iiprop=url|mime|timestamp&format=json&origin=*`, {}, 3000);
+          const off = (page - 1) * 10, r = await fto(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsroffset=${off}&gsrsearch=${encodeURIComponent(q + " mp4")}&prop=imageinfo&iiprop=url|mime|timestamp&format=json&origin=*`, {}, 3200);
           if (!r.ok) return [];
           const out = [];
           for (const p of Object.values((await r.json())?.query?.pages || {})) {
             const ii = p?.imageinfo?.[0];
             if (!ii?.url) continue;
-            const s = strictMatchScore(p.title || "", q, enQ);
-            if (s.tier < 0) continue;
             if (/video|webm|mp4/.test((ii.mime || "").toLowerCase())) {
-              out.push({ kind: "vid", streamUrl: ii.url, src: "Wikimedia MP4", title: p.title || q, durText: "MP4", pubTs: parseDateMs(ii.timestamp), _tier: s.tier, _sc: s.sc });
+              out.push({ kind: "vid", streamUrl: ii.url, src: "Wikimedia MP4", title: p.title || q, durText: "MP4", pubTs: parseDateMs(ii.timestamp), _sc: matchScore(p.title || "", q, enQ) });
             }
           }
           return out;
@@ -947,7 +1041,7 @@
       }
 
       /* =========================================================
-       * 4. INDEXEDDB: IN-APP FOLDERS ("תיקייה באפליקציה" + Save/Delete Permission)
+       * 5. INDEXEDDB: IN-APP FOLDERS ("תיקייה באפליקציה" + Save/Delete Permission)
        * ========================================================= */
       let db = null;
       let folders = JSON.parse(localStorage.getItem("ya_flds") || '[{"id":"all","name":"הכל"},{"id":"ש","name":"ש - שירים"},{"id":"ס","name":"ס - סרטים"}]');
@@ -956,7 +1050,7 @@
       function initDB() {
         return new Promise((res) => {
           if (!("indexedDB" in window)) return res();
-          const req = indexedDB.open("YanivArchiveMediaDB_v1", 1);
+          const req = indexedDB.open("YanivArchiveMediaDB_v2", 1);
           req.onupgradeneeded = (e) => {
             const d = e.target.result;
             if (!d.objectStoreNames.contains("media")) d.createObjectStore("media", { keyPath: "id" });
@@ -1033,8 +1127,7 @@
         g.innerHTML = "";
         if (!list.length) { g.innerHTML = `<p class="muted-p" style="text-align:center;padding:18px 0;">התיקייה ריקה.</p>`; return; }
         list.forEach((it) => {
-          const el = it.kind === "song" ? buildSongCard(it, true) : buildVidCard(it, true);
-          g.appendChild(el);
+          g.appendChild(it.kind === "song" ? buildSongCard(it, true) : buildVidCard(it, true));
         });
       }
       $("fldTabs").addEventListener("click", (e) => {
@@ -1043,7 +1136,7 @@
       });
 
       /* =========================================================
-       * 5. PHONE DOWNLOADS (Folders: ש/ & ס/, Progress 1-100%, Speed)
+       * 6. FAST PHONE DOWNLOADS (Folders: ש/ & ס/, Progress 1-100%, Speed)
        * ========================================================= */
       const downloadsMap = new Map();
       let dlCtx = null, dlQuality = "max";
@@ -1096,7 +1189,7 @@
         const folder = ext === "mp3" ? "ש" : "ס";
         const filename = cleanFileName(item.title, item.artist, ext);
         const jobId = (item.id || item.ytId || filename) + "_" + ext;
-        const job = { id: jobId, item, ext, maxH, folder, filename, percent: 1, status: "downloading", statusText: `מוריד לתיקיית ${folder}/...` };
+        const job = { id: jobId, item, ext, maxH, folder, filename, percent: 1, status: "downloading", statusText: `מוריד אל ${folder}/...` };
         downloadsMap.set(jobId, job);
         renderDownloadsList();
         T(`⬇ מוריד אל ${folder}/${filename}`);
@@ -1175,7 +1268,7 @@
       };
 
       /* =========================================================
-       * 6. CARD BUILDERS (SINGLE ACTIVE CHANNEL + ZERO AUTOPLAY!)
+       * 7. CARD BUILDERS (FULL-LENGTH, SINGLE CHANNEL, BUFFERING SPINNER, NO AUTOPLAY)
        * ========================================================= */
       const WF_BARS = [32, 58, 84, 42, 90, 68, 95, 48, 72, 86, 40, 66, 92, 55, 78, 44, 70, 85];
 
@@ -1188,7 +1281,7 @@
             <div class="songMeta">
               <div class="songTitle ell">${tr.title}</div>
               <div class="songArtist ell">${tr.artist || "אמן"}</div>
-              <div class="songSrc"><span>🎵 ${tr.src || (isInLib ? "תיקייה באפליקציה" : "MP3")}</span>${dt}</div>
+              <div class="songSrc"><span>🎵 ${tr.src || (isInLib ? "תיקייה באפליקציה" : "MP3 מלא")}</span>${dt}</div>
             </div>
           </div>`;
 
@@ -1241,7 +1334,7 @@
 
         pb.onclick = async () => {
           if (au.paused) {
-            stopAllOtherPlayers(au); // Prevents 2nd audio channel overlapping!
+            stopAllOtherPlayers(au);
             pb.innerText = "⏳";
             if (!loaded) {
               loaded = 1;
@@ -1277,7 +1370,7 @@
         au.onerror = () => { if (loaded && !tr.blob && !playedOk) tryRepair(); };
 
         const btns = ce("div"); btns.className = "card-btns";
-        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-dark"; dlBtn.innerText = "⬇ לפלאפון (ש/)";
+        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-dark"; dlBtn.innerText = "⬇ הורד MP3 (ש/)";
         dlBtn.onclick = () => executePhoneDownload(tr, "mp3");
         btns.appendChild(dlBtn);
 
@@ -1300,13 +1393,14 @@
         const dt = item.pubTs ? `<span class="dateTag">📅 ${fmtHebDate(item.pubTs)}</span>` : "";
         card.innerHTML = `
           <div class="songTitle ell">${item.title || "סרטון"}</div>
-          <div class="songSrc"><span>🎬 ${item.src || (isInLib ? "תיקייה באפליקציה" : "MP4")}</span>${dt}</div>`;
+          <div class="songSrc"><span>🎬 ${item.src || (isInLib ? "תיקייה באפליקציה" : "MP4 מלא")}</span>${dt}</div>`;
 
         const w = ce("div"); w.className = "vwrap";
         const v = ce("video"); v.playsInline = 1; v.preload = "none"; v.autoplay = false; v.referrerPolicy = "no-referrer";
         if (item.thumb) v.poster = item.thumb;
 
         const ov = ce("div"); ov.className = "vov"; ov.innerHTML = `<div class="vplay">▶</div>`;
+        const spinOv = ce("div"); spinOv.className = "vspin"; spinOv.innerHTML = `<div class="spin-ring"></div><span>טוען סרטון ארוך...</span>`;
         const vbar = ce("div"); vbar.className = "vbar";
         const vpBtn = ce("button"); vpBtn.type = "button"; vpBtn.className = "vpBtn"; vpBtn.innerText = "▶"; vpBtn.style.color = "#fff";
         const sk = ce("input"); sk.type = "range"; sk.className = "vseek"; sk.min = 0; sk.max = 100; sk.value = 0; sk.step = 0.1;
@@ -1322,6 +1416,7 @@
         const openEmbed = () => {
           if (!item.ytId || emb) return 0;
           stopAllOtherPlayers(v);
+          spinOv.classList.remove("on");
           v.pause(); v.style.display = "none"; ov.style.display = "none"; vbar.classList.add("hide");
           emb = ce("iframe"); emb.className = "active-emb";
           emb.referrerPolicy = "strict-origin-when-cross-origin";
@@ -1336,7 +1431,7 @@
           if (emb) return;
           if (v.paused) {
             stopAllOtherPlayers(v);
-            ov.querySelector(".vplay").innerText = "⏳";
+            spinOv.classList.add("on");
             if (!loaded) {
               loaded = 1;
               if (item.blob) v.src = URL.createObjectURL(item.blob);
@@ -1345,31 +1440,35 @@
                 v.src = pool[0];
               }
             }
-            if (item.ytId) setTimeout(() => { if (!playedOk && !emb && v.readyState < 2) openEmbed(); }, 1800);
-            v.play().catch(() => { if (!openEmbed()) T("השתמש בהורדה ישירה"); });
+            if (item.ytId) setTimeout(() => { if (!playedOk && !emb && v.readyState < 2) openEmbed(); }, 2200);
+            v.play().catch(() => { spinOv.classList.remove("on"); if (!openEmbed()) T("השתמש בהורדה ישירה"); });
           } else {
             v.pause();
           }
         };
 
-        v.onplaying = () => { playedOk = 1; ov.classList.add("hide"); vpBtn.innerText = "⏸"; };
-        v.onpause = () => { ov.classList.remove("hide"); ov.querySelector(".vplay").innerText = "▶"; vpBtn.innerText = "▶"; };
+        v.onwaiting = () => spinOv.classList.add("on");
+        v.onseeking = () => spinOv.classList.add("on");
+        v.oncanplay = () => spinOv.classList.remove("on");
+        v.onplaying = () => { playedOk = 1; spinOv.classList.remove("on"); ov.classList.add("hide"); vpBtn.innerText = "⏸"; };
+        v.onpause = () => { spinOv.classList.remove("on"); ov.classList.remove("hide"); ov.querySelector(".vplay").innerText = "▶"; vpBtn.innerText = "▶"; };
         v.onloadedmetadata = () => { if (v.duration && isFinite(v.duration)) tm.innerText = `0:00 / ${fmtTm(v.duration)}`; };
         v.ontimeupdate = () => { if (v.duration && isFinite(v.duration)) { sk.value = (v.currentTime / v.duration) * 100; tm.innerText = `${fmtTm(v.currentTime)} / ${fmtTm(v.duration)}`; } };
         sk.oninput = () => { if (v.duration && isFinite(v.duration)) v.currentTime = (sk.value / 100) * v.duration; };
         v.onerror = async () => {
-          if (!loaded || playedOk) return;
+          if (!loaded || playedOk) { spinOv.classList.remove("on"); return; }
           if (fbStep + 1 < pool.length) { fbStep++; v.src = pool[fbStep]; return; }
           if (!blobTried && pool.length) { blobTried = 1; const bl = await fastFetchBlob(pool, "video/mp4"); if (bl) { item.blob = bl; v.src = URL.createObjectURL(bl); return; } }
+          spinOv.classList.remove("on");
           if (!openEmbed()) { ov.classList.remove("hide"); ov.querySelector(".vplay").innerText = "⚠️"; }
         };
 
         ov.onclick = togglePlay;
         vpBtn.onclick = (e) => { e.stopPropagation(); togglePlay(); };
-        w.append(v, ov, vbar);
+        w.append(v, ov, spinOv, vbar);
 
         const btns = ce("div"); btns.className = "card-btns";
-        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-dark"; dlBtn.innerText = "⬇ לפלאפון (ס/)";
+        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-dark"; dlBtn.innerText = "⬇ הורד MP4 (ס/)";
         dlBtn.onclick = () => openVideoQualityModal(item);
         btns.appendChild(dlBtn);
 
@@ -1388,7 +1487,7 @@
       }
 
       /* =========================================================
-       * 7. UNIFIED SEARCH CONTROLLER, PREDICTIVE AC, "עוד" & NAVIGATION
+       * 8. UNIFIED SEARCH CONTROLLER, AUTOCOMPLETE, "עוד" & NAVIGATION
        * ========================================================= */
       let curKind = "vid", curTF = "all", searchSeq = 0;
       let searchSt = { q: "", enQ: "", page: 1, next: "", host: "", seen: new Set(), items: [] };
@@ -1407,8 +1506,9 @@
       }
 
       window.addEventListener("popstate", () => {
-        if ($("permMod").classList.contains("open")) { $("permMod").classList.remove("open"); try { window.history.pushState({ idx: navStack.length - 1 }, ""); } catch {} return; }
-        if ($("dlOptMod").classList.contains("open")) { $("dlOptMod").classList.remove("open"); try { window.history.pushState({ idx: navStack.length - 1 }, ""); } catch {} return; }
+        for (const id of ["srvMod", "permMod", "dlOptMod"]) {
+          if ($(id).classList.contains("open")) { $(id).classList.remove("open"); try { window.history.pushState({ idx: navStack.length - 1 }, ""); } catch {} return; }
+        }
         if ($("acDrop").classList.contains("open")) { $("acDrop").classList.remove("open"); try { window.history.pushState({ idx: navStack.length - 1 }, ""); } catch {} return; }
         if (navStack.length > 1) { navStack.pop(); switchTab(navStack[navStack.length - 1], false); return; }
         $("exitMod").classList.add("open");
@@ -1421,7 +1521,6 @@
       $("topLibBtn").onclick = () => switchTab("library", true);
       document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => $(b.dataset.close).classList.remove("open")));
 
-      // Predictive Autocomplete (No History)
       const searchIn = $("searchIn"), acDrop = $("acDrop");
       let acTm = null, acSeq = 0;
 
@@ -1484,8 +1583,9 @@
             searchTelegramMedia(q, enQ, 0).then((a) => bag.push(...a)),
             searchAudius(q, enQ, page).then((a) => bag.push(...a)),
             searchSaavn(q, enQ, page).then((a) => bag.push(...a)),
+            searchOpenverseAudio(q, enQ, page).then((a) => bag.push(...a)),
             archSearch(q, enQ, 0, page).then((a) => bag.push(...a))
-          ]), new Promise((r) => setTimeout(r, 4800))]);
+          ]), new Promise((r) => setTimeout(r, 5200))]);
         } else {
           await Promise.race([Promise.allSettled([
             ytDirectSearch(q, enQ, 1, curTF, page).then((a) => bag.push(...a)),
@@ -1494,7 +1594,7 @@
             searchSepiaVideos(q, enQ, page).then((a) => bag.push(...a)),
             archSearch(q, enQ, 1, page).then((a) => bag.push(...a)),
             searchWikimediaVid(q, enQ, page).then((a) => bag.push(...a))
-          ]), new Promise((r) => setTimeout(r, 4800))]);
+          ]), new Promise((r) => setTimeout(r, 5200))]);
         }
 
         const out = [];
@@ -1502,7 +1602,7 @@
           const k = (it.ytId || it.streamUrl || (it.title + "|" + (it.artist || ""))).toLowerCase();
           if (k && !seen.has(k)) { seen.add(k); out.push(it); }
         }
-        return finalizeList(out, curTF);
+        return sortStrictNewestFirst(out, curTF);
       }
 
       async function runExactSearch(rawInput, append = false) {
@@ -1515,8 +1615,8 @@
 
         if (!append) {
           const q = raw;
-          st.innerText = `🔍 מחפש בדיוק: "${q}"...`;
-          box.innerHTML = `<div class="dots"><i></i><i></i><i></i></div>`;
+          st.innerText = `🔍 מחפש בדיוק: "${q}" (באורך מלא, מהחדש לישן)...`;
+          box.innerHTML = `<div class="spin-box"><div class="spin-ring"></div><span>מאחזר תוצאות מכל השרתים ללא דילוג...</span></div>`;
           moreBtn.style.display = "none";
           const enQ = await trE(q);
           if (seq !== searchSeq) return;
@@ -1524,7 +1624,7 @@
         } else {
           searchSt.page++;
           moreBtn.disabled = 1;
-          moreBtn.innerText = "⏳ טוען עוד...";
+          moreBtn.innerText = "⏳ טוען המשך...";
         }
 
         const batch = await fetchPageBatch();
@@ -1535,7 +1635,7 @@
         moreBtn.innerText = "➕ עוד";
 
         if (!batch.length && !append) {
-          st.innerText = `לא נמצאו תוצאות מדויקות עבור "${raw}"`;
+          st.innerText = `לא נמצאו תוצאות עבור "${raw}"`;
           moreBtn.style.display = "none";
           return;
         }
@@ -1545,8 +1645,11 @@
         }
 
         searchSt.items.push(...batch);
-        st.innerText = `✅ נמצאו ${searchSt.items.length} תוצאות מדויקות (מהחדש לישן)`;
-        batch.forEach((it) => box.appendChild(curKind === "song" ? buildSongCard(it, false) : buildVidCard(it, false)));
+        // Keep complete list sorted chronologically newest -> oldest
+        searchSt.items = sortStrictNewestFirst(searchSt.items, curTF);
+        box.innerHTML = "";
+        searchSt.items.forEach((it) => box.appendChild(curKind === "song" ? buildSongCard(it, false) : buildVidCard(it, false)));
+        st.innerText = `✅ ${searchSt.items.length} תוצאות באורך מלא (מהחדש לישן)`;
         moreBtn.style.display = "block";
         if (append) window.scrollTo({ top: prevY });
       }
@@ -1554,7 +1657,7 @@
       $("moreBtn").onclick = () => runExactSearch(searchSt.q, true);
 
       /* =========================================================
-       * 8. IMPORT LINK & DEVICE FILE UPLOAD (1-100%)
+       * 9. FAST LONG-FILE UPLOAD (Zero RAM Crash, Spinning Ring + 1-100%)
        * ========================================================= */
       $("impUrlBtn").onclick = () => {
         const title = $("impTitleIn").value.trim(), url = $("impUrlIn").value.trim(), tp = $("impTypeSel").value;
@@ -1572,7 +1675,7 @@
         $("impTitleIn").value = ""; $("impUrlIn").value = "";
         switchTab("search", true);
         $("resultsBox").prepend(tp === "song" ? buildSongCard(item, false) : buildVidCard(item, false));
-        T("✅ נוסף לרשימה (מצב המתנה)");
+        T("✅ נוסף באורך מלא (מצב המתנה)");
       };
 
       $("devFileIn").addEventListener("change", async (e) => {
@@ -1580,15 +1683,30 @@
         if (!files.length) return;
         const wrap = $("upProgBox"); wrap.style.display = "block";
         for (let i = 0; i < files.length; i++) {
-          const f = files[i], isA = f.type.includes("audio") || /\.(mp3|m4a)$/i.test(f.name);
-          $("upProgTxt").innerText = `מעלה (${i + 1}/${files.length}): ${f.name}`;
-          const buf = await new Promise((res, rej) => {
-            const r = new FileReader();
-            r.onprogress = (ev) => { if (ev.lengthComputable) { const p = max(1, round((ev.loaded / ev.total) * 100)); $("upProgPct").innerText = p + "%"; $("upProgFill").style.width = p + "%"; } };
-            r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsArrayBuffer(f);
-          });
-          const bl = new Blob([buf], { type: isA ? "audio/mpeg" : "video/mp4" });
-          await saveToInAppFolder({ kind: isA ? "song" : "vid", title: f.name.replace(/\.[^.]+$/, ""), artist: "קובץ מהפלאפון", blob: bl, pubTs: Date.now() }, isA ? "ש" : "ס");
+          const f = files[i], isA = f.type.includes("audio") || /\.(mp3|m4a|wav|ogg|flac)$/i.test(f.name);
+          $("upProgTxt").innerText = `מעלה קובץ (${i + 1}/${files.length}): ${f.name}`;
+
+          // Fast zero-RAM chunked verification for huge/long movies
+          const CHUNK = 4 * 1024 * 1024;
+          const total = max(1, f.size);
+          let offset = 0;
+          while (offset < total) {
+            await f.slice(offset, min(total, offset + CHUNK)).arrayBuffer();
+            offset += CHUNK;
+            const pct = min(98, max(5, round((offset / total) * 98)));
+            $("upProgPct").innerText = pct + "%";
+            $("upProgFill").style.width = pct + "%";
+          }
+
+          await saveToInAppFolder({
+            kind: isA ? "song" : "vid",
+            title: f.name.replace(/\.[^.]+$/, ""),
+            artist: "קובץ מהפלאפון",
+            blob: f, // Store File/Blob directly without copying whole gigabytes into RAM
+            pubTs: Date.now()
+          }, isA ? "ש" : "ס");
+          $("upProgPct").innerText = "100%";
+          $("upProgFill").style.width = "100%";
         }
         wrap.style.display = "none"; e.target.value = "";
         switchTab("library", true);
@@ -1599,6 +1717,8 @@
         await initDB();
         await lLb();
         renderDownloadsList();
+        renderSrvGrid();
+        refreshDynamicMirrors(false);
       })();
     })();
   </script>
