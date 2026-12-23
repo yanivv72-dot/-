@@ -4,42 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="theme-color" id="metaTheme" content="#060b16" />
+  <meta name="theme-color" id="metaTheme" content="#050914" />
   <title>Yaniv Archive</title>
   <style>
     :root {
-      --bg: #060b16;
-      --bg-grad: radial-gradient(ellipse at 12% -10%, rgba(14, 165, 233, 0.24), transparent 50%), radial-gradient(ellipse at 88% 110%, rgba(16, 185, 129, 0.18), transparent 48%), #060b16;
-      --surface: #0e1628;
-      --surface-2: #16223b;
+      --bg: #050914;
+      --bg-grad: radial-gradient(circle at 10% -5%, rgba(56, 189, 248, 0.22), transparent 45%), radial-gradient(circle at 90% 105%, rgba(16, 185, 129, 0.18), transparent 45%), #050914;
+      --surface: rgba(14, 22, 42, 0.92);
+      --surface-solid: #0e162a;
+      --surface-2: rgba(24, 36, 66, 0.85);
       --border: rgba(148, 163, 184, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #0ea5e9;
       --accent-2: #22d3ee;
-      --success: #10b981;
-      --pause-clr: #a855f7;
+      --play-clr: #10b981;
+      --pause-clr: #8b5cf6;
       --gold: #f59e0b;
       --danger: #ef4444;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     html[data-theme="light"] {
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
       --bg-grad: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 45%);
-      --surface: #ffffff;
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-solid: #ffffff;
       --surface-2: #f1f5f9;
-      --border: rgba(15, 23, 42, 0.12);
+      --border: rgba(15, 23, 42, 0.11);
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
       --accent-2: #0ea5e9;
-      --success: #059669;
+      --play-clr: #059669;
       --pause-clr: #7c3aed;
       --gold: #d97706;
       --danger: #dc2626;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -53,7 +55,7 @@
 
     body {
       margin: 0;
-      padding: 0 0 calc(90px + var(--safe-bottom)) 0;
+      padding: 0 0 calc(92px + var(--safe-bottom)) 0;
       background: var(--bg-grad);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Heebo, Assistant, Arial, sans-serif;
@@ -70,32 +72,38 @@
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Header */
+    /* Glass Header */
     .top-bar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 11px 14px;
       background: var(--surface);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow);
     }
     .brand { display: flex; align-items: center; gap: 9px; }
     .brand-logo {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--pause-clr), var(--accent-2));
       color: #fff; font-weight: 900; font-size: 14px;
       display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
     }
-    .brand-title { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .brand-title {
+      font-size: 17px; font-weight: 900; letter-spacing: 0.3px;
+      background: linear-gradient(90deg, var(--text), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
     .top-actions { display: flex; gap: 6px; align-items: center; }
     .pill-btn {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+      border-radius: 11px; padding: 6px 10px; font-size: 12px; font-weight: 700;
       display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
-    .dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--success); display: inline-block; }
+    .dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--play-clr); box-shadow: 0 0 8px var(--play-clr); display: inline-block; }
 
-    .main-wrap { max-width: 740px; margin: 0 auto; padding: 12px 14px 20px; }
+    .main-wrap { max-width: 740px; margin: 0 auto; padding: 14px 14px 22px; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
@@ -104,32 +112,33 @@
     .search-box {
       display: flex; align-items: center; gap: 6px;
       background: var(--surface);
-      border: 2px solid var(--accent-2);
-      border-radius: 16px; padding: 6px 8px;
-      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      border: 1.8px solid var(--accent-2);
+      border-radius: 18px; padding: 6px 9px;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.16), var(--shadow);
     }
-    .search-box input { flex: 1; background: transparent; border: none; outline: none; font-size: 15px; padding: 7px 6px; min-width: 0; }
+    .search-box input { flex: 1; background: transparent; border: none; outline: none; font-size: 15px; padding: 8px 6px; min-width: 0; }
     .search-go-btn {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff; font-weight: 800; font-size: 13px;
-      padding: 9px 16px; border-radius: 12px; flex-shrink: 0;
+      padding: 9px 16px; border-radius: 13px; flex-shrink: 0;
     }
     .clear-x-btn {
-      width: 30px; height: 30px; border-radius: 9px;
+      width: 30px; height: 30px; border-radius: 10px;
       background: var(--surface-2); color: var(--muted);
       display: grid; place-items: center; font-size: 13px; flex-shrink: 0;
     }
 
     .acDrop {
       position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 60;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; box-shadow: var(--shadow);
-      display: none; flex-direction: column; max-height: 220px; overflow-y: auto; padding: 4px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: 15px; box-shadow: var(--shadow);
+      display: none; flex-direction: column; max-height: 220px; overflow-y: auto; padding: 5px;
     }
     .acDrop.open { display: flex; }
     .acItem {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 13px;
+      padding: 9px 12px; border-radius: 11px; cursor: pointer; font-size: 13px;
     }
     .acItem:hover { background: var(--surface-2); }
     .acFillBtn {
@@ -137,13 +146,15 @@
       border-radius: 8px; padding: 3px 8px; font-size: 12px; font-weight: 700;
     }
 
-    /* Mode Bar */
+    /* Mode Bar (2 labeled + 1 pure icon-only shape button) */
     .mode-row { display: grid; grid-template-columns: 1fr 1fr 56px; gap: 8px; margin-bottom: 10px; }
     .mode-chip {
-      padding: 10px 8px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      padding: 10px 8px; border-radius: 14px; font-size: 13px; font-weight: 800;
       background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-      box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; gap: 5px;
+      box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, background 0.2s ease;
     }
+    .mode-chip:active { transform: scale(0.96); }
     .mode-chip.active {
       border-color: var(--accent-2); color: #fff;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -160,14 +171,16 @@
     /* Cards */
     .panel-card, .songCard, .vidCard {
       position: relative;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px; margin-bottom: 12px;
-      display: flex; flex-direction: column; gap: 9px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 13px; margin-bottom: 13px;
+      display: flex; flex-direction: column; gap: 10px;
       box-shadow: var(--shadow);
     }
     .songTop { display: flex; align-items: center; gap: 10px; }
     .songArt {
-      width: 54px; height: 54px; border-radius: 12px; object-fit: cover;
+      width: 56px; height: 56px; border-radius: 13px; object-fit: cover;
       background: var(--surface-2); border: 1px solid var(--border); flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; font-size: 22px;
     }
@@ -184,20 +197,24 @@
       border-radius: 14px; padding: 7px 10px;
     }
     .vpBtn {
-      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--surface); font-size: 13px; font-weight: 800;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-solid); font-size: 13px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: transform 0.12s ease;
     }
-    /* Distinct colored Play & Pause button on player bar */
+    .vpBtn:active { transform: scale(0.92); }
+    /* Distinct colored Play & Pause buttons on the player bar */
     .vpBtn.play-tint {
-      background: linear-gradient(135deg, #059669, var(--success));
+      background: linear-gradient(135deg, #059669, var(--play-clr));
       border-color: #6ee7b7;
       color: #fff;
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.4);
     }
     .vpBtn.pause-tint {
-      background: linear-gradient(135deg, #7c3aed, var(--pause-clr));
-      border-color: #d8b4fe;
+      background: linear-gradient(135deg, #6d28d9, var(--pause-clr));
+      border-color: #ddd6fe;
       color: #fff;
+      box-shadow: 0 3px 12px rgba(139, 92, 246, 0.45);
     }
 
     .wf { flex: 1; display: flex; align-items: flex-end; gap: 2px; height: 26px; cursor: pointer; }
@@ -207,13 +224,15 @@
     .songEmb { width: 100%; height: 185px; border: none; border-radius: 12px; display: none; background: #000; }
     .songEmb.on { display: block; }
 
-    /* Video Player Box + Original Play + 10s Side Tap + Fullscreen */
+    /* Video Stage + Original Play + Non-blocking Corner Spinner + 10s Side Skip + Fullscreen */
     .vwrap {
-      position: relative; width: 100%; min-height: 200px;
-      border-radius: 14px; overflow: hidden; background: #000;
+      position: relative; width: 100%; min-height: 205px;
+      border-radius: 15px; overflow: hidden; background: #000;
       border: 1px solid var(--border); user-select: none;
     }
-    .vwrap video, .vwrap iframe { width: 100%; height: 235px; max-height: 310px; display: block; background: #000; border: none; object-fit: cover; }
+    .vwrap video, .vwrap iframe {
+      width: 100%; height: 240px; max-height: 320px; display: block; background: #000; border: none; object-fit: contain;
+    }
     .vwrap.pseudo-fs {
       position: fixed; inset: 0; z-index: 250; width: 100vw; height: 100dvh;
       max-height: 100dvh; border-radius: 0; border: none;
@@ -224,39 +243,39 @@
     }
     .fs-exit-btn {
       display: none; position: absolute; top: 14px; left: 14px; z-index: 260;
-      background: rgba(15, 23, 42, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.3);
-      width: 38px; height: 38px; border-radius: 50%; font-size: 16px; font-weight: 800;
+      background: rgba(15, 23, 42, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      width: 40px; height: 40px; border-radius: 50%; font-size: 16px; font-weight: 800;
       align-items: center; justify-content: center;
     }
     .vwrap.pseudo-fs .fs-exit-btn { display: flex; }
 
-    /* Original center Play overlay (never covered/destroyed when paused) */
+    /* Original center Play shape (stays visible when paused, never hidden by spinner) */
     .vov {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(0, 0, 0, 0.25); pointer-events: none; z-index: 8;
+      background: rgba(0, 0, 0, 0.22); pointer-events: none; z-index: 8;
     }
     .vov.hide { display: none; }
     .vplay {
-      width: 58px; height: 58px; border-radius: 50%; background: rgba(10, 15, 28, 0.88);
-      border: 2.5px solid #fff; color: #fff; font-size: 21px;
+      width: 60px; height: 60px; border-radius: 50%; background: rgba(10, 15, 28, 0.88);
+      border: 2.5px solid #fff; color: #fff; font-size: 22px;
       display: flex; align-items: center; justify-content: center; padding-right: 3px;
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65); pointer-events: auto; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65); pointer-events: auto; cursor: pointer;
     }
 
-    /* Non-blocking compact spinner badge so Play button never vanishes */
+    /* Non-blocking compact spinner badge in top-right corner */
     .vspin {
       position: absolute; top: 10px; right: 10px;
-      background: rgba(10, 15, 28, 0.85); border: 1px solid var(--accent-2); color: #fff;
+      background: rgba(10, 15, 28, 0.88); border: 1px solid var(--accent-2); color: #fff;
       padding: 4px 10px; border-radius: 99px;
       display: none; align-items: center; gap: 6px;
       font-size: 11px; font-weight: 700; z-index: 9; pointer-events: none;
     }
     .vspin.on { display: flex; }
 
-    /* 10s Skip visual feedback badges */
+    /* 10s Skip visual feedback */
     .seek-flash {
       position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(10, 15, 28, 0.84); border: 1px solid var(--accent-2); color: #fff;
+      background: rgba(10, 15, 28, 0.86); border: 1px solid var(--accent-2); color: #fff;
       padding: 8px 13px; border-radius: 99px; font-size: 13px; font-weight: 800;
       opacity: 0; pointer-events: none; transition: opacity 0.18s; z-index: 10;
     }
@@ -270,8 +289,8 @@
     }
     .vbar {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 11;
-      display: flex; align-items: center; gap: 6px; padding: 14px 10px 8px;
-      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.9)); direction: ltr; color: #fff;
+      display: flex; align-items: center; gap: 7px; padding: 14px 10px 8px;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.92)); direction: ltr; color: #fff;
     }
     .vbar.hide { display: none; }
     .vseek { flex: 1; height: 5px; accent-color: var(--accent-2); cursor: pointer; min-width: 40px; }
@@ -281,15 +300,15 @@
     .card-btns button { flex: 1 1 82px; }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff; font-weight: 800; padding: 9px 12px; border-radius: 11px; font-size: 12px;
+      color: #fff; font-weight: 800; padding: 9px 12px; border-radius: 12px; font-size: 12px;
     }
     .btn-green {
       background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
-      color: var(--success); font-weight: 800; padding: 9px 12px; border-radius: 11px; font-size: 12px;
+      color: var(--play-clr); font-weight: 800; padding: 9px 12px; border-radius: 12px; font-size: 12px;
     }
     .btn-dark {
       background: var(--surface-2); border: 1px solid var(--border);
-      padding: 9px 12px; border-radius: 11px; font-size: 12px; font-weight: 700;
+      padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 700;
     }
     .btn-dark.active { border-color: var(--accent-2); color: var(--accent); }
     .btn-danger {
@@ -298,7 +317,7 @@
     }
     .field {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 11px; padding: 10px 12px; font-size: 14px; outline: none;
+      border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none;
     }
     .muted-p { font-size: 12px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
 
@@ -312,7 +331,7 @@
     /* Modals */
     .mod { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); z-index: 90; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
     .mod.open { display: flex; }
-    .sheet { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .sheet { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .optGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 6px; }
     .optPill { border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 700; text-align: center; }
     .optPill.on { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -321,7 +340,8 @@
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; right: 0; left: 0; z-index: 50;
-      background: var(--surface); border-top: 1px solid var(--border);
+      background: var(--surface); backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 6px 4px calc(6px + var(--safe-bottom));
       box-shadow: var(--shadow);
@@ -333,7 +353,7 @@
 
     .toast {
       position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
-      background: var(--surface); border: 1.5px solid var(--accent-2); color: var(--text);
+      background: var(--surface-solid); border: 1.5px solid var(--accent-2); color: var(--text);
       padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; z-index: 120; display: none; box-shadow: var(--shadow);
     }
     .toast.show { display: block; }
@@ -359,26 +379,26 @@
     <section class="search-section" id="searchSection">
       <div class="search-box">
         <span style="color:var(--accent);">🔍</span>
-        <input type="search" id="searchIn" autocomplete="off" placeholder="שם סרט, סרטון, זמר, שיר או קישור..." />
+        <input type="search" id="searchIn" autocomplete="off" placeholder="חיפוש..." />
         <button class="clear-x-btn" id="clrSearchBtn" type="button">✕</button>
         <button class="search-go-btn" id="goSearchBtn" type="button">חפש</button>
       </div>
       <div id="acDrop" class="acDrop"></div>
     </section>
 
-    <!-- Mode Switcher (Videos, Songs, and Icon-Only Mode) -->
+    <!-- Mode Switcher (Videos, Songs, Pure Shape Icon-Only Button) -->
     <div class="mode-row">
       <button class="mode-chip active" data-kind="vid" type="button">🎬 סרטים (ס/)</button>
       <button class="mode-chip" data-kind="song" type="button">🎵 שירים (ש/)</button>
-      <button class="mode-chip" data-kind="clip" type="button" aria-label="קליפים">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <button class="mode-chip" data-kind="clip" type="button" aria-label="clips">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.23 8.23 0 0 0 4.76 1.5v-3.4a4.85 4.85 0 0 1-1-.22Z"/>
         </svg>
       </button>
     </div>
 
     <div class="catbar" id="timeBar">
-      <button type="button" class="cattab on" data-tf="all">הכל (חדש → ישן)</button>
+      <button type="button" class="cattab on" data-tf="all">הכל</button>
       <button type="button" class="cattab" data-tf="day">היום</button>
       <button type="button" class="cattab" data-tf="week">השבוע</button>
       <button type="button" class="cattab" data-tf="month">החודש</button>
@@ -392,10 +412,10 @@
       <button class="btn-primary" id="moreBtn" type="button" style="width:100%;padding:13px;display:none;">➕ עוד</button>
     </section>
 
-    <!-- TAB 2: FAST UPLOAD & DIRECT URL -->
+    <!-- TAB 2: FAST UPLOAD & LINK IMPORT -->
     <section class="tab-view" id="viewImport">
       <div class="panel-card">
-        <strong style="font-size:14px;">העלאה מהירה מהפלאפון (MP4 / MP3)</strong>
+        <strong style="font-size:14px;">העלאה מהירה (MP4 / MP3)</strong>
         <input type="file" id="devFileIn" accept=".mp3,.mp4,.m4a,.mkv,.webm,.mov,audio/*,video/*" multiple class="field" />
         <div id="upProgBox" style="display:none;margin-top:8px;">
           <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
@@ -407,7 +427,7 @@
       </div>
 
       <div class="panel-card">
-        <strong style="font-size:14px;">ייבוא מקישור</strong>
+        <strong style="font-size:14px;">קישור ישיר</strong>
         <input type="text" id="impTitleIn" class="field" placeholder="כותרת" />
         <input type="url" id="impUrlIn" class="field" placeholder="https://..." />
         <div style="display:flex;gap:8px;">
@@ -415,7 +435,7 @@
             <option value="vid">MP4 (ס/)</option>
             <option value="song">MP3 (ש/)</option>
           </select>
-          <button class="btn-primary" id="impUrlBtn" type="button">ייבא</button>
+          <button class="btn-primary" id="impUrlBtn" type="button">הוסף</button>
         </div>
       </div>
     </section>
@@ -424,7 +444,7 @@
     <section class="tab-view" id="viewDownloads">
       <div class="panel-card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>הורדות (נשמר בפתיחה מחדש)</strong>
+          <strong>הורדות</strong>
           <button class="btn-danger" id="openDlDelChoiceBtn" type="button" style="padding:5px 10px;">🗑 מחיקה</button>
         </div>
         <div id="downloadsList"></div>
@@ -461,7 +481,7 @@
   <div id="dlOptMod" class="mod">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong id="dlOptTitle">⬇ הורדה לפלאפון</strong>
+        <strong id="dlOptTitle">⬇ הורדה</strong>
         <button class="btn-dark" data-close="dlOptMod" type="button">✕</button>
       </div>
       <div id="dlOptMeta" class="muted-p"></div>
@@ -473,11 +493,11 @@
   <!-- Download Delete Choice Modal -->
   <div id="dlDelMod" class="mod">
     <div class="sheet">
-      <strong style="color:var(--danger);font-size:15px;">בחירת מחיקת הורדה</strong>
+      <strong style="color:var(--danger);font-size:15px;">בחירת מחיקה</strong>
       <p id="dlDelTxt" class="muted-p"></p>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <button class="btn-danger" id="dlDelOneBtn" type="button" style="display:none;padding:10px;">מחק הורדה זו בלבד</button>
-        <button class="btn-dark" id="dlDelDoneBtn" type="button">מחק הורדות שהושלמו בלבד</button>
+        <button class="btn-dark" id="dlDelDoneBtn" type="button">מחק הורדות שהושלמו</button>
         <button class="btn-danger" id="dlDelAllBtn" type="button" style="padding:10px;">מחק את כל ההורדות</button>
         <button class="btn-dark" data-close="dlDelMod" type="button">שמור (ביטול)</button>
       </div>
@@ -535,7 +555,7 @@
       function applyTheme(t) {
         document.documentElement.setAttribute("data-theme", t);
         themeBtn.textContent = t === "light" ? "🌙" : "☀";
-        $("metaTheme")?.setAttribute("content", t === "light" ? "#f1f5f9" : "#060b16");
+        $("metaTheme")?.setAttribute("content", t === "light" ? "#eef2f6" : "#050914");
         try { localStorage.setItem("ya_theme", t); } catch {}
       }
       applyTheme(localStorage.getItem("ya_theme") || "dark");
@@ -560,7 +580,7 @@
       const fmtTm = (s) => s && isFinite(s) ? `${floor(s / 60)}:${String(floor(s % 60)).padStart(2, "0")}` : "0:00";
 
       /* =========================================================
-       * 2. AUTO-SYNCING FREE SERVERS POOL (Zero Keys)
+       * 2. AUTO-SYNCING FREE SERVERS POOL
        * ========================================================= */
       let PIPED = [
         "https://pipedapi.kavin.rocks", "https://pipedapi.leptons.xyz", "https://pipedapi.nosebs.ru",
@@ -618,7 +638,7 @@
         const tags = [
           `Invidious (${INVID.length})`, `Piped (${PIPED.length})`, `Audius (${AUDIUS_NODES.length})`,
           `Relays (${PRX.length})`, "YouTube Direct", "Internet Archive", "PeerTube", "Wikimedia",
-          "JioSaavn", "Openverse", "Short-Clip API", "Telegram"
+          "JioSaavn", "Openverse", "Short Clips", "Telegram"
         ];
         g.innerHTML = tags.map((t) => `<span class="srv-badge"><span class="dot-ok"></span>${t}</span>`).join("");
       }
@@ -654,13 +674,12 @@
       }
 
       /* =========================================================
-       * 4. FAST PARALLEL DOWNLOAD ACCELERATOR (NO STALLS, INSTANT START)
+       * 4. FAST PARALLEL DOWNLOAD ACCELERATOR
        * ========================================================= */
       async function raceFirstMediaStream(urls, extraHeaders = {}, signal = null) {
         const cleanUrls = [...new Set(urls.filter(Boolean))];
-        if (!cleanUrls.length) throw new Error("לא נמצא מקור הורדה");
+        if (!cleanUrls.length) throw new Error("לא נמצא מקור");
 
-        // Race direct + fast relays simultaneously so first valid responder starts immediately!
         const candidates = [];
         cleanUrls.slice(0, 4).forEach((u) => {
           candidates.push(u);
@@ -748,7 +767,7 @@
       }
 
       /* =========================================================
-       * 5. SHORT-CLIP SEARCH (Icon-Only Mode — Strictly Only That Source)
+       * 5. SHORT-CLIP SEARCH (POST + CORS Fallback + Relative URL Fix)
        * ========================================================= */
       const absClipUrl = (u) => {
         if (!u) return "";
@@ -757,31 +776,49 @@
       };
 
       async function searchShortClipsOnly(q, page = 1) {
-        const cursor = (page - 1) * 12;
-        const apiUrl = `https://www.tikwm.com/api/feed/search?keywords=${encodeURIComponent(q)}&count=15&cursor=${cursor}&hd=1`;
+        const cursor = (page - 1) * 15;
+        const bodyParams = new URLSearchParams({ keywords: q, count: "15", cursor: String(cursor), web: "1", hd: "1" });
         let d = null;
+
+        // Try POST first (official search method)
         try {
-          const r = await fto(apiUrl, {}, 6500);
+          const r = await fto("https://www.tikwm.com/api/feed/search", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+            body: bodyParams
+          }, 7000);
           if (r.ok) d = await r.json();
         } catch {}
 
+        // Fallback GET via CORS relays
         if (!d?.data?.videos?.length) {
-          const txt = await fTextFast(apiUrl, 6000);
-          if (txt) try { d = JSON.parse(txt); } catch {}
+          const getUrl = `https://www.tikwm.com/api/feed/search?${bodyParams.toString()}`;
+          try {
+            const r = await fto(getUrl, {}, 6000);
+            if (r.ok) d = await r.json();
+          } catch {}
+          if (!d?.data?.videos?.length) {
+            const txt = await fTextFast(getUrl, 6500);
+            if (txt) try { d = JSON.parse(txt); } catch {}
+          }
         }
 
         const vids = d?.data?.videos || [];
         return vids.map((v) => {
-          const mp4 = absClipUrl(v.hdplay || v.play || "");
-          const mp3 = absClipUrl(v.music || v.music_info?.play || "");
+          const vidId = v.video_id || "";
+          const mp4 = absClipUrl(v.hdplay || v.play || (vidId ? `/video/media/hdplay/${vidId}.mp4` : ""));
+          const altMp4 = absClipUrl(v.wmplay || (vidId ? `/video/media/play/${vidId}.mp4` : ""));
+          const mp3 = absClipUrl(v.music || v.music_info?.play || (vidId ? `/video/media/music/${vidId}.mp3` : ""));
           if (!mp4 && !mp3) return null;
           return {
             kind: "clip",
-            id: "sc_" + (v.video_id || Date.now() + random()),
+            id: "sc_" + (vidId || Date.now() + random()),
+            clipId: vidId,
             title: v.title || q,
             artist: v.author?.nickname || v.author?.unique_id || "Creator",
             thumb: absClipUrl(v.cover || v.origin_cover || ""),
             streamUrl: mp4,
+            altUrl: altMp4,
             mp3Url: mp3 || mp4,
             dur: +v.duration || 0,
             durText: fmtDur(+v.duration || 0),
@@ -793,7 +830,11 @@
 
       async function resolveShortClipUrl(rawUrl) {
         try {
-          const r = await fto(`https://www.tikwm.com/api/?url=${encodeURIComponent(rawUrl)}&hd=1`, {}, 7000);
+          const r = await fto("https://www.tikwm.com/api/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+            body: new URLSearchParams({ url: rawUrl, hd: "1" })
+          }, 7000);
           if (!r.ok) return null;
           const j = await r.json();
           if (j?.code === 0 && j?.data) {
@@ -807,6 +848,7 @@
               artist: d.author?.nickname || "Creator",
               thumb: absClipUrl(d.cover || ""),
               streamUrl: mp4,
+              altUrl: absClipUrl(d.wmplay || ""),
               mp3Url: mp3,
               dur: +d.duration || 0,
               durText: fmtDur(+d.duration || 0),
@@ -819,7 +861,7 @@
       }
 
       /* =========================================================
-       * 6. ALL SEARCH ENGINES (Videos & Songs)
+       * 6. ALL OTHER SEARCH ENGINES (H.264 Video-Track Safe!)
        * ========================================================= */
       const invProxyUrl = (id, v = 0) => `${lastInvidHost || INVID[0]}/latest_version?id=${id}&itag=${v ? 18 : 140}&local=true`;
       const ytEmbedUrl = (id, auto = 1) => location.protocol === "file:" ? `https://piped.video/embed/${id}?autoplay=${auto}` : `https://www.youtube.com/embed/${id}?autoplay=${auto}&playsinline=1&rel=0`;
@@ -984,6 +1026,7 @@
         } catch { return { host: "", items: [], next: "" }; }
       }
 
+      // Strictly filter for H.264 / combined audio+video streams so mobile NEVER gets audio-only without video!
       async function pipedStream(host, vidUrl, wantVid = 0, maxH = 0) {
         const id = (vidUrl.split("v=")[1] || vidUrl.split("/").pop() || "").split("&")[0];
         if (!id) return null;
@@ -995,9 +1038,9 @@
             const d = await r.json();
             if (wantVid) {
               const all = (d.videoStreams || []).filter((v) => !v.videoOnly && v.url);
-              const mp4 = all.filter((v) => /mp4/i.test(v.mimeType || v.format || ""));
-              const pool = mp4.length ? mp4 : all;
-              const prefReg = maxH === 480 ? /480|360/ : (maxH === 720 ? /720|480/ : /1080|720|480/);
+              const h264 = all.filter((v) => /mp4/i.test(v.mimeType || v.format || "") && !/av01|vp09|vp9/i.test(v.codec || v.mimeType || ""));
+              const pool = h264.length ? h264 : all.filter((v) => /mp4/i.test(v.mimeType || v.format || ""));
+              const prefReg = maxH === 480 ? /480|360/ : (maxH === 720 ? /720|480/ : /1080|720|480|360/);
               const u = (pool.find((v) => prefReg.test(v.quality || "")) || pool[0])?.url;
               if (u) return u;
               throw 0;
@@ -1020,7 +1063,7 @@
             const d = await r.json();
             lastInvidHost = h;
             if (wantVid) {
-              const fs = (d.formatStreams || []).filter((f) => f.url && /mp4/i.test(f.type || ""));
+              const fs = (d.formatStreams || []).filter((f) => f.url && /mp4/i.test(f.type || "") && !/av01|vp09|vp9/i.test(f.type || f.encoding || ""));
               const pick = maxH === 480 ? (fs.find((f) => /360|480/.test(f.resolution || "")) || fs[0]) : (fs.find((f) => /720|1080/.test(f.resolution || "")) || fs[0]);
               if (pick?.url) return pick.url;
               throw 0;
@@ -1411,11 +1454,11 @@
         const job = prev || {
           id: jobId, item, ext, maxH, folder, filename, url: "",
           savedBlob: null, receivedBytes: 0, totalBytes: 0, percent: 1,
-          status: "downloading", statusText: `מוריד מיד (${folder}/)...`
+          status: "downloading", statusText: `מוריד אל ${folder}/...`
         };
 
         job.status = "downloading";
-        job.statusText = job.receivedBytes > 0 ? `ממשיך מ-${job.percent}%...` : `מוריד אל ${folder}/...`;
+        job.statusText = job.receivedBytes > 0 ? `ממשיך מ-${job.percent}%...` : `מתחבר מיד...`;
         downloadsMap.set(jobId, job);
         renderDownloadsList();
 
@@ -1574,7 +1617,7 @@
       };
 
       /* =========================================================
-       * 9. CARD BUILDERS (Original Play Preserved, Distinct Play/Pause Colors, 10s L/R Tap, Fullscreen)
+       * 9. CARD BUILDERS (Video-Track Guarantee, Original Play, Colored Play/Pause, 10s L/R Tap)
        * ========================================================= */
       const WF_BARS = [32, 58, 84, 42, 90, 68, 95, 48, 72, 86, 40, 66, 92, 55, 78, 44, 70, 85];
 
@@ -1627,8 +1670,11 @@
             fbStep = i; au.src = pool[i];
             try { await au.play(); playedOk = 1; fixing = 0; return; } catch {}
           }
-          const bl = await fastFetchBlobCompat(pool, "audio/mpeg");
-          if (bl) { tr.blob = bl; au.src = URL.createObjectURL(bl); try { await au.play(); playedOk = 1; fixing = 0; return; } catch {} }
+          const hit = await raceFirstMediaStream(pool);
+          if (hit) {
+            const bl = await hit.res.blob().catch(() => null);
+            if (bl) { tr.blob = bl; au.src = URL.createObjectURL(bl); try { await au.play(); playedOk = 1; fixing = 0; return; } catch {} }
+          }
           if (tr.ytId) openEmbed(); else { setPlayStyle(false); T("⚠️ מקור השמע אינו זמין"); }
           fixing = 0;
         };
@@ -1699,7 +1745,6 @@
         const fsExitBtn = ce("button"); fsExitBtn.type = "button"; fsExitBtn.className = "fs-exit-btn"; fsExitBtn.innerText = "✕";
         fsExitBtn.onclick = (e) => { e.stopPropagation(); enterPhoneFullscreen(w, v); };
 
-        // Original centered Play button preserved intact even during buffering
         const ov = ce("div"); ov.className = "vov";
         const bigPlay = ce("div"); bigPlay.className = "vplay"; bigPlay.innerText = "▶";
         ov.appendChild(bigPlay);
@@ -1744,11 +1789,29 @@
           return 1;
         };
 
+        const tryNextOrEmbed = async () => {
+          if (fbStep + 1 < pool.length) {
+            fbStep++;
+            v.src = pool[fbStep];
+            v.play().catch(() => {});
+            return;
+          }
+          if (!blobTried && pool.length) {
+            blobTried = 1;
+            const hit = await raceFirstMediaStream(pool);
+            if (hit) {
+              const bl = await hit.res.blob().catch(() => null);
+              if (bl) { item.blob = bl; v.src = URL.createObjectURL(bl); v.play().catch(() => {}); return; }
+            }
+          }
+          spinOv.classList.remove("on");
+          if (!openEmbed()) { setPlayStyle(false); bigPlay.innerText = "⚠️"; }
+        };
+
         const togglePlay = async () => {
           if (emb) return;
           if (v.paused) {
-            stopAllOtherPlayers(v);
-            spinOv.classList.add("on");
+            stopAllOtherPlayers(v); spinOv.classList.add("on");
             if (!loaded) {
               loaded = 1;
               if (item.blob) v.src = URL.createObjectURL(item.blob);
@@ -1757,7 +1820,7 @@
                 v.src = pool[0];
               }
             }
-            if (item.ytId) setTimeout(() => { if (!playedOk && !emb && v.readyState < 2) openEmbed(); }, 2200);
+            if (item.ytId) setTimeout(() => { if (!playedOk && !emb && v.readyState < 2) openEmbed(); }, 2500);
             v.play().catch(() => { spinOv.classList.remove("on"); if (!openEmbed()) T("השתמש בהורדה"); });
           } else { v.pause(); }
         };
@@ -1771,36 +1834,38 @@
           el._t = setTimeout(() => el.classList.remove("show"), 600);
         }
 
-        // Right/Left screen tap skips +10s / -10s; center toggles Play/Pause
+        // Right 32% = +10s forward, Left 32% = -10s backward, Center 36% = Play/Pause
         w.onclick = (e) => {
           if (emb || e.target.closest(".vbar, .fs-exit-btn")) return;
           if (e.target.closest(".vplay")) { togglePlay(); return; }
           const r = w.getBoundingClientRect();
           const relX = (e.clientX - r.left) / max(1, r.width);
-          if (relX >= 0.68) {
-            triggerSkip(10);
-          } else if (relX <= 0.32) {
-            triggerSkip(-10);
-          } else {
-            togglePlay();
-          }
+          if (relX >= 0.68) triggerSkip(10);
+          else if (relX <= 0.32) triggerSkip(-10);
+          else togglePlay();
         };
 
         v.onwaiting = () => spinOv.classList.add("on");
         v.onseeking = () => spinOv.classList.add("on");
         v.oncanplay = () => spinOv.classList.remove("on");
-        v.onplaying = () => { playedOk = 1; spinOv.classList.remove("on"); setPlayStyle(true); };
+        v.onplaying = () => {
+          // Audio-only bug guard: if stream has no video frames (videoWidth === 0), switch mirror/embed immediately!
+          if (v.videoWidth === 0) {
+            v.pause();
+            tryNextOrEmbed();
+            return;
+          }
+          playedOk = 1;
+          spinOv.classList.remove("on");
+          setPlayStyle(true);
+        };
         v.onpause = () => { spinOv.classList.remove("on"); setPlayStyle(false); };
-        v.onloadedmetadata = () => { if (v.duration && isFinite(v.duration)) tm.innerText = `0:00 / ${fmtTm(v.duration)}`; };
+        v.onloadedmetadata = () => {
+          if (v.duration && isFinite(v.duration)) tm.innerText = `0:00 / ${fmtTm(v.duration)}`;
+        };
         v.ontimeupdate = () => { if (v.duration && isFinite(v.duration)) { sk.value = (v.currentTime / v.duration) * 100; tm.innerText = `${fmtTm(v.currentTime)} / ${fmtTm(v.duration)}`; } };
         sk.oninput = () => { if (v.duration && isFinite(v.duration)) v.currentTime = (sk.value / 100) * v.duration; };
-        v.onerror = async () => {
-          if (!loaded || playedOk) { spinOv.classList.remove("on"); return; }
-          if (fbStep + 1 < pool.length) { fbStep++; v.src = pool[fbStep]; return; }
-          if (!blobTried && pool.length) { blobTried = 1; const bl = await fastFetchBlobCompat(pool, "video/mp4"); if (bl) { item.blob = bl; v.src = URL.createObjectURL(bl); return; } }
-          spinOv.classList.remove("on");
-          if (!openEmbed()) { setPlayStyle(false); bigPlay.innerText = "⚠️"; }
-        };
+        v.onerror = () => { if (loaded && !playedOk) tryNextOrEmbed(); else spinOv.classList.remove("on"); };
 
         vpBtn.onclick = (e) => { e.stopPropagation(); togglePlay(); };
         w.append(v, fsExitBtn, ov, spinOv, flashR, flashL, vbar);
@@ -1928,12 +1993,12 @@
         }
 
         if (curKind === "clip") {
-          // Strictly ONLY from short-clip source
-          const [resQ, resEn] = await Promise.all([
-            searchShortClipsOnly(q, page).catch(() => []),
-            enQ && enQ !== q ? searchShortClipsOnly(enQ, page).catch(() => []) : Promise.resolve([])
-          ]);
-          bag.push(...resQ, ...resEn);
+          // Strictly ONLY short clips from this source (one clean call, fallback to translated if 0)
+          let clips = await searchShortClipsOnly(q, page);
+          if (!clips.length && enQ && enQ !== q) {
+            clips = await searchShortClipsOnly(enQ, page);
+          }
+          bag.push(...clips);
         } else if (curKind === "song") {
           await Promise.race([Promise.allSettled([
             ytDirectSearch(q, enQ, 0, curTF, page).then((a) => bag.push(...a)),
@@ -1957,7 +2022,7 @@
 
         const out = [];
         for (const it of bag) {
-          const k = (it.ytId || it.streamUrl || (it.title + "|" + (it.artist || ""))).toLowerCase();
+          const k = (it.clipId || it.ytId || it.streamUrl || (it.title + "|" + (it.artist || ""))).toLowerCase();
           if (k && !seen.has(k)) { seen.add(k); out.push(it); }
         }
         return sortStrictNewestFirst(out, curTF);
