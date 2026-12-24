@@ -5,43 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" id="metaTheme" content="#050914" />
-  <title>Yaniv Archive</title>
+  <title>mov yaniv • סרטים, טיקטוק ושירים באורך מלא</title>
   <style>
     :root {
       --bg: #050914;
-      --bg-grad: radial-gradient(circle at 10% -5%, rgba(56, 189, 248, 0.22), transparent 45%), radial-gradient(circle at 90% 105%, rgba(16, 185, 129, 0.18), transparent 45%), #050914;
-      --surface: rgba(14, 22, 42, 0.92);
+      --bg-grad:
+        radial-gradient(circle at 12% -6%, rgba(14, 165, 233, 0.25), transparent 44%),
+        radial-gradient(circle at 90% 10%, rgba(254, 44, 85, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 105%, rgba(16, 185, 129, 0.18), transparent 46%),
+        #050914;
+      --surface: rgba(14, 22, 42, 0.84);
       --surface-solid: #0e162a;
-      --surface-2: rgba(24, 36, 66, 0.85);
-      --border: rgba(148, 163, 184, 0.18);
+      --surface-2: rgba(24, 37, 68, 0.88);
+      --surface-3: rgba(34, 51, 90, 0.92);
+      --border: rgba(148, 163, 184, 0.2);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #0ea5e9;
       --accent-2: #22d3ee;
-      --play-clr: #10b981;
-      --pause-clr: #8b5cf6;
+      --tt-cyan: #25f4ee;
+      --tt-pink: #fe2c55;
+      --success: #10b981;
       --gold: #f59e0b;
       --danger: #ef4444;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      --glow: 0 0 24px rgba(34, 211, 238, 0.22);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     html[data-theme="light"] {
-      --bg: #eef2f6;
-      --bg-grad: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 45%);
-      --surface: rgba(255, 255, 255, 0.96);
+      --bg: #eef2f7;
+      --bg-grad:
+        radial-gradient(circle at 10% 0%, rgba(14, 165, 233, 0.15), transparent 42%),
+        radial-gradient(circle at 90% 100%, rgba(254, 44, 85, 0.08), transparent 40%),
+        #eef2f7;
+      --surface: rgba(255, 255, 255, 0.88);
       --surface-solid: #ffffff;
-      --surface-2: #f1f5f9;
+      --surface-2: rgba(241, 245, 249, 0.95);
+      --surface-3: rgba(226, 232, 240, 0.95);
       --border: rgba(15, 23, 42, 0.11);
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
       --accent-2: #0ea5e9;
-      --play-clr: #059669;
-      --pause-clr: #7c3aed;
+      --success: #059669;
       --gold: #d97706;
       --danger: #dc2626;
-      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+      --glow: 0 0 18px rgba(2, 132, 199, 0.16);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -55,12 +66,12 @@
 
     body {
       margin: 0;
-      padding: 0 0 calc(92px + var(--safe-bottom)) 0;
+      padding: 10px 0 calc(108px + var(--safe-bottom)) 0;
       background: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Heebo, Assistant, Arial, sans-serif;
       overscroll-behavior: none;
-      overscroll-behavior-y: contain;
       min-height: 100vh;
       overflow-x: clip;
       -webkit-overflow-scrolling: touch;
@@ -72,380 +83,435 @@
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Glass Header */
+    /* Floating Glass Header */
     .top-bar {
-      position: sticky; top: 0; z-index: 40;
+      position: sticky; top: 10px; z-index: 45;
+      max-width: 760px; margin: 0 auto 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 11px 14px;
+      padding: 10px 14px;
+      width: calc(100% - 20px);
       background: var(--surface);
       backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow), var(--glow);
     }
-    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 36px; height: 36px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--pause-clr), var(--accent-2));
-      color: #fff; font-weight: 900; font-size: 14px;
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #25f4ee 50%, #fe2c55 100%);
+      color: #fff; font-weight: 900; font-size: 13px; letter-spacing: 0.5px;
       display: grid; place-items: center; flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+      text-transform: lowercase;
     }
     .brand-title {
-      font-size: 17px; font-weight: 900; letter-spacing: 0.3px;
-      background: linear-gradient(90deg, var(--text), var(--accent-2));
+      font-size: 17px; font-weight: 900; line-height: 1.1;
+      background: linear-gradient(90deg, var(--accent-2), var(--gold));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-transform: lowercase; letter-spacing: 0.3px;
     }
-    .top-actions { display: flex; gap: 6px; align-items: center; }
+    .brand-sub { font-size: 10px; color: var(--muted); white-space: nowrap; }
+
+    .top-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
     .pill-btn {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 11px; padding: 6px 10px; font-size: 12px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      border-radius: 13px; padding: 6px 10px; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
-    .dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--play-clr); box-shadow: 0 0 8px var(--play-clr); display: inline-block; }
+    .pill-btn:active { transform: scale(0.95); }
+    .ym-srv-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px 6px; border-radius: 7px; font-size: 11px; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--tt-pink));
+      color: #fff; letter-spacing: 0.4px; text-transform: lowercase;
+    }
+    .dot-ok {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--success);
+      box-shadow: 0 0 8px var(--success); display: inline-block;
+    }
 
-    .main-wrap { max-width: 740px; margin: 0 auto; padding: 14px 14px 22px; }
+    .main-wrap { max-width: 760px; margin: 0 auto; padding: 2px 12px 24px; }
     .tab-view { display: none; }
-    .tab-view.active { display: block; }
+    .tab-view.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Search & Autocomplete */
+    /* Floating Search Capsule & Autocomplete */
     .search-section { position: relative; margin-bottom: 12px; }
     .search-box {
       display: flex; align-items: center; gap: 6px;
       background: var(--surface);
       backdrop-filter: blur(16px);
-      border: 1.8px solid var(--accent-2);
-      border-radius: 18px; padding: 6px 9px;
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.16), var(--shadow);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.8px solid rgba(34, 211, 238, 0.65);
+      border-radius: 20px; padding: 6px 8px;
+      box-shadow: var(--shadow), var(--glow);
     }
     .search-box input { flex: 1; background: transparent; border: none; outline: none; font-size: 15px; padding: 8px 6px; min-width: 0; }
     .search-go-btn {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff; font-weight: 800; font-size: 13px;
-      padding: 9px 16px; border-radius: 13px; flex-shrink: 0;
+      padding: 10px 18px; border-radius: 14px; flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
     }
     .clear-x-btn {
-      width: 30px; height: 30px; border-radius: 10px;
+      width: 32px; height: 32px; border-radius: 11px;
       background: var(--surface-2); color: var(--muted);
       display: grid; place-items: center; font-size: 13px; flex-shrink: 0;
     }
 
     .acDrop {
-      position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 60;
+      position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 65;
       background: var(--surface-solid); border: 1px solid var(--border);
-      border-radius: 15px; box-shadow: var(--shadow);
-      display: none; flex-direction: column; max-height: 220px; overflow-y: auto; padding: 5px;
+      border-radius: 18px; box-shadow: var(--shadow);
+      display: none; flex-direction: column; max-height: 235px; overflow-y: auto; padding: 6px;
     }
     .acDrop.open { display: flex; }
     .acItem {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 12px; border-radius: 11px; cursor: pointer; font-size: 13px;
+      padding: 10px 12px; border-radius: 12px; cursor: pointer; font-size: 13px;
     }
     .acItem:hover { background: var(--surface-2); }
     .acFillBtn {
       border: 1px solid var(--border); background: var(--surface-2); color: var(--accent);
-      border-radius: 8px; padding: 3px 8px; font-size: 12px; font-weight: 700;
+      border-radius: 9px; padding: 3px 9px; font-size: 12px; font-weight: 800;
     }
 
-    /* Mode Bar (2 labeled + 1 pure icon-only shape button) */
-    .mode-row { display: grid; grid-template-columns: 1fr 1fr 56px; gap: 8px; margin-bottom: 10px; }
+    /* 3-Button Floating Mode Switcher (Movies, Songs, TikTok with Logo) */
+    .mode-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+    }
     .mode-chip {
-      padding: 10px 8px; border-radius: 14px; font-size: 13px; font-weight: 800;
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-      box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform 0.12s ease, background 0.2s ease;
+      padding: 11px 8px; border-radius: 16px; font-size: 13px; font-weight: 800;
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); color: var(--muted);
+      box-shadow: var(--shadow);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.2s ease;
     }
     .mode-chip:active { transform: scale(0.96); }
     .mode-chip.active {
-      border-color: var(--accent-2); color: #fff;
+      border-color: transparent; color: #fff;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
     }
+    .mode-chip.tt-chip.active {
+      background: linear-gradient(135deg, #111827 0%, #fe2c55 55%, #25f4ee 115%);
+      box-shadow: 0 8px 22px rgba(254, 44, 85, 0.35);
+    }
+    .tt-svg { width: 17px; height: 17px; flex-shrink: 0; }
 
-    .catbar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+    /* Timeframe Pills */
+    .catbar { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 8px; scrollbar-width: none; }
     .catbar::-webkit-scrollbar { display: none; }
     .cattab {
-      padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 99px; border: 1px solid var(--border);
       background: var(--surface); color: var(--muted); font-weight: 700; font-size: 12px; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
     }
-    .cattab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .cattab.on {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent; color: #fff;
+    }
 
-    /* Cards */
+    /* Floating Glass Cards */
     .panel-card, .songCard, .vidCard {
       position: relative;
       background: var(--surface);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 18px; padding: 13px; margin-bottom: 13px;
+      border-radius: 20px; padding: 13px; margin-bottom: 13px;
       display: flex; flex-direction: column; gap: 10px;
       box-shadow: var(--shadow);
     }
-    .songTop { display: flex; align-items: center; gap: 10px; }
+    .vidCard.tt-card { border-color: rgba(254, 44, 85, 0.35); }
+    .songTop { display: flex; align-items: center; gap: 11px; }
     .songArt {
-      width: 56px; height: 56px; border-radius: 13px; object-fit: cover;
+      width: 56px; height: 56px; border-radius: 14px; object-fit: cover;
       background: var(--surface-2); border: 1px solid var(--border); flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; font-size: 22px;
     }
     .songMeta { flex: 1; min-width: 0; }
-    .songTitle { font-weight: 800; font-size: 14px; }
-    .songArtist { font-size: 12px; color: var(--muted); }
-    .songSrc { font-size: 11px; color: var(--accent); margin-top: 3px; font-weight: 700; display: flex; gap: 8px; flex-wrap: wrap; }
+    .songTitle { font-weight: 800; font-size: 14.5px; line-height: 1.3; }
+    .songArtist { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .songSrc { font-size: 11px; color: var(--accent-2); margin-top: 4px; font-weight: 700; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .dateTag { color: var(--gold); }
+    .ttBadge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800;
+      background: rgba(254, 44, 85, 0.16); border: 1px solid rgba(254, 44, 85, 0.4); color: #ff5b7f;
+    }
 
     /* Audio Player Bar */
     .songCtrl {
       display: flex; align-items: center; gap: 8px; direction: ltr;
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 7px 10px;
+      border-radius: 15px; padding: 8px 11px;
     }
     .vpBtn {
       width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
       background: var(--surface-solid); font-size: 13px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      transition: transform 0.12s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     }
-    .vpBtn:active { transform: scale(0.92); }
-    /* Distinct colored Play & Pause buttons on the player bar */
-    .vpBtn.play-tint {
-      background: linear-gradient(135deg, #059669, var(--play-clr));
-      border-color: #6ee7b7;
-      color: #fff;
-      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.4);
-    }
-    .vpBtn.pause-tint {
-      background: linear-gradient(135deg, #6d28d9, var(--pause-clr));
-      border-color: #ddd6fe;
-      color: #fff;
-      box-shadow: 0 3px 12px rgba(139, 92, 246, 0.45);
-    }
-
-    .wf { flex: 1; display: flex; align-items: flex-end; gap: 2px; height: 26px; cursor: pointer; }
+    .wf { flex: 1; display: flex; align-items: flex-end; gap: 2.5px; height: 28px; cursor: pointer; }
     .wf i { flex: 1; background: var(--muted); opacity: 0.35; border-radius: 99px; transition: background 0.15s, opacity 0.15s; }
     .wf i.on { background: var(--gold); opacity: 1; }
     .vtime { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .songEmb { width: 100%; height: 185px; border: none; border-radius: 12px; display: none; background: #000; }
+    .songEmb { width: 100%; height: 190px; border: none; border-radius: 14px; display: none; background: #000; }
     .songEmb.on { display: block; }
 
-    /* Video Stage + Original Play + Non-blocking Corner Spinner + 10s Side Skip + Fullscreen */
+    /* Video / TikTok Player Box */
     .vwrap {
       position: relative; width: 100%; min-height: 205px;
-      border-radius: 15px; overflow: hidden; background: #000;
-      border: 1px solid var(--border); user-select: none;
+      border-radius: 16px; overflow: hidden; background: #000;
+      border: 1px solid var(--border);
     }
-    .vwrap video, .vwrap iframe {
-      width: 100%; height: 240px; max-height: 320px; display: block; background: #000; border: none; object-fit: contain;
-    }
-    .vwrap.pseudo-fs {
-      position: fixed; inset: 0; z-index: 250; width: 100vw; height: 100dvh;
-      max-height: 100dvh; border-radius: 0; border: none;
-      display: flex; align-items: center; justify-content: center; background: #000;
-    }
-    .vwrap.pseudo-fs video, .vwrap.pseudo-fs iframe {
-      width: 100%; height: 100%; max-height: 100dvh; object-fit: contain;
-    }
-    .fs-exit-btn {
-      display: none; position: absolute; top: 14px; left: 14px; z-index: 260;
-      background: rgba(15, 23, 42, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.35);
-      width: 40px; height: 40px; border-radius: 50%; font-size: 16px; font-weight: 800;
-      align-items: center; justify-content: center;
-    }
-    .vwrap.pseudo-fs .fs-exit-btn { display: flex; }
-
-    /* Original center Play shape (stays visible when paused, never hidden by spinner) */
+    .vwrap video, .vwrap iframe { width: 100%; height: 245px; max-height: 340px; display: block; background: #000; border: none; object-fit: cover; }
+    .vwrap.tt-wrap video, .vwrap.tt-wrap iframe { height: 380px; max-height: 440px; object-fit: contain; }
     .vov {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(0, 0, 0, 0.22); pointer-events: none; z-index: 8;
+      background: rgba(0, 0, 0, 0.34); cursor: pointer; z-index: 4;
     }
     .vov.hide { display: none; }
     .vplay {
-      width: 60px; height: 60px; border-radius: 50%; background: rgba(10, 15, 28, 0.88);
-      border: 2.5px solid #fff; color: #fff; font-size: 22px;
-      display: flex; align-items: center; justify-content: center; padding-right: 3px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65); pointer-events: auto; cursor: pointer;
+      width: 62px; height: 62px; border-radius: 50%; background: rgba(15, 23, 42, 0.9);
+      border: 2px solid #fff; color: #fff; font-size: 21px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
     }
-
-    /* Non-blocking compact spinner badge in top-right corner */
     .vspin {
-      position: absolute; top: 10px; right: 10px;
-      background: rgba(10, 15, 28, 0.88); border: 1px solid var(--accent-2); color: #fff;
-      padding: 4px 10px; border-radius: 99px;
-      display: none; align-items: center; gap: 6px;
-      font-size: 11px; font-weight: 700; z-index: 9; pointer-events: none;
+      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.68); color: #fff;
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      font-size: 12px; font-weight: 700; z-index: 7; pointer-events: none;
     }
     .vspin.on { display: flex; }
-
-    /* 10s Skip visual feedback */
-    .seek-flash {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(10, 15, 28, 0.86); border: 1px solid var(--accent-2); color: #fff;
-      padding: 8px 13px; border-radius: 99px; font-size: 13px; font-weight: 800;
-      opacity: 0; pointer-events: none; transition: opacity 0.18s; z-index: 10;
-    }
-    .seek-flash.right { right: 14px; }
-    .seek-flash.left { left: 14px; }
-    .seek-flash.show { opacity: 1; }
-
     .vtag {
-      position: absolute; top: 10px; left: 10px; background: rgba(7, 12, 24, 0.88);
-      color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; z-index: 5; pointer-events: none;
+      position: absolute; top: 9px; left: 9px; background: rgba(7, 12, 24, 0.88);
+      color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; z-index: 5; pointer-events: none;
     }
     .vbar {
-      position: absolute; left: 0; right: 0; bottom: 0; z-index: 11;
-      display: flex; align-items: center; gap: 7px; padding: 14px 10px 8px;
-      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.92)); direction: ltr; color: #fff;
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
+      display: flex; align-items: center; gap: 6px; padding: 14px 10px 8px;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.88)); direction: ltr; color: #fff;
     }
     .vbar.hide { display: none; }
     .vseek { flex: 1; height: 5px; accent-color: var(--accent-2); cursor: pointer; min-width: 40px; }
 
     /* Action Buttons Row */
-    .card-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    .card-btns button { flex: 1 1 82px; }
+    .card-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+    .card-btns button { flex: 1 1 95px; }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff; font-weight: 800; padding: 9px 12px; border-radius: 12px; font-size: 12px;
+      color: #fff; font-weight: 800; padding: 10px 12px; border-radius: 13px; font-size: 12px;
+      box-shadow: 0 6px 15px rgba(14, 165, 233, 0.25);
     }
     .btn-green {
-      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
-      color: var(--play-clr); font-weight: 800; padding: 9px 12px; border-radius: 12px; font-size: 12px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.48);
+      color: var(--success); font-weight: 800; padding: 10px 12px; border-radius: 13px; font-size: 12px;
     }
     .btn-dark {
       background: var(--surface-2); border: 1px solid var(--border);
-      padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      padding: 10px 12px; border-radius: 13px; font-size: 12px; font-weight: 700;
     }
-    .btn-dark.active { border-color: var(--accent-2); color: var(--accent); }
     .btn-danger {
-      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
-      color: var(--danger); padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.42);
+      color: var(--danger); padding: 9px 10px; border-radius: 12px; font-size: 12px; font-weight: 700;
     }
+    .link-btn { color: var(--accent-2); font-weight: 800; font-size: 12px; text-decoration: underline; }
     .field {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none;
+      border-radius: 13px; padding: 10px 12px; font-size: 14px; outline: none;
     }
     .muted-p { font-size: 12px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
 
-    /* Progress Bars & Spinners */
-    .prog-bar { width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    /* Progress & Spinners */
+    .prog-bar { width: 100%; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.12s linear; }
-    .spin-box { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px; color: var(--accent); font-size: 13px; font-weight: 700; }
-    .spin-ring { width: 32px; height: 32px; border: 3px solid rgba(14, 165, 233, 0.22); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.75s linear infinite; }
+    .spin-box { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 26px; color: var(--accent-2); font-size: 13px; font-weight: 700; }
+    .spin-ring { width: 34px; height: 34px; border: 3px solid rgba(34, 211, 238, 0.22); border-top-color: var(--accent-2); border-radius: 50%; animation: spin 0.75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Modals */
-    .mod { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); z-index: 90; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
-    .mod.open { display: flex; }
-    .sheet { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .optGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 6px; }
-    .optPill { border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 700; text-align: center; }
-    .optPill.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .srv-badge { font-size: 11px; padding: 4px 9px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px; }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed; bottom: 0; right: 0; left: 0; z-index: 50;
-      background: var(--surface); backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px calc(6px + var(--safe-bottom));
-      box-shadow: var(--shadow);
+    /* Floating Quick-Action Dock (FABs) */
+    .fab-dock {
+      position: fixed;
+      left: 14px;
+      bottom: calc(88px + var(--safe-bottom));
+      z-index: 48;
+      display: flex; flex-direction: column; gap: 9px;
+      pointer-events: none;
     }
-    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); padding: 4px 0; }
-    .nav-item.active { color: var(--accent); font-weight: 800; }
-    .nav-ico-wrap { position: relative; display: inline-block; }
-    .nav-badge { position: absolute; top: -4px; left: -10px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 999px; }
+    .fab-btn {
+      pointer-events: auto;
+      width: 44px; height: 44px; border-radius: 16px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      color: var(--text); font-size: 16px; font-weight: 800;
+      display: grid; place-items: center;
+      box-shadow: var(--shadow), var(--glow);
+      transition: transform 0.15s ease;
+    }
+    .fab-btn:active { transform: scale(0.92); }
+    .fab-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; border-color: transparent;
+    }
+    .fab-btn.top-btn { opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.15s ease; }
+    .fab-btn.top-btn.show { opacity: 1; pointer-events: auto; }
+
+    /* Floating Bottom Navigation Dock */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(10px + var(--safe-bottom));
+      left: 50%; transform: translateX(-50%);
+      width: calc(100% - 20px); max-width: 740px;
+      z-index: 50;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px;
+      box-shadow: var(--shadow), var(--glow);
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      padding: 6px 4px; border-radius: 17px; transition: all 0.18s ease;
+    }
+    .nav-item.active {
+      color: #fff; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
+    }
+    .nav-ico-wrap { position: relative; display: inline-block; font-size: 15px; }
+    .nav-badge { position: absolute; top: -4px; left: -10px; background: var(--tt-pink); color: #fff; font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 999px; }
+
+    /* Modals */
+    .mod { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(6px); z-index: 95; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
+    .mod.open { display: flex; }
+    .sheet { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 11px; box-shadow: var(--shadow); }
+    .optGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 7px; }
+    .optPill { border: 1px solid var(--border); background: var(--surface-2); border-radius: 12px; padding: 9px; font-size: 12px; font-weight: 700; text-align: center; }
+    .optPill.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .srv-badge { font-size: 11px; padding: 5px 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px; }
 
     .toast {
-      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
       background: var(--surface-solid); border: 1.5px solid var(--accent-2); color: var(--text);
-      padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; z-index: 120; display: none; box-shadow: var(--shadow);
+      padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 700; z-index: 120; display: none; box-shadow: var(--shadow);
     }
-    .toast.show { display: block; }
   </style>
 </head>
 <body>
 
+  <!-- Floating Glass Header -->
   <header class="top-bar">
     <div class="brand">
-      <div class="brand-logo">YA</div>
-      <div class="brand-title">Yaniv Archive</div>
+      <div class="brand-logo">y m</div>
+      <div>
+        <div class="brand-title">mov yaniv</div>
+        <div class="brand-sub">יוטיוב • טיקטוק • שירים • הורדה ישירה</div>
+      </div>
     </div>
     <div class="top-actions">
-      <button class="pill-btn" id="srvStatusBtn" type="button"><span class="dot-ok"></span> <span id="srvCntLbl">שרתים</span></button>
-      <button class="pill-btn" id="themeToggleBtn" type="button">☀</button>
+      <button class="pill-btn" id="srvStatusBtn" type="button" title="שרתי הורדה וצפייה">
+        <span class="dot-ok"></span>
+        <span class="ym-srv-badge">y m</span>
+        <span>שרתים</span>
+      </button>
+      <button class="pill-btn" id="themeToggleBtn" type="button">☀ אור</button>
       <button class="pill-btn" id="topLibBtn" type="button">📁 (<span id="libCnt">0</span>)</button>
     </div>
   </header>
 
   <main class="main-wrap">
 
-    <!-- Unified Search -->
+    <!-- Floating Search Capsule -->
     <section class="search-section" id="searchSection">
       <div class="search-box">
-        <span style="color:var(--accent);">🔍</span>
-        <input type="search" id="searchIn" autocomplete="off" placeholder="חיפוש..." />
-        <button class="clear-x-btn" id="clrSearchBtn" type="button">✕</button>
+        <span style="color:var(--accent-2);padding-right:4px;">🔍</span>
+        <input type="search" id="searchIn" autocomplete="off" placeholder="חפש סרט, שיר, אמן או טיקטוק..." />
+        <button class="clear-x-btn" id="clrSearchBtn" type="button" title="נקה">✕</button>
         <button class="search-go-btn" id="goSearchBtn" type="button">חפש</button>
       </div>
       <div id="acDrop" class="acDrop"></div>
     </section>
 
-    <!-- Mode Switcher (Videos, Songs, Pure Shape Icon-Only Button) -->
+    <!-- 3-Mode Floating Switcher: Movies, Songs, TikTok (with TikTok Logo) -->
     <div class="mode-row">
       <button class="mode-chip active" data-kind="vid" type="button">🎬 סרטים (ס/)</button>
       <button class="mode-chip" data-kind="song" type="button">🎵 שירים (ש/)</button>
-      <button class="mode-chip" data-kind="clip" type="button" aria-label="clips">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.23 8.23 0 0 0 4.76 1.5v-3.4a4.85 4.85 0 0 1-1-.22Z"/>
+      <button class="mode-chip tt-chip" data-kind="tiktok" type="button">
+        <svg class="tt-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#25F4EE" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" transform="translate(-0.8,-0.6)"/>
+          <path fill="#FE2C55" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" transform="translate(0.7,0.6)"/>
+          <path fill="#FFFFFF" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/>
         </svg>
+        <span>טיקטוק</span>
       </button>
     </div>
 
+    <!-- Chronological Timeframe Filter -->
     <div class="catbar" id="timeBar">
-      <button type="button" class="cattab on" data-tf="all">הכל</button>
+      <button type="button" class="cattab on" data-tf="all">הכל (מהחדש לישן)</button>
       <button type="button" class="cattab" data-tf="day">היום</button>
       <button type="button" class="cattab" data-tf="week">השבוע</button>
       <button type="button" class="cattab" data-tf="month">החודש</button>
-      <button type="button" class="cattab" data-tf="year">שנה</button>
+      <button type="button" class="cattab" data-tf="year">השנה</button>
     </div>
 
-    <!-- TAB 1: SEARCH & RESULTS -->
+    <!-- TAB 1: SEARCH RESULTS -->
     <section class="tab-view active" id="viewSearch">
       <div id="statusLbl" class="muted-p"></div>
       <div id="resultsBox"></div>
-      <button class="btn-primary" id="moreBtn" type="button" style="width:100%;padding:13px;display:none;">➕ עוד</button>
+      <button class="btn-primary" id="moreBtn" type="button" style="width:100%;padding:13px;display:none;">➕ טען עוד תוצאות</button>
     </section>
 
-    <!-- TAB 2: FAST UPLOAD & LINK IMPORT -->
+    <!-- TAB 2: UNBLOCKED FAST UPLOAD & LINK IMPORT -->
     <section class="tab-view" id="viewImport">
       <div class="panel-card">
-        <strong style="font-size:14px;">העלאה מהירה (MP4 / MP3)</strong>
-        <input type="file" id="devFileIn" accept=".mp3,.mp4,.m4a,.mkv,.webm,.mov,audio/*,video/*" multiple class="field" />
+        <strong style="font-size:15px;">העלאה מהירה מהפלאפון (ללא חסימות או הגבלות)</strong>
+        <p class="muted-p">תמיכה בכל קובץ וידאו או אודיו (כולל סרטים ארוכים). נשמר ישירות לתיקיות ש/ (שירים) ו-ס/ (סרטים) באפליקציה.</p>
+        <input type="file" id="devFileIn" accept=".mp3,.mp4,.m4a,.mkv,.webm,.mov,.aac,.flac,.wav,.avi,.3gp,audio/*,video/*" multiple class="field" />
         <div id="upProgBox" style="display:none;margin-top:8px;">
           <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
             <span style="display:flex;align-items:center;gap:6px;"><span class="spin-ring" style="width:16px;height:16px;border-width:2px;"></span><span id="upProgTxt">מעלה...</span></span>
-            <strong id="upProgPct" style="color:var(--accent);">1%</strong>
+            <strong id="upProgPct" style="color:var(--accent-2);">1%</strong>
           </div>
           <div class="prog-bar"><div class="prog-fill" id="upProgFill"></div></div>
         </div>
       </div>
 
       <div class="panel-card">
-        <strong style="font-size:14px;">קישור ישיר</strong>
-        <input type="text" id="impTitleIn" class="field" placeholder="כותרת" />
+        <strong style="font-size:15px;">ייבוא מקישור מכל מקום ברשת (יוטיוב, טיקטוק, טלגרם, MP4/MP3)</strong>
+        <p class="muted-p">הדבק כל קישור והאפליקציה תחלץ ותזרים אותו לצפייה ולהורדה:</p>
+        <input type="text" id="impTitleIn" class="field" placeholder="שם הסרטון / השיר (אופציונלי)" />
         <input type="url" id="impUrlIn" class="field" placeholder="https://..." />
         <div style="display:flex;gap:8px;">
           <select id="impTypeSel" class="field" style="flex:1;">
-            <option value="vid">MP4 (ס/)</option>
-            <option value="song">MP3 (ש/)</option>
+            <option value="vid">סרטון / סרט (MP4 ← ס/)</option>
+            <option value="song">שיר (MP3 ← ש/)</option>
+            <option value="tiktok">טיקטוק (MP4 / MP3)</option>
           </select>
-          <button class="btn-primary" id="impUrlBtn" type="button">הוסף</button>
+          <button class="btn-primary" id="impUrlBtn" type="button">ייבא עכשיו</button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: PERSISTENT PAUSE / RESUME / DELETE DOWNLOADS -->
+    <!-- TAB 3: HIGH-SPEED DOWNLOADS TO PHONE (ש/ & ס/) -->
     <section class="tab-view" id="viewDownloads">
       <div class="panel-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>הורדות</strong>
-          <button class="btn-danger" id="openDlDelChoiceBtn" type="button" style="padding:5px 10px;">🗑 מחיקה</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong>הורדות מהירות לפלאפון (ש/ לשירים • ס/ לסרטים)</strong>
+          <button class="btn-dark" id="clearDoneDlBtn" type="button" style="padding:6px 10px;">נקה שהושלמו</button>
         </div>
         <div id="downloadsList"></div>
       </div>
@@ -455,7 +521,7 @@
     <section class="tab-view" id="viewLibrary">
       <div class="panel-card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>📁 התיקיות שלי</strong>
+          <strong>📁 התיקיות שלי באפליקציה</strong>
           <button class="btn-primary" id="newFolderBtn" type="button">+ תיקייה</button>
         </div>
         <div class="catbar" id="fldTabs" style="margin-bottom:4px;"></div>
@@ -465,61 +531,57 @@
 
   </main>
 
-  <!-- Live Servers Status Modal -->
+  <!-- Floating Quick-Action Buttons (FAB Dock) -->
+  <div class="fab-dock" aria-label="כפתורים צפים מהירים">
+    <button type="button" class="fab-btn top-btn" id="fabTopBtn" title="חזרה למעלה">⬆</button>
+    <button type="button" class="fab-btn primary" id="fabUpBtn" title="העלאה / ייבוא מהיר">➕</button>
+    <button type="button" class="fab-btn" id="fabDlBtn" title="מעבר להורדות">⬇</button>
+  </div>
+
+  <!-- Live Free Zero-Key Servers Modal -->
   <div id="srvMod" class="mod">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>🌐 שרתים מסונכרנים</strong>
+        <strong style="display:flex;align-items:center;gap:8px;"><span class="ym-srv-badge">y m</span> שרתים חינמיים ללא מפתח להורדה וצפייה</strong>
         <button class="btn-dark" data-close="srvMod" type="button">✕</button>
       </div>
+      <p class="muted-p">כל השרתים פועלים במקביל וללא מפתח API להורדת MP3 (לתיקיית ש/) ו-MP4 (לתיקיית ס/) ולעקיפת חסימות:</p>
       <div id="srvStatusGrid" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-      <button class="btn-primary" id="refreshMirrorsBtn" type="button">⚡ רענן שרתים</button>
+      <button class="btn-primary" id="refreshMirrorsBtn" type="button">⚡ רענן וגלה שרתי הורדה וצפייה חיים</button>
     </div>
   </div>
 
-  <!-- Quality Download Modal -->
+  <!-- Video Quality Modal -->
   <div id="dlOptMod" class="mod">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong id="dlOptTitle">⬇ הורדה</strong>
+        <strong id="dlOptTitle">⬇ הורדת סרטון לתיקיית ס/</strong>
         <button class="btn-dark" data-close="dlOptMod" type="button">✕</button>
       </div>
       <div id="dlOptMeta" class="muted-p"></div>
+      <div style="font-size:13px;font-weight:700;">בחר איכות הורדה מהירה:</div>
       <div id="dlSizeGrid" class="optGrid"></div>
-      <button class="btn-primary" id="confirmDlBtn" type="button" style="padding:12px;font-size:14px;">הורד</button>
+      <button class="btn-primary" id="confirmDlBtn" type="button" style="padding:12px;font-size:14px;">הורד במהירות מרבית</button>
     </div>
   </div>
 
-  <!-- Download Delete Choice Modal -->
-  <div id="dlDelMod" class="mod">
-    <div class="sheet">
-      <strong style="color:var(--danger);font-size:15px;">בחירת מחיקה</strong>
-      <p id="dlDelTxt" class="muted-p"></p>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <button class="btn-danger" id="dlDelOneBtn" type="button" style="display:none;padding:10px;">מחק הורדה זו בלבד</button>
-        <button class="btn-dark" id="dlDelDoneBtn" type="button">מחק הורדות שהושלמו</button>
-        <button class="btn-danger" id="dlDelAllBtn" type="button" style="padding:10px;">מחק את כל ההורדות</button>
-        <button class="btn-dark" data-close="dlDelMod" type="button">שמור (ביטול)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Save / Delete Library Permission Modal -->
+  <!-- Save / Delete Permission Modal -->
   <div id="permMod" class="mod">
     <div class="sheet">
-      <strong style="color:var(--danger);font-size:15px;">שמור / מחק</strong>
+      <strong style="color:var(--danger);font-size:15px;">הרשאת שמירה / מחיקה</strong>
       <p id="permModTxt" class="muted-p"></p>
       <div style="display:flex;gap:8px;">
-        <button class="btn-dark" id="permKeepBtn" type="button" style="flex:1;">שמור</button>
-        <button class="btn-danger" id="permDelBtn" type="button" style="flex:1;">מחק</button>
+        <button class="btn-dark" id="permKeepBtn" type="button" style="flex:1;">שמור בתיקייה</button>
+        <button class="btn-danger" id="permDelBtn" type="button" style="flex:1;">מחק לצמיתות</button>
       </div>
     </div>
   </div>
 
-  <!-- Exit Confirmation Modal -->
+  <!-- Exit Modal -->
   <div id="exitMod" class="mod">
     <div class="sheet">
-      <strong>יציאה מ-Yaniv Archive</strong>
+      <strong>יציאה מ-mov yaniv</strong>
+      <p class="muted-p">האם לצאת מהאפליקציה?</p>
       <div style="display:flex;gap:8px;">
         <button class="btn-dark" id="cancelExitBtn" type="button" style="flex:1;">הישאר</button>
         <button class="btn-primary" id="confirmExitBtn" type="button" style="flex:1;">צא</button>
@@ -527,15 +589,15 @@
     </div>
   </div>
 
-  <!-- 4-Tab Fixed Bottom Navigation -->
+  <!-- Floating Bottom Pill Navigation -->
   <nav class="bottom-nav" id="bottomNav">
     <button class="nav-item active" data-tab="search" type="button"><span>🔍</span><span>חיפוש</span></button>
-    <button class="nav-item" data-tab="import" type="button"><span>➕</span><span>העלאה</span></button>
+    <button class="nav-item" data-tab="import" type="button"><span>➕</span><span>העלאה / ייבוא</span></button>
     <button class="nav-item" data-tab="downloads" type="button">
       <span class="nav-ico-wrap">⬇<span class="nav-badge" id="navDlBadge" style="display:none;">0</span></span>
-      <span>הורדות</span>
+      <span>הורדות לפלאפון</span>
     </button>
-    <button class="nav-item" data-tab="library" type="button"><span>📁</span><span>תיקיות</span></button>
+    <button class="nav-item" data-tab="library" type="button"><span>📁</span><span>תיקייה</span></button>
   </nav>
 
   <div id="toast" class="toast"></div>
@@ -545,7 +607,7 @@
       "use strict";
 
       /* =========================================================
-       * 1. LIGHT / DARK THEME + CORE HELPERS
+       * 1. THEME + CORE HELPERS
        * ========================================================= */
       const $ = (id) => document.getElementById(id);
       const ce = (tag) => document.createElement(tag);
@@ -554,11 +616,11 @@
       const themeBtn = $("themeToggleBtn");
       function applyTheme(t) {
         document.documentElement.setAttribute("data-theme", t);
-        themeBtn.textContent = t === "light" ? "🌙" : "☀";
-        $("metaTheme")?.setAttribute("content", t === "light" ? "#eef2f6" : "#050914");
-        try { localStorage.setItem("ya_theme", t); } catch {}
+        themeBtn.textContent = t === "light" ? "🌙 חושך" : "☀ אור";
+        $("metaTheme")?.setAttribute("content", t === "light" ? "#eef2f7" : "#050914");
+        try { localStorage.setItem("my_theme", t); } catch {}
       }
-      applyTheme(localStorage.getItem("ya_theme") || "dark");
+      applyTheme(localStorage.getItem("my_theme") || "dark");
       themeBtn.addEventListener("click", () => {
         applyTheme((document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark");
       });
@@ -568,317 +630,217 @@
         el.innerText = msg;
         el.style.display = "block";
         clearTimeout(el._t);
-        el._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+        el._t = setTimeout(() => { el.style.display = "none"; }, 2800);
       }
 
-      const fto = async (u, o = {}, ms = 5500) => {
+      const fto = async (u, o = {}, ms = 5000) => {
         const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
         try { return await fetch(u, { ...o, signal: c.signal }); } finally { clearTimeout(t); }
       };
 
-      const fmtDur = (s) => s && isFinite(s) && s > 0 ? `${floor(s / 60)}:${String(floor(s % 60)).padStart(2, "0")}` : "מלא";
+      const fmtDur = (s) => s && isFinite(s) && s > 0 ? `${floor(s / 60)}:${String(floor(s % 60)).padStart(2, "0")}` : "אורך מלא";
       const fmtTm = (s) => s && isFinite(s) ? `${floor(s / 60)}:${String(floor(s % 60)).padStart(2, "0")}` : "0:00";
 
       /* =========================================================
-       * 2. AUTO-SYNCING FREE SERVERS POOL
+       * 2. ZERO-KEY PUBLIC SERVERS, COBALT/PIPED/INVIDIOUS/TIKWM & UNBLOCKED RELAYS
        * ========================================================= */
       let PIPED = [
-        "https://pipedapi.kavin.rocks", "https://pipedapi.leptons.xyz", "https://pipedapi.nosebs.ru",
-        "https://pipedapi.adminforge.de", "https://api.piped.private.coffee", "https://api.piped.yt",
-        "https://pipedapi.drgns.space", "https://pipedapi.owo.si", "https://pipedapi.reallyaweso.me",
-        "https://pipedapi.darkness.services", "https://pipedapi.orangenet.cc", "https://pipedapi.r4fo.com",
-        "https://piped-api.privacy.com.de"
+        "https://pipedapi.kavin.rocks",
+        "https://pipedapi.leptons.xyz",
+        "https://pipedapi.adminforge.de",
+        "https://api.piped.private.coffee",
+        "https://api.piped.yt",
+        "https://pipedapi.drgns.space",
+        "https://pipedapi.owo.si",
+        "https://pipedapi.reallyaweso.me",
+        "https://pipedapi.r4fo.com",
+        "https://pipedapi.nosebs.ru"
       ];
       let INVID = [
-        "https://inv.nadeko.net", "https://invidious.nerdvpn.de", "https://yt.chocolatemoo53.com",
-        "https://invidious.tiekoetter.com", "https://inv.thepixora.com", "https://yewtu.be",
-        "https://yt.artemislena.eu", "https://invidious.privacydev.net", "https://invidious.private.coffee",
-        "https://invidious.fdn.fr", "https://invidious.reallyaweso.me"
+        "https://inv.nadeko.net",
+        "https://invidious.nerdvpn.de",
+        "https://inv.thepixora.com",
+        "https://invidious.tiekoetter.com",
+        "https://yewtu.be",
+        "https://yt.artemislena.eu",
+        "https://invidious.privacydev.net",
+        "https://invidious.private.coffee",
+        "https://invidious.fdn.fr",
+        "https://yt.chocolatemoo53.com"
       ];
-      let AUDIUS_NODES = ["https://api.audius.co"];
+      // Free unauthenticated Cobalt / stream-bridge mirrors (tried opportunistically alongside Piped/Invidious)
+      const COBALT_PUBLIC = [
+        "https://cobalt-api.kwiatekmiki.com",
+        "https://cobalt.canine.tools",
+        "https://api.cobalt.best"
+      ];
       const PRX = [
+        (u) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
         (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
-        (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
         (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
-        (u) => `https://thingproxy.freeboard.io/fetch/${u}`,
-        (u) => `https://api.cors.lol/?url=${encodeURIComponent(u)}`
+        (u) => `https://cors.lol/?url=${encodeURIComponent(u)}`,
+        (u) => `https://thingproxy.freeboard.io/fetch/${u}`
       ];
       let lastPipedHost = "", lastInvidHost = "";
 
-      async function autoSyncServers(manual = false) {
+      async function refreshDynamicMirrors(manual = false) {
         await Promise.allSettled([
-          fto("https://api.invidious.io/instances.json?sort_by=type,users", {}, 4500).then(async (r) => {
+          fto("https://api.invidious.io/instances.json?sort_by=type,users", {}, 4200).then(async (r) => {
             if (!r.ok) return;
             const arr = await r.json();
             const live = arr.filter(([, m]) => m?.api && m?.type === "https" && m?.uri).map(([, m]) => m.uri.replace(/\/+$/, "")).slice(0, 14);
             if (live.length) INVID = [...new Set([...live, ...INVID])];
           }),
-          fto("https://piped-instances.kavin.rocks/", {}, 4500).then(async (r) => {
+          fto("https://piped-instances.kavin.rocks/", {}, 4200).then(async (r) => {
             if (!r.ok) return;
             const arr = await r.json();
-            const live = (Array.isArray(arr) ? arr : []).map((x) => x.api_url?.replace(/\/+$/, "")).filter((u) => u && u.startsWith("https://")).slice(0, 14);
+            const live = (Array.isArray(arr) ? arr : []).filter((x) => x?.api_url?.startsWith("https://")).map((x) => x.api_url.replace(/\/+$/, "")).slice(0, 12);
             if (live.length) PIPED = [...new Set([...live, ...PIPED])];
-          }),
-          fto("https://api.audius.co", {}, 3500).then(async (r) => {
-            if (!r.ok) return;
-            const d = await r.json();
-            if (Array.isArray(d?.data) && d.data.length) AUDIUS_NODES = [...new Set([...d.data.slice(0, 6), ...AUDIUS_NODES])];
           })
         ]);
         renderSrvGrid();
-        if (manual) T(`✅ ${INVID.length + PIPED.length + AUDIUS_NODES.length + PRX.length + 7} שרתים פעילים`);
+        if (manual) T(`✅ סונכרנו ${INVID.length + PIPED.length + COBALT_PUBLIC.length} שרתי הורדה וצפייה חיים`);
       }
 
       function renderSrvGrid() {
-        const tot = INVID.length + PIPED.length + AUDIUS_NODES.length + PRX.length + 7;
-        const lbl = $("srvCntLbl");
-        if (lbl) lbl.innerText = String(tot);
         const g = $("srvStatusGrid");
         if (!g) return;
         const tags = [
-          `Invidious (${INVID.length})`, `Piped (${PIPED.length})`, `Audius (${AUDIUS_NODES.length})`,
-          `Relays (${PRX.length})`, "YouTube Direct", "Internet Archive", "PeerTube", "Wikimedia",
-          "JioSaavn", "Openverse", "Short Clips", "Telegram"
+          "TikWM HD MP4/MP3 (טיקטוק)",
+          "YouTube Direct",
+          `Invidious Local Proxy (${INVID.length})`,
+          `Piped Fast CDN (${PIPED.length})`,
+          `Cobalt Mirrors (${COBALT_PUBLIC.length})`,
+          "Audius Full MP3",
+          "JioSaavn 320k MP3",
+          "Telegram Public Media",
+          "Internet Archive MP4/MP3",
+          "PeerTube / SepiaSearch",
+          "Wikimedia / Openverse",
+          `Unblock CORS Relays (${PRX.length})`
         ];
         g.innerHTML = tags.map((t) => `<span class="srv-badge"><span class="dot-ok"></span>${t}</span>`).join("");
       }
 
       $("srvStatusBtn").onclick = () => { renderSrvGrid(); $("srvMod").classList.add("open"); };
-      $("refreshMirrorsBtn").onclick = () => autoSyncServers(true);
+      $("refreshMirrorsBtn").onclick = () => refreshDynamicMirrors(true);
 
       /* =========================================================
-       * 3. SINGLE CHANNEL LOCK & PHONE FULLSCREEN
+       * 3. SINGLE ACTIVE CHANNEL LOCK (Zero Autoplay / Overlap)
        * ========================================================= */
       function stopAllOtherPlayers(exceptEl = null) {
         document.querySelectorAll("audio, video").forEach((el) => {
-          if (el !== exceptEl && !el.paused) { try { el.pause(); } catch {} }
+          if (el !== exceptEl && !el.paused) try { el.pause(); } catch {}
         });
         document.querySelectorAll("iframe.active-emb").forEach((fr) => {
           if (!exceptEl || !fr.parentElement?.contains(exceptEl)) fr.remove();
         });
       }
 
-      async function enterPhoneFullscreen(wrapEl, videoEl) {
-        if (wrapEl.classList.contains("pseudo-fs")) {
-          wrapEl.classList.remove("pseudo-fs");
-          try { if (document.fullscreenElement) await document.exitFullscreen(); } catch {}
-          try { screen.orientation?.unlock?.(); } catch {}
-          return;
-        }
-        wrapEl.classList.add("pseudo-fs");
-        try {
-          if (wrapEl.requestFullscreen) await wrapEl.requestFullscreen();
-          else if (videoEl?.webkitEnterFullscreen) videoEl.webkitEnterFullscreen();
-          await screen.orientation?.lock?.("landscape").catch(() => {});
-        } catch {}
-      }
-
       /* =========================================================
-       * 4. FAST PARALLEL DOWNLOAD ACCELERATOR
-       * ========================================================= */
-      async function raceFirstMediaStream(urls, extraHeaders = {}, signal = null) {
-        const cleanUrls = [...new Set(urls.filter(Boolean))];
-        if (!cleanUrls.length) throw new Error("לא נמצא מקור");
-
-        const candidates = [];
-        cleanUrls.slice(0, 4).forEach((u) => {
-          candidates.push(u);
-          PRX.slice(0, 2).forEach((fn) => candidates.push(fn(u)));
-        });
-
-        try {
-          return await Promise.any(candidates.map(async (u) => {
-            const ctrl = new AbortController();
-            const connectTm = setTimeout(() => ctrl.abort(), 5500);
-            const onParentAbort = () => ctrl.abort();
-            signal?.addEventListener("abort", onParentAbort, { once: true });
-
-            try {
-              const res = await fetch(u, { headers: extraHeaders, referrerPolicy: "no-referrer", signal: ctrl.signal });
-              clearTimeout(connectTm);
-              if (!res.ok && res.status !== 206) throw 0;
-              const ct = (res.headers.get("content-type") || "").toLowerCase();
-              if (/text\/html|application\/json/i.test(ct)) throw 0;
-              return { res, url: u };
-            } catch (e) {
-              clearTimeout(connectTm);
-              throw e;
-            } finally {
-              signal?.removeEventListener("abort", onParentAbort);
-            }
-          }));
-        } catch {
-          if (signal?.aborted) throw Object.assign(new Error("paused"), { name: "AbortError" });
-          return null;
-        }
-      }
-
-      async function readStreamWithWatchdog(res, initialBytes, totalExpected, onChunk, signal) {
-        if (!res.body?.getReader) {
-          const bl = await res.blob();
-          if (bl.size < 400) throw new Error("empty");
-          await onChunk(bl, initialBytes + bl.size, 100, "0");
-          return true;
-        }
-        const reader = res.body.getReader();
-        let pending = [], pendingBytes = 0, received = initialBytes, t0 = performance.now(), lastBytes = initialBytes;
-        let lastActivity = Date.now(), lastUiTick = 0;
-
-        const watchdog = setInterval(() => {
-          if (Date.now() - lastActivity > 15000) { try { reader.cancel(); } catch {} }
-        }, 2500);
-        const abortHandler = () => { try { reader.cancel(); } catch {} };
-        signal?.addEventListener("abort", abortHandler, { once: true });
-
-        try {
-          while (true) {
-            if (signal?.aborted) throw Object.assign(new Error("paused"), { name: "AbortError" });
-            const { done, value } = await reader.read();
-            if (done) break;
-            lastActivity = Date.now();
-            if (value?.byteLength) {
-              pending.push(value);
-              pendingBytes += value.byteLength;
-              received += value.byteLength;
-
-              const now = performance.now();
-              const mbps = (((received - lastBytes) * 8) / 1e6) / max(0.08, (now - t0) / 1000);
-              const pct = totalExpected > 0 ? min(99, max(1, round((received / totalExpected) * 100))) : min(95, 5 + round(received / 200000));
-
-              if (pendingBytes >= 1500000) {
-                const chunkBlob = new Blob(pending);
-                pending = []; pendingBytes = 0;
-                await onChunk(chunkBlob, received, pct, mbps.toFixed(1));
-                lastUiTick = now;
-              } else if (now - lastUiTick >= 180) {
-                lastUiTick = now;
-                await onChunk(null, received, pct, mbps.toFixed(1));
-              }
-            }
-          }
-          if (pending.length) {
-            await onChunk(new Blob(pending), received, 99, "0");
-          }
-          return true;
-        } finally {
-          clearInterval(watchdog);
-          signal?.removeEventListener("abort", abortHandler);
-        }
-      }
-
-      /* =========================================================
-       * 5. SHORT-CLIP SEARCH (POST + CORS Fallback + Relative URL Fix)
-       * ========================================================= */
-      const absClipUrl = (u) => {
-        if (!u) return "";
-        if (u.startsWith("http")) return u;
-        return "https://www.tikwm.com" + (u.startsWith("/") ? "" : "/") + u;
-      };
-
-      async function searchShortClipsOnly(q, page = 1) {
-        const cursor = (page - 1) * 15;
-        const bodyParams = new URLSearchParams({ keywords: q, count: "15", cursor: String(cursor), web: "1", hd: "1" });
-        let d = null;
-
-        // Try POST first (official search method)
-        try {
-          const r = await fto("https://www.tikwm.com/api/feed/search", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
-            body: bodyParams
-          }, 7000);
-          if (r.ok) d = await r.json();
-        } catch {}
-
-        // Fallback GET via CORS relays
-        if (!d?.data?.videos?.length) {
-          const getUrl = `https://www.tikwm.com/api/feed/search?${bodyParams.toString()}`;
-          try {
-            const r = await fto(getUrl, {}, 6000);
-            if (r.ok) d = await r.json();
-          } catch {}
-          if (!d?.data?.videos?.length) {
-            const txt = await fTextFast(getUrl, 6500);
-            if (txt) try { d = JSON.parse(txt); } catch {}
-          }
-        }
-
-        const vids = d?.data?.videos || [];
-        return vids.map((v) => {
-          const vidId = v.video_id || "";
-          const mp4 = absClipUrl(v.hdplay || v.play || (vidId ? `/video/media/hdplay/${vidId}.mp4` : ""));
-          const altMp4 = absClipUrl(v.wmplay || (vidId ? `/video/media/play/${vidId}.mp4` : ""));
-          const mp3 = absClipUrl(v.music || v.music_info?.play || (vidId ? `/video/media/music/${vidId}.mp3` : ""));
-          if (!mp4 && !mp3) return null;
-          return {
-            kind: "clip",
-            id: "sc_" + (vidId || Date.now() + random()),
-            clipId: vidId,
-            title: v.title || q,
-            artist: v.author?.nickname || v.author?.unique_id || "Creator",
-            thumb: absClipUrl(v.cover || v.origin_cover || ""),
-            streamUrl: mp4,
-            altUrl: altMp4,
-            mp3Url: mp3 || mp4,
-            dur: +v.duration || 0,
-            durText: fmtDur(+v.duration || 0),
-            pubTs: v.create_time ? (+v.create_time * 1000) : Date.now(),
-            src: "MP4 / MP3"
-          };
-        }).filter(Boolean);
-      }
-
-      async function resolveShortClipUrl(rawUrl) {
-        try {
-          const r = await fto("https://www.tikwm.com/api/", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
-            body: new URLSearchParams({ url: rawUrl, hd: "1" })
-          }, 7000);
-          if (!r.ok) return null;
-          const j = await r.json();
-          if (j?.code === 0 && j?.data) {
-            const d = j.data;
-            const mp4 = absClipUrl(d.hdplay || d.play || "");
-            const mp3 = absClipUrl(d.music || d.music_info?.play || "") || mp4;
-            return {
-              kind: "clip",
-              id: "sc_" + (d.id || Date.now()),
-              title: d.title || "Media Clip",
-              artist: d.author?.nickname || "Creator",
-              thumb: absClipUrl(d.cover || ""),
-              streamUrl: mp4,
-              altUrl: absClipUrl(d.wmplay || ""),
-              mp3Url: mp3,
-              dur: +d.duration || 0,
-              durText: fmtDur(+d.duration || 0),
-              pubTs: d.create_time ? (+d.create_time * 1000) : Date.now(),
-              src: "MP4 / MP3"
-            };
-          }
-        } catch {}
-        return null;
-      }
-
-      /* =========================================================
-       * 6. ALL OTHER SEARCH ENGINES (H.264 Video-Track Safe!)
+       * 4. UNBLOCKED FETCH & MULTI-PROXY STREAM RESOLVER
        * ========================================================= */
       const invProxyUrl = (id, v = 0) => `${lastInvidHost || INVID[0]}/latest_version?id=${id}&itag=${v ? 18 : 140}&local=true`;
       const ytEmbedUrl = (id, auto = 1) => location.protocol === "file:" ? `https://piped.video/embed/${id}?autoplay=${auto}` : `https://www.youtube.com/embed/${id}?autoplay=${auto}&playsinline=1&rel=0`;
 
-      async function fTextFast(u, ms = 3800) {
+      async function fTextFast(u, ms = 3600) {
         try {
           return await Promise.any(PRX.map(async (fn) => {
             const r = await fto(fn(u), { referrerPolicy: "no-referrer" }, ms);
             if (!r.ok) throw 0;
             const t = await r.text();
-            if (!t || t.length < 40) throw 0;
+            if (!t || t.length < 30) throw 0;
             return t;
           }));
         } catch { return ""; }
       }
 
-      const HE_EN = { "שירים": "songs", "חדשים": "new", "דתיים": "jewish religious music", "חסידי": "hasidic music", "מזרחית": "mizrahi music", "שקט": "calm", "סרט": "movie", "סרטים": "movies", "סרטון": "video", "מצחיק": "funny", "פעולה": "action", "ילדים": "kids", "טבע": "nature", "ים": "ocean", "מוזיקה": "music", "עומר אדם": "Omer Adam", "אייל גולן": "Eyal Golan", "חנן בן ארי": "Hanan Ben Ari", "עדן בן זקן": "Eden Ben Zaken", "ישי ריבו": "Ishay Ribo" };
+      async function fJsonAny(url, opt = {}, ms = 4200) {
+        const candidates = [
+          () => fto(url, opt, ms),
+          ...PRX.slice(0, 4).map((fn) => () => fto(fn(url), { referrerPolicy: "no-referrer" }, ms))
+        ];
+        try {
+          return await Promise.any(candidates.map(async (run) => {
+            const r = await run();
+            if (!r.ok) throw 0;
+            const txt = await r.text();
+            if (!txt || txt.trim().startsWith("<")) throw 0;
+            return JSON.parse(txt);
+          }));
+        } catch { return null; }
+      }
+
+      // Free Zero-Key Cobalt resolver (races community instances for direct MP3/MP4 URL)
+      async function resolveCobaltUrl(mediaUrl, isAudio = false, maxH = 720) {
+        try {
+          return await Promise.any(COBALT_PUBLIC.map(async (host) => {
+            const r = await fto(`${host}/`, {
+              method: "POST",
+              headers: { "Accept": "application/json", "Content-Type": "application/json" },
+              body: JSON.stringify({
+                url: mediaUrl,
+                downloadMode: isAudio ? "audio" : "auto",
+                audioFormat: "mp3",
+                videoQuality: maxH >= 1080 ? "1080" : (maxH <= 480 ? "480" : "720")
+              })
+            }, 3400);
+            if (!r.ok) throw 0;
+            const d = await r.json();
+            if (d?.url) return d.url;
+            throw 0;
+          }));
+        } catch { return ""; }
+      }
+
+      async function fastFetchBlob(urls, forceMime = "", onPct = null) {
+        const list = urls.filter(Boolean);
+        if (!list.length) return null;
+        const t0 = performance.now();
+        const tryOne = async (u) => {
+          const r = await fto(u, { referrerPolicy: "no-referrer" }, 26000);
+          if (!r.ok) throw 0;
+          const ct = (r.headers.get("content-type") || "").toLowerCase();
+          if (/text\/html|application\/json/i.test(ct)) throw 0;
+          const tot = +(r.headers.get("content-length") || 0);
+          if (!r.body?.getReader) {
+            const bl = await r.blob();
+            if (bl.size < 800) throw 0;
+            onPct?.(96, "0");
+            return forceMime ? new Blob([bl], { type: forceMime }) : bl;
+          }
+          const rd = r.body.getReader(), cs = [];
+          let rec = 0;
+          while (true) {
+            const { done, value } = await rd.read();
+            if (done) break;
+            if (value?.byteLength) {
+              cs.push(value);
+              rec += value.byteLength;
+              const sp = ((rec * 8) / 1e6) / max(0.05, (performance.now() - t0) / 1000);
+              if (tot > 0 && onPct) onPct(min(96, max(5, round((rec / tot) * 96))), sp.toFixed(1));
+            }
+          }
+          const bl = new Blob(cs, { type: forceMime || ct || "application/octet-stream" });
+          if (bl.size < 800) throw 0;
+          return bl;
+        };
+        const all = [];
+        list.forEach((u) => { all.push(u); PRX.forEach((fn) => all.push(fn(u))); });
+        try { return await Promise.any([...new Set(all)].map((u) => tryOne(u))); } catch { return null; }
+      }
+
+      /* =========================================================
+       * 5. STRICT QUERY MATCHING + STRICT CHRONOLOGICAL DATE PARSER
+       * ========================================================= */
+      const HE_EN = {
+        "שירים": "songs", "חדשים": "new", "דתיים": "jewish religious music", "חסידי": "hasidic music",
+        "מזרחית": "mizrahi music", "שקט": "calm", "סרט": "movie", "סרטים": "movies", "סרטון": "video",
+        "מצחיק": "funny", "פעולה": "action", "ילדים": "kids", "טבע": "nature", "ים": "ocean",
+        "מוזיקה": "music", "עומר אדם": "Omer Adam", "אייל גולן": "Eyal Golan", "חנן בן ארי": "Hanan Ben Ari",
+        "עדן בן זקן": "Eden Ben Zaken", "ישי ריבו": "Ishay Ribo", "נועה קירל": "Noa Kirel",
+        "אודיה": "Odeya", "פאר טסי": "Peer Tasi", "אושר כהן": "Osher Cohen", "טיקטוק": "tiktok"
+      };
       async function trE(t) {
         if (!/[\u0590-\u05FF]/.test(t)) return t;
         const p = t.trim();
@@ -892,12 +854,15 @@
       }
 
       const tfCut = (tf) => tf === "day" ? Date.now() - 864e5 : (tf === "week" ? Date.now() - 7 * 864e5 : (tf === "month" ? Date.now() - 30 * 864e5 : (tf === "year" ? Date.now() - 365 * 864e5 : 0)));
+
       function parseDateMs(val, txt = "") {
         if (typeof val === "number" && isFinite(val) && val > 1e8) return val > 1e12 ? val : val * 1e3;
         if (typeof val === "string" && /^\d{4}-\d{2}/.test(val.trim())) { const p = Date.parse(val.trim()); if (!isNaN(p)) return p; }
-        const s = (txt || (typeof val === "string" ? val : "")).toLowerCase().trim();
+        const s = (txt || (typeof val === "string" ? val : "")).toLowerCase().replace(/^streamed\s+|^שודר\s+|^הועלה\s+/, "").trim();
         if (!s) return 0;
-        if (/just now|seconds? ago|minutes? ago|hours? ago|today|היום|דקה|דקות|שעה|שעות|שעתיים/.test(s) && !/שבוע|חודש|שנה|יום|ימ/.test(s)) return Date.now() - (/שעתיים|2\s*hour/.test(s) ? 72e5 : 36e5);
+        if (/just now|seconds? ago|minutes? ago|hours? ago|today|עכשיו|היום|דקה|דקות|שעה|שעות|שעתיים/.test(s) && !/שבוע|חודש|שנה|יום|ימ|day|week|month|year/.test(s)) {
+          return Date.now() - (/שעתיים|2\s*hour/.test(s) ? 72e5 : 36e5);
+        }
         if (/yesterday|אתמול|לפני יום/.test(s)) return Date.now() - 864e5;
         if (/שלשום|יומיים/.test(s)) return Date.now() - 2 * 864e5;
         if (/לפני שבוע(?!יים)/.test(s)) return Date.now() - 7 * 864e5;
@@ -905,6 +870,7 @@
         if (/לפני חודש(?!יים)/.test(s)) return Date.now() - 30 * 864e5;
         if (/חודשיים/.test(s)) return Date.now() - 60 * 864e5;
         if (/לפני שנה(?!יים)/.test(s)) return Date.now() - 365 * 864e5;
+        if (/שנתיים/.test(s)) return Date.now() - 2 * 365 * 864e5;
         const m = s.match(/(\d+)\s*(second|minute|hour|day|week|month|year|שני|דק|שע|יום|ימ|שבוע|חודש|שנ)/);
         if (m) {
           const n = +m[1], u = m[2], now = Date.now();
@@ -931,26 +897,40 @@
       }
 
       const parseDurTxt = (s) => { const p = (s || "").split(":").map(Number); return p.length === 2 ? p[0] * 60 + p[1] : (p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : 0); };
-      const normTxt = (s) => (s || "").toLowerCase().replace(/[\u0591-\u05C7]/g, "").replace(/["'״׳\-_.,!?()\[\]{}:;|/\\]/g, " ").replace(/\s+/g, " ").trim();
+      const normTxt = (s) => (s || "").toLowerCase().replace(/[\u0591-\u05C7]/g, "").replace(/["'״׳\-_.,!?()\[\]{}:;|/\\#@]/g, " ").replace(/\s+/g, " ").trim();
 
       function matchScore(candText, qHe, qEn = "") {
         const cn = normTxt(candText);
         if (!cn) return 0;
-        const qn = normTxt(qHe), qe = normTxt(qEn);
-        if (cn.includes(qn)) return 100;
+        const qn = normTxt(qHe);
+        const qe = normTxt(qEn);
+        if (qn && cn.includes(qn)) return 100;
         if (qe && cn.includes(qe)) return 90;
-        const words = [...new Set([...qn.split(" "), ...(qe ? qe.split(" ") : [])].filter((w) => w.length >= 2))];
-        const hits = words.filter((w) => cn.includes(w)).length;
-        return hits > 0 ? 10 + hits : 1;
+        const heWords = qn.split(" ").filter((w) => w.length >= 2);
+        const enWords = qe ? qe.split(" ").filter((w) => w.length >= 2) : [];
+        const allWords = [...new Set([...heWords, ...enWords])];
+        if (!allWords.length) return 10;
+        const hits = allWords.filter((w) => cn.includes(w)).length;
+        if (heWords.length > 0 && heWords.every((w) => cn.includes(w))) return 80;
+        if (enWords.length > 0 && enWords.every((w) => cn.includes(w))) return 70;
+        return hits > 0 ? 15 + hits * 10 : 0;
       }
 
+      // Strict chronological sorting newest -> oldest, preserving accuracy to the query
       function sortStrictNewestFirst(list, tf = "all") {
         const cut = tfCut(tf);
         const pool = cut > 0 ? list.filter((x) => x.pubTs && x.pubTs >= cut) : list;
-        return [...pool].sort((a, b) => ((b.pubTs || 0) - (a.pubTs || 0)) || ((b._sc || 0) - (a._sc || 0)));
+        return [...pool].sort((a, b) => {
+          const ta = a.pubTs || 0, tb = b.pubTs || 0;
+          if (tb !== ta) return tb - ta;
+          return (b._sc || 0) - (a._sc || 0);
+        });
       }
 
-      function jsonp(u, ms = 2500) {
+      /* =========================================================
+       * 6. SEARCH ENGINES: TIKTOK + YOUTUBE + PIPED + INVIDIOUS + GLOBAL
+       * ========================================================= */
+      function jsonp(u, ms = 2400) {
         return new Promise((res) => {
           const cb = "_jcb_" + Date.now() + "_" + floor(random() * 99999), s = ce("script");
           let dn = 0;
@@ -974,8 +954,114 @@
         return [...bag].slice(0, 7);
       }
 
+      // --- TIKTOK LIVE SEARCH ENGINE (Multi-Layer: TikWM Feed + Hashtag + Web Discovery + Embed Fallback) ---
+      function normalizeTikWmVideo(v, q, enQ) {
+        const vidId = String(v.video_id || v.id || "").trim();
+        const authorUser = v.author?.unique_id || "tiktok";
+        const authorName = v.author?.nickname || authorUser;
+        const title = (v.title || v.desc || `${authorName} • TikTok`).trim();
+        const ts = v.create_time ? parseDateMs(Number(v.create_time) * 1000) : 0;
+        const dur = Number(v.duration || 0);
+        const sc = matchScore(`${title} ${authorName} ${authorUser}`, q, enQ) || 18;
+        return {
+          kind: "tiktok",
+          id: "tt_" + (vidId || random().toString(36).slice(2)),
+          ttId: vidId,
+          ttUrl: vidId && authorUser ? `https://www.tiktok.com/@${authorUser}/video/${vidId}` : "",
+          title,
+          artist: `@${authorUser}${authorName && authorName !== authorUser ? ` (${authorName})` : ""}`,
+          thumb: v.cover || v.origin_cover || v.ai_dynamic_cover || "",
+          streamUrl: v.hdplay || v.play || v.wmplay || "",
+          altUrl: v.play || v.wmplay || "",
+          musicUrl: v.music || v.music_info?.play || "",
+          dur,
+          durText: dur ? fmtDur(dur) : "TikTok",
+          pubTs: ts,
+          plays: v.play_count || 0,
+          likes: v.digg_count || 0,
+          _sc: sc,
+          src: "TikTok"
+        };
+      }
+
+      async function searchTikTok(q, enQ, stObj) {
+        const cursor = stObj.ttCursor || 0;
+        const queries = [...new Set([q, enQ].filter(Boolean))];
+        const out = [];
+
+        const runTikWmQuery = async (kw) => {
+          const url = `https://www.tikwm.com/api/feed/search?keywords=${encodeURIComponent(kw)}&count=24&cursor=${cursor}&HD=1`;
+          const d = await fJsonAny(url, { referrerPolicy: "no-referrer" }, 4600);
+          const list = d?.data?.videos || [];
+          if (d?.data?.cursor) stObj.ttCursor = d.data.cursor;
+          list.forEach((v) => out.push(normalizeTikWmVideo(v, q, enQ)));
+        };
+
+        const runChallengeQuery = async (kw) => {
+          const tag = normTxt(kw).replace(/\s+/g, "");
+          if (!tag || tag.length < 2) return;
+          const url = `https://www.tikwm.com/api/challenge/posts?challenge_name=${encodeURIComponent(tag)}&count=15&cursor=0`;
+          const d = await fJsonAny(url, { referrerPolicy: "no-referrer" }, 3800);
+          (d?.data?.videos || []).forEach((v) => out.push(normalizeTikWmVideo(v, q, enQ)));
+        };
+
+        // Web Discovery Fallback for TikTok video links via Bing + DuckDuckGo -> TikWM / TikTok oEmbed
+        const runTikTokWebDiscovery = async () => {
+          const [hb, hd] = await Promise.all([
+            fTextFast(`https://www.bing.com/search?q=${encodeURIComponent(`site:tiktok.com "${q}"`)}`, 3000),
+            fTextFast(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(`site:tiktok.com ${q}`)}`, 3000)
+          ]);
+          const matches = [...(hb + "\n" + hd).matchAll(/https?:\/\/(?:www\.)?tiktok\.com\/@([A-Za-z0-9._]+)\/video\/(\d+)/gi)];
+          const unique = [];
+          const seenIds = new Set();
+          for (const m of matches) {
+            if (!seenIds.has(m[2])) { seenIds.add(m[2]); unique.push({ user: m[1], id: m[2], url: m[0] }); }
+            if (unique.length >= 10) break;
+          }
+          await Promise.allSettled(unique.map(async (u) => {
+            const d = await fJsonAny(`https://www.tikwm.com/api/?url=${encodeURIComponent(u.url)}&hd=1`, {}, 3200);
+            if (d?.data?.play || d?.data?.hdplay) {
+              out.push(normalizeTikWmVideo({ ...d.data, video_id: d.data.id || u.id }, q, enQ));
+              return;
+            }
+            const oe = await fJsonAny(`https://www.tiktok.com/oembed?url=${encodeURIComponent(u.url)}`, {}, 2600);
+            if (oe?.title || oe?.author_name) {
+              out.push({
+                kind: "tiktok",
+                id: "ttoe_" + u.id,
+                ttId: u.id,
+                ttUrl: u.url,
+                title: oe.title || `${oe.author_name} • TikTok`,
+                artist: `@${u.user}`,
+                thumb: oe.thumbnail_url || "",
+                streamUrl: "",
+                altUrl: "",
+                musicUrl: "",
+                dur: 0,
+                durText: "TikTok",
+                pubTs: 0,
+                _sc: matchScore(`${oe.title || ""} ${oe.author_name || ""}`, q, enQ) || 20,
+                src: "TikTok Live"
+              });
+            }
+          }));
+        };
+
+        await Promise.race([
+          Promise.allSettled([
+            ...queries.map(runTikWmQuery),
+            runChallengeQuery(q),
+            runTikTokWebDiscovery()
+          ]),
+          new Promise((r) => setTimeout(r, 5600))
+        ]);
+
+        return out;
+      }
+
+      // --- YOUTUBE / INV / PIPED ---
       function extractYtVideos(obj, out = []) {
-        if (!obj || typeof obj !== "object" || out.length > 100) return out;
+        if (!obj || typeof obj !== "object" || out.length > 140) return out;
         const vr = obj.videoRenderer || obj.gridVideoRenderer || obj.compactVideoRenderer;
         if (vr?.videoId) {
           const dur = parseDurTxt(vr.lengthText?.simpleText || "");
@@ -984,7 +1070,8 @@
             title: vr.title?.runs?.map((r) => r.text).join("") || vr.title?.simpleText || "",
             artist: vr.ownerText?.runs?.map((r) => r.text).join("") || vr.shortBylineText?.runs?.map((r) => r.text).join("") || "YouTube",
             art: `https://i.ytimg.com/vi/${vr.videoId}/hqdefault.jpg`,
-            dur, pubTs: parseDateMs(0, vr.publishedTimeText?.simpleText || "")
+            dur,
+            pubTs: parseDateMs(0, vr.publishedTimeText?.simpleText || "")
           });
           return out;
         }
@@ -996,7 +1083,7 @@
       async function invidSearch(q, page = 1) {
         try {
           return await Promise.any(INVID.map(async (h) => {
-            const r = await fto(`${h}/api/v1/search?q=${encodeURIComponent(q)}&type=video&sort_by=date&page=${page}`, {}, 3000);
+            const r = await fto(`${h}/api/v1/search?q=${encodeURIComponent(q)}&type=video&sort_by=date&page=${page}`, {}, 3200);
             if (!r.ok) throw 0;
             const d = await r.json();
             if (!Array.isArray(d) || !d.length) throw 0;
@@ -1010,13 +1097,13 @@
         } catch { return []; }
       }
 
-      async function pipedSearch(q, stObj, minDur = 30) {
+      async function pipedSearch(q, stObj, minDur = 10) {
         try {
           const useN = stObj.page > 1 && stObj.next && stObj.host;
           const hosts = useN ? [stObj.host] : (lastPipedHost ? [lastPipedHost, ...PIPED.filter((h) => h !== lastPipedHost)] : PIPED);
           return await Promise.any(hosts.map(async (host) => {
             const u = useN ? `${host}/nextpage/search?nextpage=${encodeURIComponent(stObj.next)}&q=${encodeURIComponent(q)}&filter=all` : `${host}/search?q=${encodeURIComponent(q)}&filter=all`;
-            const r = await fto(u, {}, 3000);
+            const r = await fto(u, {}, 3200);
             if (!r.ok) throw 0;
             const d = await r.json(), all = (d?.items || []).filter((x) => x.url && /watch\?v=|\/video/i.test(x.url) && !x.isLive && (x.duration ?? 99) >= minDur);
             if (!all.length) throw 0;
@@ -1026,7 +1113,6 @@
         } catch { return { host: "", items: [], next: "" }; }
       }
 
-      // Strictly filter for H.264 / combined audio+video streams so mobile NEVER gets audio-only without video!
       async function pipedStream(host, vidUrl, wantVid = 0, maxH = 0) {
         const id = (vidUrl.split("v=")[1] || vidUrl.split("/").pop() || "").split("&")[0];
         if (!id) return null;
@@ -1038,9 +1124,9 @@
             const d = await r.json();
             if (wantVid) {
               const all = (d.videoStreams || []).filter((v) => !v.videoOnly && v.url);
-              const h264 = all.filter((v) => /mp4/i.test(v.mimeType || v.format || "") && !/av01|vp09|vp9/i.test(v.codec || v.mimeType || ""));
-              const pool = h264.length ? h264 : all.filter((v) => /mp4/i.test(v.mimeType || v.format || ""));
-              const prefReg = maxH === 480 ? /480|360/ : (maxH === 720 ? /720|480/ : /1080|720|480|360/);
+              const mp4 = all.filter((v) => /mp4/i.test(v.mimeType || v.format || ""));
+              const pool = mp4.length ? mp4 : all;
+              const prefReg = maxH === 480 ? /480|360/ : (maxH === 720 ? /720|480/ : /1080|720|480/);
               const u = (pool.find((v) => prefReg.test(v.quality || "")) || pool[0])?.url;
               if (u) return u;
               throw 0;
@@ -1063,7 +1149,7 @@
             const d = await r.json();
             lastInvidHost = h;
             if (wantVid) {
-              const fs = (d.formatStreams || []).filter((f) => f.url && /mp4/i.test(f.type || "") && !/av01|vp09|vp9/i.test(f.type || f.encoding || ""));
+              const fs = (d.formatStreams || []).filter((f) => f.url && /mp4/i.test(f.type || ""));
               const pick = maxH === 480 ? (fs.find((f) => /360|480/.test(f.resolution || "")) || fs[0]) : (fs.find((f) => /720|1080/.test(f.resolution || "")) || fs[0]);
               if (pick?.url) return pick.url;
               throw 0;
@@ -1077,14 +1163,16 @@
 
       async function resolveYtPool(id, wantVid = 0, maxH = 0) {
         const alts = [];
-        const [pRes, iUrl] = await Promise.all([
-          Promise.race([pipedStream(lastPipedHost || PIPED[0], `https://youtube.com/watch?v=${id}`, wantVid, maxH), new Promise((r) => setTimeout(() => r(null), 2800))]),
-          Promise.race([invidStream(id, wantVid, maxH), new Promise((r) => setTimeout(() => r(""), 2800))])
+        const [pRes, iUrl, cUrl] = await Promise.all([
+          Promise.race([pipedStream(lastPipedHost || PIPED[0], `https://youtube.com/watch?v=${id}`, wantVid, maxH), new Promise((r) => setTimeout(() => r(null), 2600))]),
+          Promise.race([invidStream(id, wantVid, maxH), new Promise((r) => setTimeout(() => r(""), 2600))]),
+          Promise.race([resolveCobaltUrl(`https://www.youtube.com/watch?v=${id}`, !wantVid, maxH || 720), new Promise((r) => setTimeout(() => r(""), 2800))])
         ]);
+        if (cUrl) alts.push(cUrl);
         if (pRes?.streamUrl) alts.push(pRes.streamUrl);
         if (iUrl) alts.push(iUrl);
         if (pRes?.altUrl) alts.push(pRes.altUrl);
-        INVID.slice(0, 6).forEach((ih) => alts.push(`${ih}/latest_version?id=${id}&itag=${wantVid ? 18 : 140}&local=true`));
+        INVID.forEach((ih) => alts.push(`${ih}/latest_version?id=${id}&itag=${wantVid ? 18 : 140}&local=true`));
         return [...new Set(alts.filter(Boolean))];
       }
 
@@ -1096,134 +1184,147 @@
             page === 1 ? fTextFast(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, 3600) : "",
             invidSearch(q, page)
           ]);
-          const rawBag = [...invList];
+          const byId = new Map();
+          const addRaw = (list) => {
+            for (const x of list) {
+              if (!x.id) continue;
+              const prev = byId.get(x.id);
+              if (!prev) byId.set(x.id, x);
+              else {
+                if (!prev.pubTs && x.pubTs) prev.pubTs = x.pubTs;
+                if (!prev.dur && x.dur) prev.dur = x.dur;
+              }
+            }
+          };
+          addRaw(invList);
           for (const html of [hDate, hRel]) {
             const m = html?.match(/var ytInitialData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/);
-            if (m) try { extractYtVideos(JSON.parse(m[1]), rawBag); } catch {}
+            if (m) try { addRaw(extractYtVideos(JSON.parse(m[1]), [])); } catch {}
           }
-          const seenIds = new Set(), minD = wantVid ? 15 : 40;
-          return rawBag
-            .filter((x) => {
-              if (!x.id || seenIds.has(x.id)) return 0;
-              seenIds.add(x.id);
-              return (!x.dur || x.dur >= minD) && (cut === 0 || (x.pubTs && x.pubTs >= cut));
-            })
+          const minD = wantVid ? 8 : 20;
+          return [...byId.values()]
+            .filter((x) => (!x.dur || x.dur >= minD) && (cut === 0 || (x.pubTs && x.pubTs >= cut)))
             .map((v) => {
-              const sc = matchScore(v.title + " " + v.artist, q, enQ);
+              const sc = matchScore(`${v.title} ${v.artist}`, q, enQ);
               return wantVid
                 ? { kind: "vid", ytId: v.id, thumb: v.art, streamUrl: invProxyUrl(v.id, 1), title: v.title, artist: v.artist, dur: v.dur, durText: fmtDur(v.dur), pubTs: v.pubTs, _sc: sc, src: `YouTube (${fmtDur(v.dur)})` }
                 : { kind: "song", id: "yt_" + v.id, ytId: v.id, title: v.title, artist: v.artist, art: v.art, streamUrl: invProxyUrl(v.id, 0), ext: "mp3", dur: v.dur, pubTs: v.pubTs, _sc: sc, src: `YouTube • ${fmtDur(v.dur)}` };
-            });
+            })
+            .filter((x) => x._sc > 0);
         } catch { return []; }
       }
 
       async function searchTelegramMedia(q, enQ, wantVid = 1) {
         try {
           const [hb, hd] = await Promise.all([
-            fTextFast(`https://www.bing.com/search?q=${encodeURIComponent(`site:t.me ${q}`)}`, 2600),
-            fTextFast(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(`site:t.me ${q}`)}`, 2600)
+            fTextFast(`https://www.bing.com/search?q=${encodeURIComponent(`site:t.me ${q}`)}`, 2800),
+            fTextFast(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(`site:t.me ${q}`)}`, 2800)
           ]);
-          const links = [...new Set([...(hb + "\n" + hd).matchAll(/https?:\/\/t\.me\/(?:s\/)?([A-Za-z0-9_]+\/\d+)/gi)].map((m) => m[1]))].slice(0, 10);
+          const links = [...new Set([...(hb + "\n" + hd).matchAll(/https?:\/\/t\.me\/(?:s\/)?([A-Za-z0-9_]+\/\d+)/gi)].map((m) => m[1]))].slice(0, 12);
           if (!links.length) return [];
           const out = [];
           await Promise.allSettled(links.map(async (p) => {
-            const em = await fTextFast(`https://t.me/${p}?embed=1&mode=tme`, 2600);
+            const em = await fTextFast(`https://t.me/${p}?embed=1&mode=tme`, 2800);
             if (!em) return;
             const vidM = em.match(/<video[^>]+src="([^"]+)"/i), audM = em.match(/<audio[^>]+src="([^"]+)"/i);
             const txt = (em.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1] || "").replace(/<[^>]+>/g, " ").trim();
             const dtM = em.match(/datetime="([^"]+)"/i), ts = dtM ? parseDateMs(dtM[1]) : 0;
             const sc = matchScore(txt || p, q, enQ);
-            if (wantVid && vidM?.[1]) out.push({ kind: "vid", streamUrl: vidM[1], src: "Telegram MP4", title: txt.slice(0, 65) || q, durText: "MP4", pubTs: ts, _sc: sc });
-            else if (!wantVid && (audM?.[1] || vidM?.[1])) out.push({ kind: "song", id: "tg_" + p.replace("/", "_"), title: txt.slice(0, 65) || q, artist: "Telegram", art: "", streamUrl: audM?.[1] || vidM?.[1], ext: "mp3", dur: 0, pubTs: ts, _sc: sc, src: "Telegram" });
+            if (sc <= 0) return;
+            if (wantVid && vidM?.[1]) out.push({ kind: "vid", streamUrl: vidM[1], src: "Telegram MP4", title: txt.slice(0, 75) || q, durText: "TG MP4", pubTs: ts, _sc: sc });
+            else if (!wantVid && (audM?.[1] || vidM?.[1])) out.push({ kind: "song", id: "tg_" + p.replace("/", "_"), title: txt.slice(0, 75) || q, artist: "Telegram", art: "", streamUrl: audM?.[1] || vidM?.[1], ext: "mp3", dur: 0, pubTs: ts, _sc: sc, src: "Telegram" });
           }));
           return out;
         } catch { return []; }
       }
 
       async function searchPipedSongs(q, enQ, stObj) {
-        const { host, items, next } = await pipedSearch(q, stObj, 40);
+        const { host, items, next } = await pipedSearch(q, stObj, 20);
         if (next) { stObj.host = host; stObj.next = next; }
         return items.map((it) => {
           const id = (it.url.split("v=")[1] || "").split("&")[0];
-          return id ? { kind: "song", id: "pp_" + id, ytId: id, title: it.title || q, artist: it.uploaderName || "אמן", art: it.thumbnail || "", streamUrl: invProxyUrl(id, 0), ext: "mp3", dur: it.duration, pubTs: it._ts, _sc: matchScore(it.title + " " + it.uploaderName, q, enQ), src: `YouTube • ${fmtDur(it.duration)}` } : null;
+          const sc = matchScore(`${it.title} ${it.uploaderName}`, q, enQ);
+          return id && sc > 0 ? { kind: "song", id: "pp_" + id, ytId: id, title: it.title || q, artist: it.uploaderName || "אמן", art: it.thumbnail || "", streamUrl: invProxyUrl(id, 0), ext: "mp3", dur: it.duration, pubTs: it._ts, _sc: sc, src: `YouTube • ${fmtDur(it.duration)}` } : null;
         }).filter(Boolean);
       }
 
       async function searchPipedVideo(q, enQ, stObj) {
         try {
-          const { host, items, next } = await pipedSearch(q, stObj, 15);
+          const { host, items, next } = await pipedSearch(q, stObj, 8);
           if (next) { stObj.host = host; stObj.next = next; }
           return items.map((it) => {
             const id = (it.url.split("v=")[1] || "").split("&")[0];
-            return id ? { kind: "vid", ytId: id, thumb: it.thumbnail || "", streamUrl: invProxyUrl(id, 1), src: `YouTube (${fmtDur(it.duration)})`, title: it.title || q, artist: it.uploaderName || "", dur: it.duration, durText: fmtDur(it.duration), pubTs: it._ts, _sc: matchScore(it.title + " " + it.uploaderName, q, enQ) } : null;
+            const sc = matchScore(`${it.title} ${it.uploaderName}`, q, enQ);
+            return id && sc > 0 ? { kind: "vid", ytId: id, thumb: it.thumbnail || "", streamUrl: invProxyUrl(id, 1), src: `YouTube (${fmtDur(it.duration)})`, title: it.title || q, artist: it.uploaderName || "", dur: it.duration, durText: fmtDur(it.duration), pubTs: it._ts, _sc: sc } : null;
           }).filter(Boolean);
         } catch { return []; }
       }
 
       async function searchSaavn(q, enQ, page = 1) {
-        if (!q) return [];
         try {
-          const r = await fto(`https://saavn.sumit.co/api/search/songs?query=${encodeURIComponent(enQ || q)}&page=${page}&limit=12`, {}, 3000);
+          const r = await fto(`https://saavn.sumit.co/api/search/songs?query=${encodeURIComponent(enQ || q)}&page=${page}&limit=16`, {}, 3200);
           if (!r.ok) return [];
           return ((await r.json())?.data?.results || [])
-            .filter((x) => +x.duration >= 40 && x.downloadUrl?.length)
+            .filter((x) => +x.duration >= 20 && x.downloadUrl?.length)
             .map((x) => ({
               kind: "song", id: "sv_" + x.id, title: x.name || q,
               artist: x.artists?.primary?.[0]?.name || "אמן",
               art: x.image?.[x.image.length - 1]?.url || "",
               streamUrl: x.downloadUrl[x.downloadUrl.length - 1].url,
               ext: "mp3", dur: +x.duration, pubTs: x.year ? Date.parse(`${x.year}-01-01`) : 0,
-              _sc: matchScore(x.name + " " + (x.artists?.primary?.[0]?.name || ""), q, enQ),
+              _sc: matchScore(`${x.name} ${x.artists?.primary?.[0]?.name || ""}`, q, enQ),
               src: `Saavn MP3 • ${fmtDur(+x.duration)}`
-            }));
+            }))
+            .filter((x) => x._sc > 0);
         } catch { return []; }
       }
 
       async function searchAudius(q, enQ, page = 1) {
-        if (!q.trim()) return [];
         try {
-          const off = (page - 1) * 12, base = AUDIUS_NODES[0] || "https://api.audius.co";
-          const r = await fto(`${base}/v1/tracks/search?query=${encodeURIComponent(enQ || q)}&limit=14&offset=${off}&app_name=yaniv`, {}, 3000);
+          const off = (page - 1) * 16, r = await fto(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(enQ || q)}&limit=18&offset=${off}&app_name=movyaniv`, {}, 3200);
           if (!r.ok) return [];
           return ((await r.json())?.data || [])
-            .filter((t) => t?.id && t.is_streamable !== false && (t.duration || 99) >= 40)
+            .filter((t) => t?.id && t.is_streamable !== false && (t.duration || 99) >= 20)
             .map((t) => ({
               kind: "song", id: "aud_" + t.id, title: t.title || q, artist: t.user?.name || "Audius",
-              art: t.artwork?.["480x480"] || "", streamUrl: `${base}/v1/tracks/${t.id}/stream?app_name=yaniv`,
+              art: t.artwork?.["480x480"] || "", streamUrl: `https://api.audius.co/v1/tracks/${t.id}/stream?app_name=movyaniv`,
               ext: "mp3", dur: t.duration || 0, pubTs: parseDateMs(t.release_date || t.created_at),
-              _sc: matchScore(t.title + " " + (t.user?.name || ""), q, enQ),
+              _sc: matchScore(`${t.title} ${t.user?.name || ""}`, q, enQ),
               src: `Audius • ${fmtDur(t.duration)}`
-            }));
+            }))
+            .filter((x) => x._sc > 0);
         } catch { return []; }
       }
 
       async function searchOpenverseAudio(q, enQ, page = 1) {
         try {
-          const r = await fto(`https://api.openverse.org/v1/audio/?q=${encodeURIComponent(enQ || q)}&page=${page}&page_size=12`, {}, 3000);
+          const r = await fto(`https://api.openverse.org/v1/audio/?q=${encodeURIComponent(enQ || q)}&page=${page}&page_size=14`, {}, 3200);
           if (!r.ok) return [];
           return ((await r.json())?.results || [])
             .filter((x) => x.url)
             .map((x) => ({
               kind: "song", id: "ov_" + x.id, title: x.title || q, artist: x.creator || x.source || "Openverse",
               art: x.thumbnail || "", streamUrl: x.url, ext: "mp3", dur: round((x.duration || 0) / 1000),
-              pubTs: parseDateMs(x.created_on), _sc: matchScore(x.title + " " + (x.creator || ""), q, enQ),
+              pubTs: parseDateMs(x.created_on), _sc: matchScore(`${x.title} ${x.creator || ""}`, q, enQ),
               src: `Openverse • ${fmtDur(round((x.duration || 0) / 1000))}`
-            }));
+            }))
+            .filter((x) => x._sc > 0);
         } catch { return []; }
       }
 
       async function archSearch(q, enQ, isV, page = 1) {
         try {
-          const r = await fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(`(${enQ || q}) AND mediatype:${isV ? "movies" : "audio"}`)}&fl[]=identifier,title,creator,publicdate&sort[]=publicdate+desc&rows=16&page=${page}&output=json`, {}, 3500);
+          const r = await fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(`(${enQ || q}) AND mediatype:${isV ? "movies" : "audio"}`)}&fl[]=identifier,title,creator,publicdate&sort[]=publicdate+desc&rows=18&page=${page}&output=json`, {}, 3600);
           if (!r.ok) return [];
           const docs = (await r.json())?.response?.docs || [], out = [];
           await Promise.allSettled(docs.map(async (d) => {
+            const sc = matchScore(`${d.title || ""} ${d.creator || ""}`, q, enQ);
+            if (sc <= 0) return;
             const mr = await fto(`https://archive.org/metadata/${d.identifier}/files`, {}, 2800);
             if (!mr.ok) return;
-            const f = ((await mr.json())?.result || []).find((x) => (isV ? /\.mp4$/i : /\.mp3$/i).test(x.name || "") && (+x.length || 99) >= 40);
+            const f = ((await mr.json())?.result || []).find((x) => (isV ? /\.mp4$/i : /\.mp3$/i).test(x.name || "") && (+x.length || 99) >= 20);
             if (!f) return;
             const u = `https://archive.org/download/${d.identifier}/${encodeURIComponent(f.name)}`, ts = parseDateMs(d.publicdate);
-            const sc = matchScore((d.title || "") + " " + (d.creator || ""), q, enQ);
             out.push(isV
               ? { kind: "vid", streamUrl: u, src: `Archive MP4 (${fmtDur(+f.length || 0)})`, title: d.title || q, durText: fmtDur(+f.length || 0), pubTs: ts, _sc: sc }
               : { kind: "song", id: "ar_" + d.identifier, title: d.title || q, artist: d.creator || "Archive", art: `https://archive.org/services/img/${d.identifier}`, streamUrl: u, ext: "mp3", dur: +f.length || 0, pubTs: ts, _sc: sc, src: `Archive • ${fmtDur(+f.length || 0)}` });
@@ -1234,34 +1335,35 @@
 
       async function searchSepiaVideos(q, enQ, page = 1) {
         try {
-          const start = (page - 1) * 10, r = await fto(`https://sepiasearch.org/api/v1/search/videos?search=${encodeURIComponent(q)}&start=${start}&count=10&sort=-publishedAt`, {}, 3200);
+          const start = (page - 1) * 12, r = await fto(`https://sepiasearch.org/api/v1/search/videos?search=${encodeURIComponent(q)}&start=${start}&count=12&sort=-publishedAt`, {}, 3200);
           if (!r.ok) return [];
           const out = [];
           await Promise.allSettled(((await r.json())?.data || []).map(async (v) => {
-            if ((v.duration || 99) < 15) return;
+            const sc = matchScore(v.name || "", q, enQ);
+            if (sc <= 0 || (v.duration || 99) < 8) return;
             const host = v.account?.host;
             if (!host || !v.uuid) return;
             const vr = await fto(`https://${host}/api/v1/videos/${v.uuid}`, {}, 2400);
             if (!vr.ok) return;
             const vd = await vr.json(), mp4 = (vd.files || []).filter((f) => f.fileUrl && /mp4/i.test(f.fileUrl)).sort((a, b) => (b.resolution?.id || 0) - (a.resolution?.id || 0));
             const su = mp4[0]?.fileUrl || vd.streamingPlaylists?.[0]?.files?.[0]?.fileUrl;
-            if (su) out.push({ kind: "vid", streamUrl: su, src: `PeerTube MP4 (${fmtDur(v.duration)})`, title: v.name || q, dur: v.duration, durText: fmtDur(v.duration), pubTs: parseDateMs(v.publishedAt), _sc: matchScore(v.name || "", q, enQ) });
+            if (su) out.push({ kind: "vid", streamUrl: su, src: `PeerTube MP4 (${fmtDur(v.duration)})`, title: v.name || q, dur: v.duration, durText: fmtDur(v.duration), pubTs: parseDateMs(v.publishedAt), _sc: sc });
           }));
           return out;
         } catch { return []; }
       }
 
       async function searchWikimediaVid(q, enQ, page = 1) {
-        if (!q) return [];
         try {
-          const off = (page - 1) * 10, r = await fto(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsroffset=${off}&gsrsearch=${encodeURIComponent(q + " mp4")}&prop=imageinfo&iiprop=url|mime|timestamp&format=json&origin=*`, {}, 3200);
+          const off = (page - 1) * 12, r = await fto(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsroffset=${off}&gsrsearch=${encodeURIComponent(q + " mp4")}&prop=imageinfo&iiprop=url|mime|timestamp&format=json&origin=*`, {}, 3200);
           if (!r.ok) return [];
           const out = [];
           for (const p of Object.values((await r.json())?.query?.pages || {})) {
             const ii = p?.imageinfo?.[0];
             if (!ii?.url) continue;
-            if (/video|webm|mp4/.test((ii.mime || "").toLowerCase())) {
-              out.push({ kind: "vid", streamUrl: ii.url, src: "Wikimedia MP4", title: p.title || q, durText: "MP4", pubTs: parseDateMs(ii.timestamp), _sc: matchScore(p.title || "", q, enQ) });
+            const sc = matchScore(p.title || "", q, enQ);
+            if (sc > 0 && /video|webm|mp4/.test((ii.mime || "").toLowerCase())) {
+              out.push({ kind: "vid", streamUrl: ii.url, src: "Wikimedia MP4", title: p.title || q, durText: "MP4", pubTs: parseDateMs(ii.timestamp), _sc: sc });
             }
           }
           return out;
@@ -1269,58 +1371,31 @@
       }
 
       /* =========================================================
-       * 7. INDEXEDDB: IN-APP FOLDERS + PERSISTENT PAUSABLE DOWNLOADS
+       * 7. INDEXEDDB IN-APP FOLDERS
        * ========================================================= */
       let db = null;
-      let folders = JSON.parse(localStorage.getItem("ya_flds") || '[{"id":"all","name":"הכל"},{"id":"ש","name":"ש - שירים"},{"id":"ס","name":"ס - סרטים"}]');
+      let folders = JSON.parse(localStorage.getItem("my_flds") || '[{"id":"all","name":"הכל"},{"id":"ש","name":"ש - שירים"},{"id":"ס","name":"ס - סרטים וטיקטוק"}]');
       let curFld = "all", libs = [];
-      const activeDownloadControllers = new Map();
-      const downloadsMap = new Map();
 
       function initDB() {
         return new Promise((res) => {
           if (!("indexedDB" in window)) return res();
-          const req = indexedDB.open("YanivArchiveMediaDB_v3", 1);
+          const req = indexedDB.open("MovYanivMediaDB_v1", 1);
           req.onupgradeneeded = (e) => {
             const d = e.target.result;
             if (!d.objectStoreNames.contains("media")) d.createObjectStore("media", { keyPath: "id" });
-            if (!d.objectStoreNames.contains("dlJobs")) d.createObjectStore("dlJobs", { keyPath: "id" });
           };
           req.onsuccess = (e) => { db = e.target.result; res(); };
           req.onerror = () => res();
         });
       }
-      const txw = (st, fn) => new Promise((r) => { if (!db) return r(); try { const t = db.transaction(st, "readwrite"); fn(t.objectStore(st)); t.oncomplete = r; t.onerror = r; } catch { r(); } });
-      const txr = (st) => new Promise((r) => { if (!db) return r([]); try { db.transaction(st, "readonly").objectStore(st).getAll().onsuccess = (e) => r(e.target.result || []); } catch { r([]); } });
+      const txw = (fn) => new Promise((r) => { if (!db) return r(); const t = db.transaction("media", "readwrite"); fn(t.objectStore("media")); t.oncomplete = r; t.onerror = r; });
+      const txr = () => new Promise((r) => { if (!db) return r([]); db.transaction("media", "readonly").objectStore("media").getAll().onsuccess = (e) => r(e.target.result || []); });
 
       async function lLb() {
-        libs = (await txr("media")).sort((a, b) => b.ts - a.ts);
+        libs = (await txr()).sort((a, b) => b.ts - a.ts);
         $("libCnt").innerText = libs.length;
         rLib();
-      }
-
-      async function loadPersistedDownloads() {
-        const saved = await txr("dlJobs");
-        saved.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-        saved.forEach((j) => {
-          if (j.status === "downloading") {
-            j.status = "paused";
-            j.statusText = `מושהה (${j.percent}%) — לחץ להמשך`;
-          }
-          downloadsMap.set(j.id, j);
-        });
-        renderDownloadsList();
-      }
-
-      function persistJob(job) {
-        const clean = {
-          id: job.id, item: job.item, ext: job.ext, maxH: job.maxH, folder: job.folder,
-          filename: job.filename, url: job.url || "", savedBlob: job.savedBlob || null,
-          receivedBytes: job.receivedBytes || 0, totalBytes: job.totalBytes || 0,
-          percent: job.percent || 1, status: job.status, statusText: job.statusText,
-          updatedAt: Date.now()
-        };
-        return txw("dlJobs", (s) => s.put(clean));
       }
 
       async function saveToInAppFolder(item, customFolder = null) {
@@ -1330,41 +1405,43 @@
         if (!bl && (item.ytId || item.streamUrl)) {
           let urls = [item.streamUrl, item.altUrl].filter(Boolean);
           if (item.ytId) urls = [...new Set([...await resolveYtPool(item.ytId, item.kind === "vid" ? 1 : 0), ...urls])];
-          const hit = await raceFirstMediaStream(urls);
-          if (hit) bl = await hit.res.blob().catch(() => null);
+          bl = await fastFetchBlob(urls, item.kind === "song" ? "audio/mpeg" : "video/mp4");
         }
         const id = "m_" + Date.now() + "_" + floor(random() * 999);
-        await txw("media", (s) => s.put({
+        await txw((s) => s.put({
           id, ts: Date.now(), folderId,
           kind: item.kind || "vid",
           title: item.title || "מדיה",
           artist: item.artist || "",
           ytId: item.ytId || "",
+          ttId: item.ttId || "",
+          ttUrl: item.ttUrl || "",
           streamUrl: item.streamUrl || "",
-          mp3Url: item.mp3Url || "",
+          altUrl: item.altUrl || "",
+          musicUrl: item.musicUrl || "",
           thumb: item.thumb || item.art || "",
           dur: item.dur || 0,
           pubTs: item.pubTs || Date.now(),
           blob: bl
         }));
         await lLb();
-        T(bl ? `✅ נשמר בתיקייה ${folderId}/ באפליקציה` : `✅ נשמר קישור בתיקייה ${folderId}/`);
+        T(bl ? `✅ נשמר בתיקייה ${folderId}/ באפליקציה (אופליין)` : `✅ נשמר בתיקייה ${folderId}/ באפליקציה`);
       }
 
       let pendingPermDelId = null;
       function askDeletePermission(id, title) {
         pendingPermDelId = id;
-        $("permModTxt").innerText = `"${title}" — לשמור או למחוק?`;
+        $("permModTxt").innerText = `בחר הרשאה עבור "${title}" — לשמור בתיקייה או למחוק לצמיתות?`;
         $("permMod").classList.add("open");
       }
-      $("permKeepBtn").onclick = () => { pendingPermDelId = null; $("permMod").classList.remove("open"); T("נשמר"); };
+      $("permKeepBtn").onclick = () => { pendingPermDelId = null; $("permMod").classList.remove("open"); T("נשמר בתיקייה"); };
       $("permDelBtn").onclick = async () => {
         if (!pendingPermDelId) return;
-        await txw("media", (s) => s.delete(pendingPermDelId));
+        await txw((s) => s.delete(pendingPermDelId));
         pendingPermDelId = null;
         $("permMod").classList.remove("open");
         await lLb();
-        T("נמחק");
+        T("נמחק מהתיקייה");
       };
 
       $("newFolderBtn").onclick = () => {
@@ -1372,7 +1449,7 @@
         if (!nm || !nm.trim()) return;
         const f = { id: "f_" + Date.now(), name: nm.trim() };
         folders.push(f);
-        try { localStorage.setItem("ya_flds", JSON.stringify(folders)); } catch {}
+        try { localStorage.setItem("my_flds", JSON.stringify(folders)); } catch {}
         curFld = f.id;
         rLib();
       };
@@ -1393,16 +1470,17 @@
       });
 
       /* =========================================================
-       * 8. INSTANT DOWNLOADS (NO DELAY, PAUSE/RESUME/DELETE CHOICE)
+       * 8. UNBLOCKED HIGH-SPEED PHONE DOWNLOADS (ש/ & ס/)
        * ========================================================= */
-      let dlCtx = null, dlQuality = "max", pendingDelDlId = null;
+      const downloadsMap = new Map();
+      let dlCtx = null, dlQuality = "max";
 
       function cleanFileName(title, artist, ext) {
         const c = (s) => String(s || "").replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 65);
         if (ext === "mp3" && artist && !c(title).toLowerCase().includes(c(artist).toLowerCase())) {
           return `${c(artist)} - ${c(title)}.mp3`;
         }
-        return `${c(title) || "yaniv_media"}.${ext}`;
+        return `${c(title) || "mov_yaniv"}.${ext}`;
       }
 
       function renderDownloadsList() {
@@ -1417,19 +1495,15 @@
             <div style="padding:10px 0;border-top:1px solid var(--border);">
               <div style="display:flex;justify-content:space-between;font-size:13px;gap:8px;">
                 <strong class="ell">${d.folder}/${d.filename}</strong>
-                <span style="color:var(--accent);font-weight:800;">${d.percent}%</span>
+                <span style="color:var(--accent-2);font-weight:800;">${d.percent}%</span>
               </div>
               <div class="prog-bar"><div class="prog-fill" style="width:${d.percent}%"></div></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);gap:8px;">
-                <span class="ell">${d.statusText}</span>
-                <div style="display:flex;gap:6px;flex-shrink:0;">
-                  ${d.status === "downloading" ? `<button type="button" class="btn-dark" style="padding:4px 9px;" data-pause-dl="${d.id}">⏸ השהה</button>` : ""}
-                  ${d.status === "paused" || d.status === "error" ? `<button type="button" class="btn-primary" style="padding:4px 9px;" data-resume-dl="${d.id}">▶ המשך</button>` : ""}
-                  <button type="button" class="btn-danger" style="padding:4px 9px;" data-del-dl="${d.id}">🗑</button>
-                </div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+                <span>${d.statusText}</span>
+                ${d.status === "error" ? `<button type="button" class="link-btn" data-retry-dl="${d.id}">נסה שוב</button>` : ""}
               </div>
             </div>`).join("")
-          : `<p class="muted-p" style="margin:8px 0 0;">אין הורדות.</p>`;
+          : `<p class="muted-p" style="margin:8px 0 0;">אין הורדות פעילות.</p>`;
       }
 
       async function saveBlobToPhoneFolder(blob, filename, folder) {
@@ -1445,164 +1519,82 @@
         setTimeout(() => URL.revokeObjectURL(u), 60000);
       }
 
-      async function executePhoneDownload(item, ext, maxH = 0, existingJobId = null) {
+      async function executePhoneDownload(item, ext, maxH = 0) {
         const folder = ext === "mp3" ? "ש" : "ס";
         const filename = cleanFileName(item.title, item.artist, ext);
-        const jobId = existingJobId || ((item.id || item.ytId || filename) + "_" + ext);
-
-        const prev = downloadsMap.get(jobId);
-        const job = prev || {
-          id: jobId, item, ext, maxH, folder, filename, url: "",
-          savedBlob: null, receivedBytes: 0, totalBytes: 0, percent: 1,
-          status: "downloading", statusText: `מוריד אל ${folder}/...`
-        };
-
-        job.status = "downloading";
-        job.statusText = job.receivedBytes > 0 ? `ממשיך מ-${job.percent}%...` : `מתחבר מיד...`;
+        const jobId = (item.id || item.ytId || item.ttId || filename) + "_" + ext;
+        const job = { id: jobId, item, ext, maxH, folder, filename, percent: 2, status: "downloading", statusText: `מתחבר לשרתים המהירים ← ${folder}/...` };
         downloadsMap.set(jobId, job);
         renderDownloadsList();
-
-        const ctrl = new AbortController();
-        activeDownloadControllers.set(jobId, ctrl);
-        T(`⬇ ${folder}/${filename}`);
+        T(`⬇ מוריד אל ${folder}/${filename}`);
 
         try {
-          if (item.blob) {
+          if (item.blob && ((ext === "mp3" && item.kind === "song") || (ext === "mp4" && item.kind !== "song"))) {
             job.percent = 100; job.status = "done"; job.statusText = `✓ ירד לפלאפון (${folder}/${filename})`;
-            renderDownloadsList(); await persistJob(job);
+            renderDownloadsList();
             await saveBlobToPhoneFolder(item.blob, filename, folder);
             return;
           }
 
-          let urls = ext === "mp3" && item.mp3Url ? [item.mp3Url] : [item.streamUrl, item.altUrl].filter(Boolean);
-          if (item.ytId) urls = [...new Set([...await resolveYtPool(item.ytId, ext === "mp4" ? 1 : 0, maxH), ...urls])];
+          let urls = ext === "mp3"
+            ? [item.musicUrl, item.streamUrl, item.altUrl].filter(Boolean)
+            : [item.streamUrl, item.altUrl].filter(Boolean);
+
+          if (item.ytId) {
+            const ytPool = await resolveYtPool(item.ytId, ext === "mp4" ? 1 : 0, maxH);
+            urls = [...new Set([...ytPool, ...urls])];
+          }
+          if (item.ttUrl && !urls.length) {
+            const [cUrl, tw] = await Promise.all([
+              resolveCobaltUrl(item.ttUrl, ext === "mp3", maxH || 720),
+              fJsonAny(`https://www.tikwm.com/api/?url=${encodeURIComponent(item.ttUrl)}&hd=1`, {}, 3500)
+            ]);
+            if (cUrl) urls.unshift(cUrl);
+            if (ext === "mp3" && tw?.data?.music) urls.unshift(tw.data.music);
+            if (ext === "mp4" && (tw?.data?.hdplay || tw?.data?.play)) urls.unshift(tw.data.hdplay || tw.data.play);
+          }
 
           if (window.AndroidBridge?.downloadDirectUrl && urls[0]) {
             window.AndroidBridge.downloadDirectUrl(urls[0], filename, folder);
-            job.percent = 100; job.status = "done"; job.statusText = `✓ נשלח לתיקיית ${folder}/`;
-            renderDownloadsList(); await persistJob(job);
+            job.percent = 100; job.status = "done"; job.statusText = `✓ נשלח ישירות לתיקיית ${folder}/ בפלאפון`;
+            renderDownloadsList();
             return;
           }
 
-          const mime = ext === "mp3" ? "audio/mpeg" : "video/mp4";
-          const pool = job.url ? [job.url, ...urls] : urls;
-          const headers = job.receivedBytes > 0 ? { Range: `bytes=${job.receivedBytes}-` } : {};
+          const bl = await fastFetchBlob(urls, ext === "mp3" ? "audio/mpeg" : "video/mp4", (pct, sp) => {
+            job.percent = pct;
+            job.statusText = `${pct}%${sp ? ` • ${sp} Mbps` : ""} ← ${folder}/`;
+            renderDownloadsList();
+          });
 
-          const hit = await raceFirstMediaStream(pool, headers, ctrl.signal);
-          if (!hit) {
+          if (!bl) {
             if (urls[0]) {
-              const a = ce("a"); a.href = urls[0]; a.download = filename; a.target = "_blank"; a.rel = "noopener";
+              const a = ce("a"); a.href = urls[0]; a.download = filename; a.target = "_blank"; a.rel = "noopener noreferrer";
               document.body.appendChild(a); a.click(); a.remove();
-              job.percent = 100; job.status = "done"; job.statusText = `✓ הורדה ישירה (${folder}/)`;
-              renderDownloadsList(); await persistJob(job);
+              job.percent = 100; job.status = "done"; job.statusText = `✓ הועבר להורדה ישירה (${folder}/)`;
+              renderDownloadsList();
               return;
             }
-            throw new Error("המקור אינו זמין");
+            throw new Error("נסה שוב — השרת עמוס כרגע");
           }
 
-          const { res, url: winningUrl } = hit;
-          if (res.status === 200 && job.receivedBytes > 0) {
-            job.receivedBytes = 0;
-            job.savedBlob = null;
-          }
-          job.url = winningUrl;
-          const cl = Number(res.headers.get("Content-Length") || 0);
-          job.totalBytes = res.status === 206 ? job.receivedBytes + cl : cl;
-
-          await readStreamWithWatchdog(res, job.receivedBytes, job.totalBytes, async (chunkBlob, recBytes, pct, mbps) => {
-            job.receivedBytes = recBytes;
-            job.percent = pct;
-            job.statusText = `${pct}% • ${mbps} Mbps ← ${folder}/`;
-            if (chunkBlob) {
-              job.savedBlob = job.savedBlob ? new Blob([job.savedBlob, chunkBlob], { type: mime }) : chunkBlob;
-              await persistJob(job);
-            }
-            renderDownloadsList();
-          }, ctrl.signal);
-
-          const completedBlob = job.savedBlob ? new Blob([job.savedBlob], { type: mime }) : null;
-          if (!completedBlob || completedBlob.size < 400) throw new Error("קובץ ריק");
-
-          job.percent = 100;
-          job.status = "done";
-          job.statusText = `✓ הושלם (${folder}/${filename})`;
-          job.savedBlob = null;
+          job.percent = 100; job.status = "done"; job.statusText = `✓ הורד בהצלחה (${folder}/${filename})`;
           renderDownloadsList();
-          await persistJob(job);
-          await saveBlobToPhoneFolder(completedBlob, filename, folder);
+          await saveBlobToPhoneFolder(bl, filename, folder);
         } catch (err) {
-          if (err.name === "AbortError") {
-            job.status = "paused";
-            job.statusText = `מושהה (${job.percent}%) — נשמר להמשך`;
-          } else {
-            job.status = "error";
-            job.statusText = err.message || "שגיאה";
-          }
+          job.status = "error";
+          job.statusText = err.message || "שגיאה בהורדה";
           renderDownloadsList();
-          await persistJob(job);
-        } finally {
-          activeDownloadControllers.delete(jobId);
         }
       }
-
-      function openDlDeleteChoice(jobId = null) {
-        pendingDelDlId = jobId;
-        $("dlDelOneBtn").style.display = jobId ? "block" : "none";
-        $("dlDelTxt").innerText = jobId
-          ? `בחר פעולה עבור "${downloadsMap.get(jobId)?.filename || "ההורדה"}":`
-          : "בחר מה למחוק מרשימת ההורדות:";
-        $("dlDelMod").classList.add("open");
-      }
-
-      $("openDlDelChoiceBtn").onclick = () => openDlDeleteChoice(null);
-      $("dlDelOneBtn").onclick = async () => {
-        if (!pendingDelDlId) return;
-        activeDownloadControllers.get(pendingDelDlId)?.abort();
-        downloadsMap.delete(pendingDelDlId);
-        await txw("dlJobs", (s) => s.delete(pendingDelDlId));
-        pendingDelDlId = null;
-        $("dlDelMod").classList.remove("open");
-        renderDownloadsList();
-        T("ההורדה נמחקה");
-      };
-      $("dlDelDoneBtn").onclick = async () => {
-        for (const [k, j] of downloadsMap.entries()) {
-          if (j.status === "done") {
-            downloadsMap.delete(k);
-            await txw("dlJobs", (s) => s.delete(k));
-          }
-        }
-        $("dlDelMod").classList.remove("open");
-        renderDownloadsList();
-        T("הורדות שהושלמו נמחקו");
-      };
-      $("dlDelAllBtn").onclick = async () => {
-        for (const k of downloadsMap.keys()) activeDownloadControllers.get(k)?.abort();
-        downloadsMap.clear();
-        await txw("dlJobs", (s) => s.clear());
-        $("dlDelMod").classList.remove("open");
-        renderDownloadsList();
-        T("כל ההורדות נמחקו");
-      };
-
-      $("downloadsList").addEventListener("click", (e) => {
-        const pBtn = e.target.closest("[data-pause-dl]");
-        const rBtn = e.target.closest("[data-resume-dl]");
-        const dBtn = e.target.closest("[data-del-dl]");
-        if (pBtn) activeDownloadControllers.get(pBtn.dataset.pauseDl)?.abort();
-        else if (rBtn) {
-          const j = downloadsMap.get(rBtn.dataset.resumeDl);
-          if (j) executePhoneDownload(j.item, j.ext, j.maxH, j.id);
-        } else if (dBtn) {
-          openDlDeleteChoice(dBtn.dataset.delDl);
-        }
-      });
 
       function openVideoQualityModal(item) {
-        dlCtx = item; dlQuality = "max";
-        $("dlOptTitle").innerText = "⬇ הורדת סרטון (MP4 ← ס/)";
+        dlCtx = item;
+        dlQuality = "max";
+        $("dlOptTitle").innerText = "⬇ הורדת סרטון (MP4 ← תיקיית ס/)";
         $("dlOptMeta").innerText = item.title || "סרטון";
-        const g = $("dlSizeGrid"); g.innerHTML = "";
+        const g = $("dlSizeGrid");
+        g.innerHTML = "";
         [["max", "1080p / מקסימלי"], ["720", "720p HD"], ["480", "480p חסכוני"]].forEach(([v, l]) => {
           const b = ce("button"); b.type = "button"; b.className = "optPill" + (dlQuality === v ? " on" : ""); b.innerText = l;
           b.onclick = () => { dlQuality = v; g.querySelectorAll(".optPill").forEach((x) => x.classList.remove("on")); b.classList.add("on"); };
@@ -1615,9 +1607,17 @@
         $("dlOptMod").classList.remove("open");
         executePhoneDownload(dlCtx, "mp4", dlQuality === "max" ? 0 : +dlQuality);
       };
+      $("downloadsList").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-retry-dl]");
+        if (b) { const j = downloadsMap.get(b.dataset.retryDl); if (j) executePhoneDownload(j.item, j.ext, j.maxH); }
+      });
+      $("clearDoneDlBtn").onclick = () => {
+        for (const [k, j] of downloadsMap.entries()) if (j.status === "done") downloadsMap.delete(k);
+        renderDownloadsList();
+      };
 
       /* =========================================================
-       * 9. CARD BUILDERS (Video-Track Guarantee, Original Play, Colored Play/Pause, 10s L/R Tap)
+       * 9. CARD BUILDERS: SONG + VIDEO + TIKTOK LIVE WATCHABLE
        * ========================================================= */
       const WF_BARS = [32, 58, 84, 42, 90, 68, 95, 48, 72, 86, 40, 66, 92, 55, 78, 44, 70, 85];
 
@@ -1630,17 +1630,20 @@
             <div class="songMeta">
               <div class="songTitle ell">${tr.title}</div>
               <div class="songArtist ell">${tr.artist || "אמן"}</div>
-              <div class="songSrc"><span>🎵 ${tr.src || (isInLib ? "תיקייה" : "MP3")}</span>${dt}</div>
+              <div class="songSrc"><span>🎵 ${tr.src || (isInLib ? "תיקייה באפליקציה" : "MP3 מלא")}</span>${dt}</div>
             </div>
           </div>`;
 
         const au = new Audio();
-        au.preload = "none"; au.autoplay = false; au.referrerPolicy = "no-referrer";
-        let pool = [tr.mp3Url || tr.streamUrl, tr.altUrl].filter(Boolean);
+        au.preload = "none";
+        au.autoplay = false;
+        au.referrerPolicy = "no-referrer";
+
+        let pool = [tr.streamUrl, tr.altUrl].filter(Boolean);
         let loaded = 0, playedOk = 0, fixing = 0, fbStep = 0;
 
         const ctrl = ce("div"); ctrl.className = "songCtrl";
-        const pb = ce("button"); pb.type = "button"; pb.className = "vpBtn play-tint"; pb.innerText = "▶";
+        const pb = ce("button"); pb.type = "button"; pb.className = "vpBtn"; pb.innerText = "▶";
         const wf = ce("div"); wf.className = "wf"; wf.innerHTML = WF_BARS.map((h) => `<i style="height:${h}%"></i>`).join("");
         const tm = ce("span"); tm.className = "vtime"; tm.innerText = "0:00 / " + (tr.dur ? fmtTm(tr.dur) : "0:00");
         ctrl.append(pb, wf, tm);
@@ -1648,18 +1651,16 @@
         let emb = null;
         const openEmbed = () => {
           if (!tr.ytId) return;
-          stopAllOtherPlayers(au); au.pause(); ctrl.style.display = "none";
+          stopAllOtherPlayers(au);
+          au.pause();
+          ctrl.style.display = "none";
           if (!emb) {
             emb = ce("iframe"); emb.className = "songEmb on active-emb";
-            emb.referrerPolicy = "strict-origin-when-cross-origin"; emb.allow = "autoplay; encrypted-media";
-            emb.src = ytEmbedUrl(tr.ytId, 1); card.appendChild(emb);
+            emb.referrerPolicy = "strict-origin-when-cross-origin";
+            emb.allow = "autoplay; encrypted-media";
+            emb.src = ytEmbedUrl(tr.ytId, 1);
+            card.appendChild(emb);
           } else emb.classList.add("on");
-        };
-
-        const setPlayStyle = (isPlaying) => {
-          pb.innerText = isPlaying ? "⏸" : "▶";
-          pb.classList.toggle("play-tint", !isPlaying);
-          pb.classList.toggle("pause-tint", isPlaying);
         };
 
         const tryRepair = async () => {
@@ -1670,18 +1671,20 @@
             fbStep = i; au.src = pool[i];
             try { await au.play(); playedOk = 1; fixing = 0; return; } catch {}
           }
-          const hit = await raceFirstMediaStream(pool);
-          if (hit) {
-            const bl = await hit.res.blob().catch(() => null);
-            if (bl) { tr.blob = bl; au.src = URL.createObjectURL(bl); try { await au.play(); playedOk = 1; fixing = 0; return; } catch {} }
+          const bl = await fastFetchBlob(pool, "audio/mpeg");
+          if (bl) {
+            tr.blob = bl; au.src = URL.createObjectURL(bl);
+            try { await au.play(); playedOk = 1; fixing = 0; return; } catch {}
           }
-          if (tr.ytId) openEmbed(); else { setPlayStyle(false); T("⚠️ מקור השמע אינו זמין"); }
+          if (tr.ytId) openEmbed();
+          else { pb.innerText = "▶"; T("⚠️ מקור השמע אינו זמין"); }
           fixing = 0;
         };
 
         pb.onclick = async () => {
           if (au.paused) {
-            stopAllOtherPlayers(au); pb.innerText = "⏳";
+            stopAllOtherPlayers(au);
+            pb.innerText = "⏳";
             if (!loaded) {
               loaded = 1;
               if (tr.blob) au.src = URL.createObjectURL(tr.blob);
@@ -1692,12 +1695,15 @@
             }
             au.play().catch(() => tryRepair());
             if (!tr.blob && tr.ytId) setTimeout(() => { if (!playedOk && au.readyState < 2 && !au.paused) tryRepair(); }, 1800);
-          } else { au.pause(); setPlayStyle(false); }
+          } else {
+            au.pause();
+            pb.innerText = "▶";
+          }
         };
 
-        au.onplaying = () => { playedOk = 1; setPlayStyle(true); };
-        au.onpause = () => setPlayStyle(false);
-        au.onended = () => { setPlayStyle(false); wf.querySelectorAll("i").forEach((x) => x.classList.remove("on")); };
+        au.onplaying = () => { playedOk = 1; pb.innerText = "⏸"; };
+        au.onpause = () => { pb.innerText = "▶"; };
+        au.onended = () => { pb.innerText = "▶"; wf.querySelectorAll("i").forEach((x) => x.classList.remove("on")); };
         au.ontimeupdate = () => {
           if (au.duration && isFinite(au.duration)) {
             const pct = (au.currentTime / au.duration) * 100;
@@ -1732,153 +1738,123 @@
       }
 
       function buildVidCard(item, isInLib = false) {
-        const card = ce("div"); card.className = "vidCard";
+        const isTT = item.kind === "tiktok";
+        const card = ce("div"); card.className = "vidCard" + (isTT ? " tt-card" : "");
         const dt = item.pubTs ? `<span class="dateTag">📅 ${fmtHebDate(item.pubTs)}</span>` : "";
+        const ttPill = isTT ? `<span class="ttBadge">TikTok ${item.artist || ""}</span>` : "";
         card.innerHTML = `
           <div class="songTitle ell">${item.title || "סרטון"}</div>
-          <div class="songSrc"><span>🎬 ${item.src || (isInLib ? "תיקייה" : "MP4")}</span>${dt}</div>`;
+          <div class="songSrc">${ttPill}<span>${isTT ? "📱" : "🎬"} ${item.src || (isInLib ? "תיקייה באפליקציה" : "MP4 מלא")}</span>${dt}</div>`;
 
-        const w = ce("div"); w.className = "vwrap";
+        const w = ce("div"); w.className = "vwrap" + (isTT ? " tt-wrap" : "");
         const v = ce("video"); v.playsInline = 1; v.preload = "none"; v.autoplay = false; v.referrerPolicy = "no-referrer";
         if (item.thumb) v.poster = item.thumb;
 
-        const fsExitBtn = ce("button"); fsExitBtn.type = "button"; fsExitBtn.className = "fs-exit-btn"; fsExitBtn.innerText = "✕";
-        fsExitBtn.onclick = (e) => { e.stopPropagation(); enterPhoneFullscreen(w, v); };
-
-        const ov = ce("div"); ov.className = "vov";
-        const bigPlay = ce("div"); bigPlay.className = "vplay"; bigPlay.innerText = "▶";
-        ov.appendChild(bigPlay);
-
-        const spinOv = ce("div"); spinOv.className = "vspin"; spinOv.innerHTML = `<div class="spin-ring" style="width:14px;height:14px;border-width:2px;"></div><span>טוען...</span>`;
-
-        const flashR = ce("div"); flashR.className = "seek-flash right"; flashR.innerText = "+10s ⏩";
-        const flashL = ce("div"); flashL.className = "seek-flash left"; flashL.innerText = "⏪ -10s";
-
+        const ov = ce("div"); ov.className = "vov"; ov.innerHTML = `<div class="vplay">▶</div>`;
+        const spinOv = ce("div"); spinOv.className = "vspin"; spinOv.innerHTML = `<div class="spin-ring"></div><span>${isTT ? "טוען סרטון טיקטוק..." : "טוען סרטון באורך מלא..."}</span>`;
         const vbar = ce("div"); vbar.className = "vbar";
-        const vpBtn = ce("button"); vpBtn.type = "button"; vpBtn.className = "vpBtn play-tint"; vpBtn.innerText = "▶";
+        const vpBtn = ce("button"); vpBtn.type = "button"; vpBtn.className = "vpBtn"; vpBtn.innerText = "▶"; vpBtn.style.color = "#fff";
         const sk = ce("input"); sk.type = "range"; sk.className = "vseek"; sk.min = 0; sk.max = 100; sk.value = 0; sk.step = 0.1;
         const tm = ce("span"); tm.className = "vtime"; tm.innerText = "0:00";
-        const fsBtn = ce("button"); fsBtn.type = "button"; fsBtn.className = "vpBtn"; fsBtn.innerText = "⛶"; fsBtn.style.color = "#fff";
-        fsBtn.onclick = (e) => { e.stopPropagation(); enterPhoneFullscreen(w, v); };
-        vbar.append(vpBtn, sk, tm, fsBtn);
+        vbar.append(vpBtn, sk, tm);
         vbar.onclick = (e) => e.stopPropagation();
-        vbar.onpointerdown = (e) => e.stopPropagation();
 
         if (item.durText) { const tg = ce("div"); tg.className = "vtag"; tg.innerText = item.durText; w.appendChild(tg); }
 
         let pool = [item.streamUrl, item.altUrl].filter(Boolean);
         let loaded = 0, playedOk = 0, fbStep = 0, blobTried = 0, emb = null;
 
-        const setPlayStyle = (isPlaying) => {
-          vpBtn.innerText = isPlaying ? "⏸" : "▶";
-          vpBtn.classList.toggle("play-tint", !isPlaying);
-          vpBtn.classList.toggle("pause-tint", isPlaying);
-          ov.classList.toggle("hide", isPlaying);
-          if (!isPlaying) bigPlay.innerText = "▶";
-        };
-
         const openEmbed = () => {
-          if (!item.ytId || emb) return 0;
-          stopAllOtherPlayers(v); spinOv.classList.remove("on");
-          v.pause(); v.style.display = "none"; ov.classList.add("hide"); vbar.classList.add("hide");
-          emb = ce("iframe"); emb.className = "active-emb";
-          emb.referrerPolicy = "strict-origin-when-cross-origin";
-          emb.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; emb.allowFullscreen = true;
-          emb.src = ytEmbedUrl(item.ytId, 1);
-          w.appendChild(emb);
-          return 1;
-        };
-
-        const tryNextOrEmbed = async () => {
-          if (fbStep + 1 < pool.length) {
-            fbStep++;
-            v.src = pool[fbStep];
-            v.play().catch(() => {});
-            return;
+          if (emb) return 1;
+          if (item.ytId) {
+            stopAllOtherPlayers(v);
+            spinOv.classList.remove("on");
+            v.pause(); v.style.display = "none"; ov.style.display = "none"; vbar.classList.add("hide");
+            emb = ce("iframe"); emb.className = "active-emb";
+            emb.referrerPolicy = "strict-origin-when-cross-origin";
+            emb.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+            emb.allowFullscreen = true;
+            emb.src = ytEmbedUrl(item.ytId, 1);
+            w.appendChild(emb);
+            return 1;
           }
-          if (!blobTried && pool.length) {
-            blobTried = 1;
-            const hit = await raceFirstMediaStream(pool);
-            if (hit) {
-              const bl = await hit.res.blob().catch(() => null);
-              if (bl) { item.blob = bl; v.src = URL.createObjectURL(bl); v.play().catch(() => {}); return; }
-            }
+          if (item.ttId) {
+            stopAllOtherPlayers(v);
+            spinOv.classList.remove("on");
+            v.pause(); v.style.display = "none"; ov.style.display = "none"; vbar.classList.add("hide");
+            emb = ce("iframe"); emb.className = "active-emb";
+            emb.referrerPolicy = "no-referrer";
+            emb.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+            emb.allowFullscreen = true;
+            emb.src = `https://www.tiktok.com/embed/v2/${item.ttId}`;
+            w.appendChild(emb);
+            return 1;
           }
-          spinOv.classList.remove("on");
-          if (!openEmbed()) { setPlayStyle(false); bigPlay.innerText = "⚠️"; }
+          return 0;
         };
 
         const togglePlay = async () => {
           if (emb) return;
           if (v.paused) {
-            stopAllOtherPlayers(v); spinOv.classList.add("on");
+            stopAllOtherPlayers(v);
+            spinOv.classList.add("on");
             if (!loaded) {
               loaded = 1;
               if (item.blob) v.src = URL.createObjectURL(item.blob);
               else {
                 if (item.ytId) pool = [...new Set([...await resolveYtPool(item.ytId, 1), ...pool])];
+                else if (isTT && !pool.length && item.ttUrl) {
+                  const tw = await fJsonAny(`https://www.tikwm.com/api/?url=${encodeURIComponent(item.ttUrl)}&hd=1`, {}, 3200);
+                  if (tw?.data?.hdplay || tw?.data?.play) pool.push(tw.data.hdplay || tw.data.play);
+                }
+                if (!pool.length) {
+                  spinOv.classList.remove("on");
+                  if (!openEmbed()) T("לא נמצא מקור ניגון ישיר");
+                  return;
+                }
                 v.src = pool[0];
               }
             }
-            if (item.ytId) setTimeout(() => { if (!playedOk && !emb && v.readyState < 2) openEmbed(); }, 2500);
-            v.play().catch(() => { spinOv.classList.remove("on"); if (!openEmbed()) T("השתמש בהורדה"); });
-          } else { v.pause(); }
-        };
-
-        function triggerSkip(delta) {
-          if (!v.getAttribute("src") || !v.duration || !isFinite(v.duration)) return;
-          v.currentTime = min(v.duration, max(0, v.currentTime + delta));
-          const el = delta > 0 ? flashR : flashL;
-          el.classList.add("show");
-          clearTimeout(el._t);
-          el._t = setTimeout(() => el.classList.remove("show"), 600);
-        }
-
-        // Right 32% = +10s forward, Left 32% = -10s backward, Center 36% = Play/Pause
-        w.onclick = (e) => {
-          if (emb || e.target.closest(".vbar, .fs-exit-btn")) return;
-          if (e.target.closest(".vplay")) { togglePlay(); return; }
-          const r = w.getBoundingClientRect();
-          const relX = (e.clientX - r.left) / max(1, r.width);
-          if (relX >= 0.68) triggerSkip(10);
-          else if (relX <= 0.32) triggerSkip(-10);
-          else togglePlay();
+            if (item.ytId || item.ttId) setTimeout(() => { if (!playedOk && !emb && v.readyState < 2) openEmbed(); }, 2500);
+            v.play().catch(() => { spinOv.classList.remove("on"); if (!openEmbed()) T("השתמש בהורדה ישירה"); });
+          } else {
+            v.pause();
+          }
         };
 
         v.onwaiting = () => spinOv.classList.add("on");
         v.onseeking = () => spinOv.classList.add("on");
         v.oncanplay = () => spinOv.classList.remove("on");
-        v.onplaying = () => {
-          // Audio-only bug guard: if stream has no video frames (videoWidth === 0), switch mirror/embed immediately!
-          if (v.videoWidth === 0) {
-            v.pause();
-            tryNextOrEmbed();
-            return;
-          }
-          playedOk = 1;
-          spinOv.classList.remove("on");
-          setPlayStyle(true);
-        };
-        v.onpause = () => { spinOv.classList.remove("on"); setPlayStyle(false); };
-        v.onloadedmetadata = () => {
-          if (v.duration && isFinite(v.duration)) tm.innerText = `0:00 / ${fmtTm(v.duration)}`;
-        };
+        v.onplaying = () => { playedOk = 1; spinOv.classList.remove("on"); ov.classList.add("hide"); vpBtn.innerText = "⏸"; };
+        v.onpause = () => { spinOv.classList.remove("on"); ov.classList.remove("hide"); ov.querySelector(".vplay").innerText = "▶"; vpBtn.innerText = "▶"; };
+        v.onloadedmetadata = () => { if (v.duration && isFinite(v.duration)) tm.innerText = `0:00 / ${fmtTm(v.duration)}`; };
         v.ontimeupdate = () => { if (v.duration && isFinite(v.duration)) { sk.value = (v.currentTime / v.duration) * 100; tm.innerText = `${fmtTm(v.currentTime)} / ${fmtTm(v.duration)}`; } };
         sk.oninput = () => { if (v.duration && isFinite(v.duration)) v.currentTime = (sk.value / 100) * v.duration; };
-        v.onerror = () => { if (loaded && !playedOk) tryNextOrEmbed(); else spinOv.classList.remove("on"); };
+        v.onerror = async () => {
+          if (!loaded || playedOk) { spinOv.classList.remove("on"); return; }
+          if (fbStep + 1 < pool.length) { fbStep++; v.src = pool[fbStep]; return; }
+          if (!blobTried && pool.length) {
+            blobTried = 1;
+            const bl = await fastFetchBlob(pool, "video/mp4");
+            if (bl) { item.blob = bl; v.src = URL.createObjectURL(bl); return; }
+          }
+          spinOv.classList.remove("on");
+          if (!openEmbed()) { ov.classList.remove("hide"); ov.querySelector(".vplay").innerText = "⚠️"; }
+        };
 
+        ov.onclick = togglePlay;
         vpBtn.onclick = (e) => { e.stopPropagation(); togglePlay(); };
-        w.append(v, fsExitBtn, ov, spinOv, flashR, flashL, vbar);
+        w.append(v, ov, spinOv, vbar);
 
         const btns = ce("div"); btns.className = "card-btns";
-        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-dark"; dlBtn.innerText = "⬇ MP4 (ס/)";
-        dlBtn.onclick = () => item.kind === "clip" ? executePhoneDownload(item, "mp4") : openVideoQualityModal(item);
+        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-dark"; dlBtn.innerText = "⬇ הורד MP4 (ס/)";
+        dlBtn.onclick = () => isTT ? executePhoneDownload(item, "mp4", 0) : openVideoQualityModal(item);
         btns.appendChild(dlBtn);
 
-        if (item.mp3Url || item.kind === "clip") {
-          const dl3Btn = ce("button"); dl3Btn.type = "button"; dl3Btn.className = "btn-dark"; dl3Btn.innerText = "⬇ MP3 (ש/)";
-          dl3Btn.onclick = () => executePhoneDownload(item, "mp3");
-          btns.appendChild(dl3Btn);
+        if (isTT && (item.musicUrl || item.ttUrl)) {
+          const mp3Btn = ce("button"); mp3Btn.type = "button"; mp3Btn.className = "btn-dark"; mp3Btn.innerText = "🎵 שמע MP3 (ש/)";
+          mp3Btn.onclick = () => executePhoneDownload(item, "mp3");
+          btns.appendChild(mp3Btn);
         }
 
         if (isInLib) {
@@ -1886,8 +1862,8 @@
           delBtn.onclick = () => askDeletePermission(item.id, item.title);
           btns.appendChild(delBtn);
         } else {
-          const saveBtn = ce("button"); saveBtn.type = "button"; saveBtn.className = "btn-green"; saveBtn.innerText = "🔖 שמור";
-          saveBtn.onclick = () => saveToInAppFolder({ ...item, kind: "vid" }, curFld === "all" ? "ס" : curFld);
+          const saveBtn = ce("button"); saveBtn.type = "button"; saveBtn.className = "btn-green"; saveBtn.innerText = "🔖 שמור באפליקציה";
+          saveBtn.onclick = () => saveToInAppFolder({ ...item, kind: isTT ? "tiktok" : "vid" }, curFld === "all" ? "ס" : curFld);
           btns.appendChild(saveBtn);
         }
 
@@ -1896,10 +1872,10 @@
       }
 
       /* =========================================================
-       * 10. SEARCH CONTROLLER, PREDICTIVE AC, "עוד" & BACK STACK
+       * 10. SEARCH CONTROLLER + FAB DOCK + NAVIGATION
        * ========================================================= */
       let curKind = "vid", curTF = "all", searchSeq = 0;
-      let searchSt = { q: "", enQ: "", page: 1, next: "", host: "", seen: new Set(), items: [] };
+      let searchSt = { q: "", enQ: "", page: 1, next: "", host: "", ttCursor: 0, seen: new Set(), items: [] };
       const navStack = ["search"];
       try { window.history.replaceState({ idx: 0 }, ""); } catch {}
 
@@ -1914,10 +1890,16 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
+      // Floating Action Buttons behavior
+      window.addEventListener("scroll", () => {
+        $("fabTopBtn").classList.toggle("show", window.scrollY > 240);
+      }, { passive: true });
+      $("fabTopBtn").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+      $("fabUpBtn").onclick = () => switchTab("import", true);
+      $("fabDlBtn").onclick = () => switchTab("downloads", true);
+
       window.addEventListener("popstate", () => {
-        const activeFs = document.querySelector(".vwrap.pseudo-fs");
-        if (activeFs) { enterPhoneFullscreen(activeFs, activeFs.querySelector("video")); try { window.history.pushState({ idx: navStack.length - 1 }, ""); } catch {} return; }
-        for (const id of ["srvMod", "permMod", "dlOptMod", "dlDelMod"]) {
+        for (const id of ["srvMod", "permMod", "dlOptMod"]) {
           if ($(id).classList.contains("open")) { $(id).classList.remove("open"); try { window.history.pushState({ idx: navStack.length - 1 }, ""); } catch {} return; }
         }
         if ($("acDrop").classList.contains("open")) { $("acDrop").classList.remove("open"); try { window.history.pushState({ idx: navStack.length - 1 }, ""); } catch {} return; }
@@ -1955,7 +1937,7 @@
             acDrop.appendChild(row);
           });
           acDrop.classList.add("open");
-        }, 200);
+        }, 180);
       });
       searchIn.addEventListener("blur", () => setTimeout(() => acDrop.classList.remove("open"), 180));
       searchIn.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); acDrop.classList.remove("open"); runExactSearch(searchIn.value, false); } });
@@ -1987,18 +1969,9 @@
         const { q, enQ, page, seen } = searchSt;
         const bag = [];
 
-        if (/^https?:\/\//i.test(q)) {
-          const directClip = await resolveShortClipUrl(q);
-          if (directClip) return [directClip];
-        }
-
-        if (curKind === "clip") {
-          // Strictly ONLY short clips from this source (one clean call, fallback to translated if 0)
-          let clips = await searchShortClipsOnly(q, page);
-          if (!clips.length && enQ && enQ !== q) {
-            clips = await searchShortClipsOnly(enQ, page);
-          }
-          bag.push(...clips);
+        if (curKind === "tiktok") {
+          const ttList = await searchTikTok(q, enQ, searchSt);
+          bag.push(...ttList);
         } else if (curKind === "song") {
           await Promise.race([Promise.allSettled([
             ytDirectSearch(q, enQ, 0, curTF, page).then((a) => bag.push(...a)),
@@ -2008,7 +1981,7 @@
             searchSaavn(q, enQ, page).then((a) => bag.push(...a)),
             searchOpenverseAudio(q, enQ, page).then((a) => bag.push(...a)),
             archSearch(q, enQ, 0, page).then((a) => bag.push(...a))
-          ]), new Promise((r) => setTimeout(r, 5500))]);
+          ]), new Promise((r) => setTimeout(r, 5600))]);
         } else {
           await Promise.race([Promise.allSettled([
             ytDirectSearch(q, enQ, 1, curTF, page).then((a) => bag.push(...a)),
@@ -2017,20 +1990,31 @@
             searchSepiaVideos(q, enQ, page).then((a) => bag.push(...a)),
             archSearch(q, enQ, 1, page).then((a) => bag.push(...a)),
             searchWikimediaVid(q, enQ, page).then((a) => bag.push(...a))
-          ]), new Promise((r) => setTimeout(r, 5500))]);
+          ]), new Promise((r) => setTimeout(r, 5600))]);
         }
 
-        const out = [];
+        // Cross-enrich & deduplicate without losing timestamps
+        const byKey = new Map();
         for (const it of bag) {
-          const k = (it.clipId || it.ytId || it.streamUrl || (it.title + "|" + (it.artist || ""))).toLowerCase();
-          if (k && !seen.has(k)) { seen.add(k); out.push(it); }
+          const k = (it.ttId || it.ytId || it.streamUrl || (it.title + "|" + (it.artist || ""))).toLowerCase();
+          if (!k || seen.has(k)) continue;
+          const prev = byKey.get(k);
+          if (!prev) byKey.set(k, it);
+          else {
+            if ((!prev.pubTs || prev.pubTs <= 0) && it.pubTs > 0) prev.pubTs = it.pubTs;
+            if (!prev.dur && it.dur) { prev.dur = it.dur; prev.durText = it.durText; }
+            if (!prev.streamUrl && it.streamUrl) prev.streamUrl = it.streamUrl;
+            prev._sc = max(prev._sc || 0, it._sc || 0);
+          }
         }
+        const out = [];
+        for (const [k, it] of byKey.entries()) { seen.add(k); out.push(it); }
         return sortStrictNewestFirst(out, curTF);
       }
 
       async function runExactSearch(rawInput, append = false) {
         const raw = rawInput.trim();
-        if (!raw) return T("הקלד חיפוש");
+        if (!raw) return T("הקלד מה ברצונך לחפש");
         switchTab("search", false);
         const seq = ++searchSeq;
         const prevY = window.scrollY;
@@ -2038,16 +2022,17 @@
 
         if (!append) {
           const q = raw;
-          st.innerText = `🔍 "${q}"`;
-          box.innerHTML = `<div class="spin-box"><div class="spin-ring"></div><span>טוען תוצאות...</span></div>`;
+          const labelKind = curKind === "tiktok" ? "בטיקטוק" : (curKind === "song" ? "שירים" : "סרטים וסרטונים");
+          st.innerText = `🔍 מחפש ${labelKind}: "${q}" (מדויק, מהחדש לישן)...`;
+          box.innerHTML = `<div class="spin-box"><div class="spin-ring"></div><span>מאחזר תוצאות חיות מכל השרתים...</span></div>`;
           moreBtn.style.display = "none";
           const enQ = await trE(q);
           if (seq !== searchSeq) return;
-          searchSt = { q, enQ, page: 1, next: "", host: "", seen: new Set(), items: [] };
+          searchSt = { q, enQ, page: 1, next: "", host: "", ttCursor: 0, seen: new Set(), items: [] };
         } else {
           searchSt.page++;
           moreBtn.disabled = 1;
-          moreBtn.innerText = "⏳...";
+          moreBtn.innerText = "⏳ טוען עוד...";
         }
 
         const batch = await fetchPageBatch();
@@ -2055,23 +2040,23 @@
 
         if (!append) box.innerHTML = "";
         moreBtn.disabled = 0;
-        moreBtn.innerText = "➕ עוד";
+        moreBtn.innerText = "➕ טען עוד תוצאות";
 
         if (!batch.length && !append) {
-          st.innerText = `אין תוצאות עבור "${raw}"`;
+          st.innerText = `לא נמצאו תוצאות מדויקות עבור "${raw}"`;
           moreBtn.style.display = "none";
           return;
         }
         if (!batch.length && append) {
           moreBtn.style.display = "none";
-          return T("אין עוד");
+          return T("אין תוצאות נוספות");
         }
 
         searchSt.items.push(...batch);
         searchSt.items = sortStrictNewestFirst(searchSt.items, curTF);
         box.innerHTML = "";
         searchSt.items.forEach((it) => box.appendChild(curKind === "song" ? buildSongCard(it, false) : buildVidCard(it, false)));
-        st.innerText = `✅ ${searchSt.items.length} תוצאות`;
+        st.innerText = `✅ ${searchSt.items.length} תוצאות מדויקות (מסודרות מהחדש לישן)`;
         moreBtn.style.display = "block";
         if (append) window.scrollTo({ top: prevY });
       }
@@ -2079,31 +2064,40 @@
       $("moreBtn").onclick = () => runExactSearch(searchSt.q, true);
 
       /* =========================================================
-       * 11. FAST UPLOAD & DIRECT LINK IMPORT
+       * 11. UNBLOCKED FAST UPLOAD & LINK IMPORT
        * ========================================================= */
       $("impUrlBtn").onclick = async () => {
         const title = $("impTitleIn").value.trim(), url = $("impUrlIn").value.trim(), tp = $("impTypeSel").value;
         try { new URL(url); } catch { return T("כתובת לא תקינה"); }
 
-        const clipRes = await resolveShortClipUrl(url);
-        if (clipRes) {
+        const ytM = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/i);
+        const ttM = url.match(/tiktok\.com\/@([A-Za-z0-9._]+)\/video\/(\d+)/i);
+
+        if (ttM || tp === "tiktok" || /vt\.tiktok\.com|vm\.tiktok\.com/i.test(url)) {
+          T("מייבא מטיקטוק...");
+          const tw = await fJsonAny(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`, {}, 4200);
+          const item = tw?.data
+            ? normalizeTikWmVideo({ ...tw.data, video_id: tw.data.id || ttM?.[2] || "" }, title || "TikTok", "")
+            : { kind: "tiktok", ttId: ttM?.[2] || "", ttUrl: url, title: title || "סרטון טיקטוק", artist: ttM ? `@${ttM[1]}` : "TikTok", pubTs: Date.now(), src: "TikTok" };
           $("impTitleIn").value = ""; $("impUrlIn").value = "";
           switchTab("search", true);
-          $("resultsBox").prepend(buildVidCard(clipRes, false));
-          return T("✅ נוסף");
+          $("resultsBox").prepend(buildVidCard(item, false));
+          return T("✅ נוסף מטיקטוק לצפייה והורדה");
         }
 
-        const ytM = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/i);
         const item = {
-          kind: tp, ytId: ytM ? ytM[1] : "",
-          title: title || decodeURIComponent(url.split("/").pop()?.split("?")[0] || "מדיה"),
-          artist: "קישור", streamUrl: ytM ? invProxyUrl(ytM[1], tp === "vid" ? 1 : 0) : url,
-          pubTs: Date.now(), src: ytM ? "YouTube" : "רשת"
+          kind: tp,
+          ytId: ytM ? ytM[1] : "",
+          title: title || decodeURIComponent(url.split("/").pop()?.split("?")[0] || "מדיה מיובאת"),
+          artist: "ייבוא ישיר",
+          streamUrl: ytM ? invProxyUrl(ytM[1], tp === "vid" ? 1 : 0) : url,
+          pubTs: Date.now(),
+          src: ytM ? "YouTube" : "קישור ישיר"
         };
         $("impTitleIn").value = ""; $("impUrlIn").value = "";
         switchTab("search", true);
         $("resultsBox").prepend(tp === "song" ? buildSongCard(item, false) : buildVidCard(item, false));
-        T("✅ נוסף");
+        T("✅ נוסף באורך מלא לצפייה והורדה");
       };
 
       $("devFileIn").addEventListener("change", async (e) => {
@@ -2111,9 +2105,11 @@
         if (!files.length) return;
         const wrap = $("upProgBox"); wrap.style.display = "block";
         for (let i = 0; i < files.length; i++) {
-          const f = files[i], isA = f.type.includes("audio") || /\.(mp3|m4a|wav|ogg|flac)$/i.test(f.name);
-          $("upProgTxt").innerText = `(${i + 1}/${files.length}) ${f.name}`;
-          const CHUNK = 4 * 1024 * 1024, total = max(1, f.size);
+          const f = files[i], isA = f.type.includes("audio") || /\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(f.name);
+          $("upProgTxt").innerText = `מעלה קובץ (${i + 1}/${files.length}): ${f.name}`;
+
+          const CHUNK = 4 * 1024 * 1024;
+          const total = max(1, f.size);
           let offset = 0;
           while (offset < total) {
             await f.slice(offset, min(total, offset + CHUNK)).arrayBuffer();
@@ -2122,27 +2118,28 @@
             $("upProgPct").innerText = pct + "%";
             $("upProgFill").style.width = pct + "%";
           }
+
           await saveToInAppFolder({
             kind: isA ? "song" : "vid",
             title: f.name.replace(/\.[^.]+$/, ""),
-            artist: "מקומי",
+            artist: "קובץ מהפלאפון",
             blob: f,
             pubTs: Date.now()
           }, isA ? "ש" : "ס");
-          $("upProgPct").innerText = "100%"; $("upProgFill").style.width = "100%";
+          $("upProgPct").innerText = "100%";
+          $("upProgFill").style.width = "100%";
         }
         wrap.style.display = "none"; e.target.value = "";
         switchTab("library", true);
       });
 
-      /* Bootstrap & Auto-Sync every 90s */
+      /* Bootstrap */
       (async () => {
         await initDB();
         await lLb();
-        await loadPersistedDownloads();
+        renderDownloadsList();
         renderSrvGrid();
-        autoSyncServers(false);
-        setInterval(() => autoSyncServers(false), 90000);
+        refreshDynamicMirrors(false);
       })();
     })();
   </script>
