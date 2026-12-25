@@ -5,31 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" id="metaTheme" content="#050914" />
-  <title>mov yaniv • סרטים, טיקטוק ושירים באורך מלא</title>
+  <title>movie yaniv • סרטים, קליפים ושירים באורך מלא</title>
   <style>
     :root {
       --bg: #050914;
       --bg-grad:
-        radial-gradient(circle at 12% -6%, rgba(14, 165, 233, 0.25), transparent 44%),
-        radial-gradient(circle at 90% 10%, rgba(254, 44, 85, 0.14), transparent 36%),
+        radial-gradient(circle at 12% -6%, rgba(14, 165, 233, 0.24), transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.16), transparent 38%),
         radial-gradient(circle at 82% 105%, rgba(16, 185, 129, 0.18), transparent 46%),
         #050914;
-      --surface: rgba(14, 22, 42, 0.84);
+      --surface: rgba(14, 22, 42, 0.88);
       --surface-solid: #0e162a;
-      --surface-2: rgba(24, 37, 68, 0.88);
-      --surface-3: rgba(34, 51, 90, 0.92);
+      --surface-2: rgba(24, 37, 68, 0.92);
+      --surface-3: rgba(34, 51, 90, 0.95);
       --border: rgba(148, 163, 184, 0.2);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #0ea5e9;
       --accent-2: #22d3ee;
-      --tt-cyan: #25f4ee;
-      --tt-pink: #fe2c55;
+      --violet: #8b5cf6;
       --success: #10b981;
       --gold: #f59e0b;
       --danger: #ef4444;
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
-      --glow: 0 0 24px rgba(34, 211, 238, 0.22);
+      --glow: 0 0 22px rgba(34, 211, 238, 0.2);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -37,13 +36,13 @@
       --bg: #eef2f7;
       --bg-grad:
         radial-gradient(circle at 10% 0%, rgba(14, 165, 233, 0.15), transparent 42%),
-        radial-gradient(circle at 90% 100%, rgba(254, 44, 85, 0.08), transparent 40%),
+        radial-gradient(circle at 90% 100%, rgba(139, 92, 246, 0.1), transparent 40%),
         #eef2f7;
-      --surface: rgba(255, 255, 255, 0.88);
+      --surface: rgba(255, 255, 255, 0.92);
       --surface-solid: #ffffff;
-      --surface-2: rgba(241, 245, 249, 0.95);
-      --surface-3: rgba(226, 232, 240, 0.95);
-      --border: rgba(15, 23, 42, 0.11);
+      --surface-2: rgba(241, 245, 249, 0.96);
+      --surface-3: rgba(226, 232, 240, 0.96);
+      --border: rgba(15, 23, 42, 0.12);
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
@@ -59,28 +58,33 @@
 
     html {
       margin: 0; padding: 0;
+      width: 100%; max-width: 100%;
       background: var(--bg);
       overscroll-behavior: none;
       overscroll-behavior-y: contain;
+      overflow-x: clip;
     }
 
     body {
       margin: 0;
       padding: 10px 0 calc(108px + var(--safe-bottom)) 0;
+      width: 100%; max-width: 100%;
       background: var(--bg-grad);
       background-attachment: fixed;
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Heebo, Assistant, Arial, sans-serif;
       overscroll-behavior: none;
+      overscroll-behavior-y: contain;
       min-height: 100vh;
       overflow-x: clip;
       -webkit-overflow-scrolling: touch;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    button, input, select { font-family: inherit; color: inherit; }
+    button, input, select, a { font-family: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; touch-action: manipulation; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    a { text-decoration: none; }
     .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Floating Glass Header */
@@ -100,33 +104,34 @@
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
       width: 40px; height: 40px; border-radius: 13px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #25f4ee 50%, #fe2c55 100%);
+      background: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 52%, #8b5cf6 100%);
       color: #fff; font-weight: 900; font-size: 13px; letter-spacing: 0.5px;
       display: grid; place-items: center; flex-shrink: 0;
       box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
       text-transform: lowercase;
     }
     .brand-title {
-      font-size: 17px; font-weight: 900; line-height: 1.1;
+      font-size: 16.5px; font-weight: 900; line-height: 1.15;
       background: linear-gradient(90deg, var(--accent-2), var(--gold));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      text-transform: lowercase; letter-spacing: 0.3px;
+      text-transform: lowercase; letter-spacing: 0.2px;
     }
     .brand-sub { font-size: 10px; color: var(--muted); white-space: nowrap; }
 
     .top-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
     .pill-btn {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 13px; padding: 6px 10px; font-size: 12px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      border-radius: 13px; padding: 7px 10px; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      min-height: 38px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease;
     }
     .pill-btn:active { transform: scale(0.95); }
     .ym-srv-badge {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 2px 6px; border-radius: 7px; font-size: 11px; font-weight: 900;
-      background: linear-gradient(135deg, var(--accent), var(--tt-pink));
+      background: linear-gradient(135deg, var(--accent), var(--violet));
       color: #fff; letter-spacing: 0.4px; text-transform: lowercase;
     }
     .dot-ok {
@@ -139,8 +144,8 @@
     .tab-view.active { display: block; animation: fadeIn 0.18s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Floating Search Capsule & Autocomplete */
-    .search-section { position: relative; margin-bottom: 12px; }
+    /* Search Capsule */
+    .search-section { position: relative; margin-bottom: 10px; }
     .search-box {
       display: flex; align-items: center; gap: 6px;
       background: var(--surface);
@@ -150,15 +155,18 @@
       border-radius: 20px; padding: 6px 8px;
       box-shadow: var(--shadow), var(--glow);
     }
-    .search-box input { flex: 1; background: transparent; border: none; outline: none; font-size: 15px; padding: 8px 6px; min-width: 0; }
+    .search-box input {
+      flex: 1; background: transparent; border: none; outline: none;
+      font-size: 15px; padding: 10px 6px; min-width: 0;
+    }
     .search-go-btn {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff; font-weight: 800; font-size: 13px;
-      padding: 10px 18px; border-radius: 14px; flex-shrink: 0;
+      color: #fff; font-weight: 800; font-size: 13.5px;
+      padding: 11px 18px; border-radius: 14px; flex-shrink: 0; min-height: 42px;
       box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
     }
     .clear-x-btn {
-      width: 32px; height: 32px; border-radius: 11px;
+      width: 34px; height: 34px; border-radius: 11px;
       background: var(--surface-2); color: var(--muted);
       display: grid; place-items: center; font-size: 13px; flex-shrink: 0;
     }
@@ -172,20 +180,55 @@
     .acDrop.open { display: flex; }
     .acItem {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border-radius: 12px; cursor: pointer; font-size: 13px;
+      padding: 11px 12px; border-radius: 12px; cursor: pointer; font-size: 13.5px;
     }
     .acItem:hover { background: var(--surface-2); }
     .acFillBtn {
       border: 1px solid var(--border); background: var(--surface-2); color: var(--accent);
-      border-radius: 9px; padding: 3px 9px; font-size: 12px; font-weight: 800;
+      border-radius: 9px; padding: 4px 10px; font-size: 12px; font-weight: 800;
     }
 
-    /* 3-Button Floating Mode Switcher (Movies, Songs, TikTok with Logo) */
-    .mode-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+    /* Quick Link Extractor & Local Upload Card */
+    .extractor-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      border-radius: 20px; padding: 13px; margin-bottom: 12px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow);
     }
+    .ext-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ext-title { font-size: 14px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
+    .ext-pill {
+      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px;
+      background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(139, 92, 246, 0.4); color: #c4b5fd;
+    }
+    .ext-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ext-row .field { flex: 1 1 200px; min-height: 46px; }
+    .ext-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-touch {
+      min-height: 46px; padding: 10px 14px; border-radius: 14px;
+      font-size: 13.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform 0.12s ease;
+    }
+    .btn-touch:active { transform: scale(0.97); }
+    .btn-violet {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff; box-shadow: 0 6px 18px rgba(139, 92, 246, 0.32);
+    }
+    .ext-notice {
+      display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 13px; font-size: 12.5px; font-weight: 700;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.42); color: #fbbf24;
+    }
+    .ext-notice.show { display: flex; }
+
+    /* Mode Switcher */
+    .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .mode-chip {
-      padding: 11px 8px; border-radius: 16px; font-size: 13px; font-weight: 800;
+      min-height: 46px; padding: 10px 8px; border-radius: 16px; font-size: 13px; font-weight: 800;
       background: var(--surface); backdrop-filter: blur(12px);
       border: 1px solid var(--border); color: var(--muted);
       box-shadow: var(--shadow);
@@ -198,17 +241,16 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
     }
-    .mode-chip.tt-chip.active {
-      background: linear-gradient(135deg, #111827 0%, #fe2c55 55%, #25f4ee 115%);
-      box-shadow: 0 8px 22px rgba(254, 44, 85, 0.35);
+    .mode-chip.clip-chip.active {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35);
     }
-    .tt-svg { width: 17px; height: 17px; flex-shrink: 0; }
 
     /* Timeframe Pills */
     .catbar { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 8px; scrollbar-width: none; }
     .catbar::-webkit-scrollbar { display: none; }
     .cattab {
-      padding: 7px 14px; border-radius: 99px; border: 1px solid var(--border);
+      min-height: 36px; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--border);
       background: var(--surface); color: var(--muted); font-weight: 700; font-size: 12px; white-space: nowrap;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
     }
@@ -217,7 +259,7 @@
       border-color: transparent; color: #fff;
     }
 
-    /* Floating Glass Cards */
+    /* Cards */
     .panel-card, .songCard, .vidCard {
       position: relative;
       background: var(--surface);
@@ -228,7 +270,7 @@
       display: flex; flex-direction: column; gap: 10px;
       box-shadow: var(--shadow);
     }
-    .vidCard.tt-card { border-color: rgba(254, 44, 85, 0.35); }
+    .vidCard.clip-card { border-color: rgba(139, 92, 246, 0.42); }
     .songTop { display: flex; align-items: center; gap: 11px; }
     .songArt {
       width: 56px; height: 56px; border-radius: 14px; object-fit: cover;
@@ -236,14 +278,14 @@
       display: flex; align-items: center; justify-content: center; font-size: 22px;
     }
     .songMeta { flex: 1; min-width: 0; }
-    .songTitle { font-weight: 800; font-size: 14.5px; line-height: 1.3; }
+    .songTitle { font-weight: 800; font-size: 14.5px; line-height: 1.35; }
     .songArtist { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .songSrc { font-size: 11px; color: var(--accent-2); margin-top: 4px; font-weight: 700; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .dateTag { color: var(--gold); }
-    .ttBadge {
+    .clipBadge {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800;
-      background: rgba(254, 44, 85, 0.16); border: 1px solid rgba(254, 44, 85, 0.4); color: #ff5b7f;
+      padding: 3px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 800;
+      background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(139, 92, 246, 0.45); color: #c4b5fd;
     }
 
     /* Audio Player Bar */
@@ -253,8 +295,8 @@
       border-radius: 15px; padding: 8px 11px;
     }
     .vpBtn {
-      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--surface-solid); font-size: 13px; font-weight: 800;
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-solid); font-size: 14px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     }
@@ -262,92 +304,88 @@
     .wf i { flex: 1; background: var(--muted); opacity: 0.35; border-radius: 99px; transition: background 0.15s, opacity 0.15s; }
     .wf i.on { background: var(--gold); opacity: 1; }
     .vtime { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .songEmb { width: 100%; height: 190px; border: none; border-radius: 14px; display: none; background: #000; }
-    .songEmb.on { display: block; }
 
-    /* Video / TikTok Player Box */
+    /* HTML5 Video Box (9:16 mobile vertical support + standard landscape) */
     .vwrap {
       position: relative; width: 100%; min-height: 205px;
       border-radius: 16px; overflow: hidden; background: #000;
       border: 1px solid var(--border);
     }
-    .vwrap video, .vwrap iframe { width: 100%; height: 245px; max-height: 340px; display: block; background: #000; border: none; object-fit: cover; }
-    .vwrap.tt-wrap video, .vwrap.tt-wrap iframe { height: 380px; max-height: 440px; object-fit: contain; }
+    .vwrap video { width: 100%; height: 245px; max-height: 360px; display: block; background: #000; border: none; object-fit: contain; }
+    .vwrap.vertical-wrap {
+      display: flex; justify-content: center; background: #02050d;
+      aspect-ratio: 9 / 16; max-height: 460px; margin: 0 auto;
+    }
+    .vwrap.vertical-wrap video { width: 100%; height: 100%; max-height: 460px; object-fit: contain; }
+
     .vov {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(0, 0, 0, 0.34); cursor: pointer; z-index: 4;
+      background: rgba(0, 0, 0, 0.32); cursor: pointer; z-index: 4;
     }
     .vov.hide { display: none; }
     .vplay {
-      width: 62px; height: 62px; border-radius: 50%; background: rgba(15, 23, 42, 0.9);
-      border: 2px solid #fff; color: #fff; font-size: 21px;
+      width: 64px; height: 64px; border-radius: 50%; background: rgba(15, 23, 42, 0.9);
+      border: 2px solid #fff; color: #fff; font-size: 22px;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
     }
     .vspin {
-      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.68); color: #fff;
+      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.72); color: #fff;
       display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-      font-size: 12px; font-weight: 700; z-index: 7; pointer-events: none;
+      font-size: 12.5px; font-weight: 700; z-index: 7; pointer-events: none;
     }
     .vspin.on { display: flex; }
     .vtag {
       position: absolute; top: 9px; left: 9px; background: rgba(7, 12, 24, 0.88);
       color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; z-index: 5; pointer-events: none;
     }
-    .vbar {
-      position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
-      display: flex; align-items: center; gap: 6px; padding: 14px 10px 8px;
-      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.88)); direction: ltr; color: #fff;
-    }
-    .vbar.hide { display: none; }
-    .vseek { flex: 1; height: 5px; accent-color: var(--accent-2); cursor: pointer; min-width: 40px; }
 
     /* Action Buttons Row */
-    .card-btns { display: flex; gap: 7px; flex-wrap: wrap; }
-    .card-btns button { flex: 1 1 95px; }
+    .card-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .card-btns button, .card-btns a { flex: 1 1 115px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center; }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff; font-weight: 800; padding: 10px 12px; border-radius: 13px; font-size: 12px;
+      color: #fff; font-weight: 800; padding: 10px 12px; border-radius: 13px; font-size: 12.5px;
       box-shadow: 0 6px 15px rgba(14, 165, 233, 0.25);
     }
     .btn-green {
       background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.48);
-      color: var(--success); font-weight: 800; padding: 10px 12px; border-radius: 13px; font-size: 12px;
+      color: var(--success); font-weight: 800; padding: 10px 12px; border-radius: 13px; font-size: 12.5px;
     }
     .btn-dark {
       background: var(--surface-2); border: 1px solid var(--border);
-      padding: 10px 12px; border-radius: 13px; font-size: 12px; font-weight: 700;
+      padding: 10px 12px; border-radius: 13px; font-size: 12.5px; font-weight: 700;
     }
     .btn-danger {
       background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.42);
-      color: var(--danger); padding: 9px 10px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      color: var(--danger); padding: 10px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 700;
     }
     .link-btn { color: var(--accent-2); font-weight: 800; font-size: 12px; text-decoration: underline; }
     .field {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 13px; padding: 10px 12px; font-size: 14px; outline: none;
+      border-radius: 13px; padding: 11px 12px; font-size: 14px; outline: none;
     }
-    .muted-p { font-size: 12px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
+    .muted-p { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; line-height: 1.5; }
 
     /* Progress & Spinners */
-    .prog-bar { width: 100%; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .prog-bar { width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.12s linear; }
     .spin-box { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 26px; color: var(--accent-2); font-size: 13px; font-weight: 700; }
-    .spin-ring { width: 34px; height: 34px; border: 3px solid rgba(34, 211, 238, 0.22); border-top-color: var(--accent-2); border-radius: 50%; animation: spin 0.75s linear infinite; }
+    .spin-ring { width: 32px; height: 32px; border: 3px solid rgba(34, 211, 238, 0.22); border-top-color: var(--accent-2); border-radius: 50%; animation: spin 0.75s linear infinite; display: inline-block; flex-shrink: 0; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Floating Quick-Action Dock (FABs) */
     .fab-dock {
       position: fixed;
       left: 14px;
-      bottom: calc(88px + var(--safe-bottom));
+      bottom: calc(90px + var(--safe-bottom));
       z-index: 48;
       display: flex; flex-direction: column; gap: 9px;
       pointer-events: none;
     }
     .fab-btn {
       pointer-events: auto;
-      width: 44px; height: 44px; border-radius: 16px;
+      width: 46px; height: 46px; border-radius: 16px;
       background: var(--surface);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -384,7 +422,8 @@
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 2px;
       font-size: 11px; font-weight: 700; color: var(--muted);
-      padding: 6px 4px; border-radius: 17px; transition: all 0.18s ease;
+      padding: 7px 4px; border-radius: 17px; transition: all 0.18s ease;
+      min-height: 48px; justify-content: center;
     }
     .nav-item.active {
       color: #fff; font-weight: 800;
@@ -392,14 +431,14 @@
       box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
     }
     .nav-ico-wrap { position: relative; display: inline-block; font-size: 15px; }
-    .nav-badge { position: absolute; top: -4px; left: -10px; background: var(--tt-pink); color: #fff; font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 999px; }
+    .nav-badge { position: absolute; top: -4px; left: -10px; background: var(--violet); color: #fff; font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 999px; }
 
     /* Modals */
-    .mod { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(6px); z-index: 95; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
+    .mod { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); z-index: 95; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
     .mod.open { display: flex; }
-    .sheet { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 11px; box-shadow: var(--shadow); }
+    .sheet { width: 100%; max-width: 560px; max-height: 84vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 11px; box-shadow: var(--shadow); }
     .optGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 7px; }
-    .optPill { border: 1px solid var(--border); background: var(--surface-2); border-radius: 12px; padding: 9px; font-size: 12px; font-weight: 700; text-align: center; }
+    .optPill { border: 1px solid var(--border); background: var(--surface-2); border-radius: 12px; padding: 10px; font-size: 12.5px; font-weight: 700; text-align: center; min-height: 44px; }
     .optPill.on { background: var(--accent); border-color: var(--accent); color: #fff; }
     .srv-badge { font-size: 11px; padding: 5px 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px; }
 
@@ -407,6 +446,7 @@
       position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
       background: var(--surface-solid); border: 1.5px solid var(--accent-2); color: var(--text);
       padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 700; z-index: 120; display: none; box-shadow: var(--shadow);
+      max-width: calc(100% - 32px); text-align: center;
     }
   </style>
 </head>
@@ -417,12 +457,12 @@
     <div class="brand">
       <div class="brand-logo">y m</div>
       <div>
-        <div class="brand-title">mov yaniv</div>
-        <div class="brand-sub">יוטיוב • טיקטוק • שירים • הורדה ישירה</div>
+        <div class="brand-title">movie yaniv</div>
+        <div class="brand-sub">סרטים • קליפים • שירים • הורדה ישירה</div>
       </div>
     </div>
     <div class="top-actions">
-      <button class="pill-btn" id="srvStatusBtn" type="button" title="שרתי הורדה וצפייה">
+      <button class="pill-btn" id="srvStatusBtn" type="button" title="שרתי חילוץ ומדיה">
         <span class="dot-ok"></span>
         <span class="ym-srv-badge">y m</span>
         <span>שרתים</span>
@@ -434,32 +474,63 @@
 
   <main class="main-wrap">
 
-    <!-- Floating Search Capsule -->
+    <!-- Floating Search Input (Auto-detects clip links too) -->
     <section class="search-section" id="searchSection">
       <div class="search-box">
         <span style="color:var(--accent-2);padding-right:4px;">🔍</span>
-        <input type="search" id="searchIn" autocomplete="off" placeholder="חפש סרט, שיר, אמן או טיקטוק..." />
+        <input type="search" id="searchIn" autocomplete="off" placeholder="חפש סרט, שיר או הדבק קישור וידאו..." />
         <button class="clear-x-btn" id="clrSearchBtn" type="button" title="נקה">✕</button>
         <button class="search-go-btn" id="goSearchBtn" type="button">חפש</button>
       </div>
       <div id="acDrop" class="acDrop"></div>
     </section>
 
-    <!-- 3-Mode Floating Switcher: Movies, Songs, TikTok (with TikTok Logo) -->
+    <!-- Dedicated Clip Link Extractor & Quick Phone Upload Card -->
+    <section class="extractor-card" id="extractorBox">
+      <div class="ext-head">
+        <div class="ext-title">⚡ משיכת קליפ מקישור ישיר</div>
+        <span class="ext-pill">ללא אפליקציה חיצונית</span>
+      </div>
+      <div class="ext-row">
+        <input type="url" id="clipUrlIn" class="field" placeholder="הדבק כאן קישור וידאו מהרשת..." autocomplete="off" />
+      </div>
+      <div class="ext-actions">
+        <button type="button" class="btn-touch btn-dark" id="pasteClipBtn">📋 הדבק קישור</button>
+        <button type="button" class="btn-touch btn-violet" id="pullClipBtn">
+          <span id="pullClipSpin" class="spin-ring" style="width:18px;height:18px;border-width:2.5px;display:none;"></span>
+          <span id="pullClipTxt">⬇ משוך סרטון</span>
+        </button>
+      </div>
+      <div id="extNotice" class="ext-notice">
+        <span id="extNoticeTxt"></span>
+        <button type="button" class="link-btn" id="openExtCfgBtn">הגדר שרת חילוץ</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label for="quickPhoneFileIn" class="btn-touch btn-green" style="flex:1;cursor:pointer;">
+          📱 העלה סרטון מהטלפון (MP4 / MP3)
+        </label>
+        <input type="file" id="quickPhoneFileIn" accept="video/mp4,audio/mpeg,video/*,audio/*" style="display:none;" />
+      </div>
+      <div id="quickUpProg" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
+          <span style="display:flex;align-items:center;gap:6px;">
+            <span class="spin-ring" style="width:16px;height:16px;border-width:2px;"></span>
+            <span id="quickUpTxt">מעלה מהטלפון...</span>
+          </span>
+          <strong id="quickUpPct" style="color:var(--accent-2);">1%</strong>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="quickUpFill"></div></div>
+      </div>
+    </section>
+
+    <!-- 3-Mode Switcher -->
     <div class="mode-row">
       <button class="mode-chip active" data-kind="vid" type="button">🎬 סרטים (ס/)</button>
       <button class="mode-chip" data-kind="song" type="button">🎵 שירים (ש/)</button>
-      <button class="mode-chip tt-chip" data-kind="tiktok" type="button">
-        <svg class="tt-svg" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#25F4EE" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" transform="translate(-0.8,-0.6)"/>
-          <path fill="#FE2C55" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" transform="translate(0.7,0.6)"/>
-          <path fill="#FFFFFF" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/>
-        </svg>
-        <span>טיקטוק</span>
-      </button>
+      <button class="mode-chip clip-chip" data-kind="clip" type="button">📱 קליפים קצרים</button>
     </div>
 
-    <!-- Chronological Timeframe Filter -->
+    <!-- Chronological Filter -->
     <div class="catbar" id="timeBar">
       <button type="button" class="cattab on" data-tf="all">הכל (מהחדש לישן)</button>
       <button type="button" class="cattab" data-tf="day">היום</button>
@@ -468,19 +539,20 @@
       <button type="button" class="cattab" data-tf="year">השנה</button>
     </div>
 
-    <!-- TAB 1: SEARCH RESULTS -->
+    <!-- TAB 1: MEDIA STREAM & HISTORY -->
     <section class="tab-view active" id="viewSearch">
       <div id="statusLbl" class="muted-p"></div>
       <div id="resultsBox"></div>
-      <button class="btn-primary" id="moreBtn" type="button" style="width:100%;padding:13px;display:none;">➕ טען עוד תוצאות</button>
+      <button class="btn-primary" id="moreBtn" type="button" style="width:100%;min-height:46px;padding:13px;display:none;">➕ טען עוד תוצאות</button>
     </section>
 
-    <!-- TAB 2: UNBLOCKED FAST UPLOAD & LINK IMPORT -->
+    <!-- TAB 2: LOCAL UPLOAD & DIRECT IMPORT -->
     <section class="tab-view" id="viewImport">
       <div class="panel-card">
-        <strong style="font-size:15px;">העלאה מהירה מהפלאפון (ללא חסימות או הגבלות)</strong>
-        <p class="muted-p">תמיכה בכל קובץ וידאו או אודיו (כולל סרטים ארוכים). נשמר ישירות לתיקיות ש/ (שירים) ו-ס/ (סרטים) באפליקציה.</p>
-        <input type="file" id="devFileIn" accept=".mp3,.mp4,.m4a,.mkv,.webm,.mov,.aac,.flac,.wav,.avi,.3gp,audio/*,video/*" multiple class="field" />
+        <strong style="font-size:15px;">העלה סרטון או שיר מהטלפון</strong>
+        <p class="muted-p">העלאה מהירה של קבצי MP4 ו-MP3 ישירות מהמכשיר עם פס התקדמות 1%–100% וצירוף מיידי לרשימת המדיה.</p>
+        <label for="devFileIn" class="btn-touch btn-primary" style="cursor:pointer;">📱 העלה סרטון מהטלפון</label>
+        <input type="file" id="devFileIn" accept="video/mp4,audio/mpeg,video/*,audio/*" multiple style="display:none;" />
         <div id="upProgBox" style="display:none;margin-top:8px;">
           <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
             <span style="display:flex;align-items:center;gap:6px;"><span class="spin-ring" style="width:16px;height:16px;border-width:2px;"></span><span id="upProgTxt">מעלה...</span></span>
@@ -491,27 +563,26 @@
       </div>
 
       <div class="panel-card">
-        <strong style="font-size:15px;">ייבוא מקישור מכל מקום ברשת (יוטיוב, טיקטוק, טלגרם, MP4/MP3)</strong>
-        <p class="muted-p">הדבק כל קישור והאפליקציה תחלץ ותזרים אותו לצפייה ולהורדה:</p>
+        <strong style="font-size:15px;">ייבוא קישור מדיה ישיר (MP4 / MP3)</strong>
+        <p class="muted-p">הדבק כתובת קישור ישירה או קישור קליפ והאפליקציה תצרף אותו לרשימה:</p>
         <input type="text" id="impTitleIn" class="field" placeholder="שם הסרטון / השיר (אופציונלי)" />
         <input type="url" id="impUrlIn" class="field" placeholder="https://..." />
-        <div style="display:flex;gap:8px;">
-          <select id="impTypeSel" class="field" style="flex:1;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="impTypeSel" class="field" style="flex:1;min-height:46px;">
             <option value="vid">סרטון / סרט (MP4 ← ס/)</option>
             <option value="song">שיר (MP3 ← ש/)</option>
-            <option value="tiktok">טיקטוק (MP4 / MP3)</option>
           </select>
-          <button class="btn-primary" id="impUrlBtn" type="button">ייבא עכשיו</button>
+          <button class="btn-touch btn-primary" id="impUrlBtn" type="button" style="flex:0 0 130px;">ייבא עכשיו</button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: HIGH-SPEED DOWNLOADS TO PHONE (ש/ & ס/) -->
+    <!-- TAB 3: PHONE DOWNLOADS (ש/ & ס/) -->
     <section class="tab-view" id="viewDownloads">
       <div class="panel-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong>הורדות מהירות לפלאפון (ש/ לשירים • ס/ לסרטים)</strong>
-          <button class="btn-dark" id="clearDoneDlBtn" type="button" style="padding:6px 10px;">נקה שהושלמו</button>
+          <strong>הורדות לפלאפון (ש/ לשירים • ס/ לסרטים)</strong>
+          <button class="btn-dark" id="clearDoneDlBtn" type="button" style="padding:7px 11px;">נקה שהושלמו</button>
         </div>
         <div id="downloadsList"></div>
       </div>
@@ -522,7 +593,7 @@
       <div class="panel-card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong>📁 התיקיות שלי באפליקציה</strong>
-          <button class="btn-primary" id="newFolderBtn" type="button">+ תיקייה</button>
+          <button class="btn-primary" id="newFolderBtn" type="button" style="padding:8px 14px;border-radius:12px;">+ תיקייה</button>
         </div>
         <div class="catbar" id="fldTabs" style="margin-bottom:4px;"></div>
         <div id="libGrid"></div>
@@ -531,23 +602,30 @@
 
   </main>
 
-  <!-- Floating Quick-Action Buttons (FAB Dock) -->
-  <div class="fab-dock" aria-label="כפתורים צפים מהירים">
+  <!-- Floating Quick-Action Dock (FABs) -->
+  <div class="fab-dock" aria-label="כפתורים צפים">
     <button type="button" class="fab-btn top-btn" id="fabTopBtn" title="חזרה למעלה">⬆</button>
-    <button type="button" class="fab-btn primary" id="fabUpBtn" title="העלאה / ייבוא מהיר">➕</button>
-    <button type="button" class="fab-btn" id="fabDlBtn" title="מעבר להורדות">⬇</button>
+    <button type="button" class="fab-btn primary" id="fabUpBtn" title="העלאה / ייבוא">➕</button>
+    <button type="button" class="fab-btn" id="fabDlBtn" title="הורדות לפלאפון">⬇</button>
   </div>
 
-  <!-- Live Free Zero-Key Servers Modal -->
+  <!-- Servers & Extractor Config Modal -->
   <div id="srvMod" class="mod">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="display:flex;align-items:center;gap:8px;"><span class="ym-srv-badge">y m</span> שרתים חינמיים ללא מפתח להורדה וצפייה</strong>
-        <button class="btn-dark" data-close="srvMod" type="button">✕</button>
+        <strong style="display:flex;align-items:center;gap:8px;"><span class="ym-srv-badge">y m</span> שרתים ושרת חילוץ מרכזי</strong>
+        <button class="btn-dark" data-close="srvMod" type="button" style="padding:7px 12px;border-radius:10px;">✕</button>
       </div>
-      <p class="muted-p">כל השרתים פועלים במקביל וללא מפתח API להורדת MP3 (לתיקיית ש/) ו-MP4 (לתיקיית ס/) ולעקיפת חסימות:</p>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);">
+        <strong style="font-size:13px;">כתובת שרת חילוץ מרכזי (EXTRACTOR_API_URL):</strong>
+        <input type="url" id="extApiCfgIn" class="field" placeholder="הדבק כתובת שרת חילוץ אמיתית (HTTPS)..." />
+        <div style="display:flex;gap:8px;">
+          <button class="btn-touch btn-primary" id="saveExtApiBtn" type="button" style="flex:1;">שמור כתובת שרת</button>
+          <button class="btn-touch btn-dark" id="clearExtApiBtn" type="button">נקה</button>
+        </div>
+      </div>
       <div id="srvStatusGrid" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-      <button class="btn-primary" id="refreshMirrorsBtn" type="button">⚡ רענן וגלה שרתי הורדה וצפייה חיים</button>
+      <button class="btn-touch btn-primary" id="refreshMirrorsBtn" type="button">⚡ רענן שרתי מדיה והורדה חיים</button>
     </div>
   </div>
 
@@ -556,12 +634,12 @@
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong id="dlOptTitle">⬇ הורדת סרטון לתיקיית ס/</strong>
-        <button class="btn-dark" data-close="dlOptMod" type="button">✕</button>
+        <button class="btn-dark" data-close="dlOptMod" type="button" style="padding:7px 12px;border-radius:10px;">✕</button>
       </div>
       <div id="dlOptMeta" class="muted-p"></div>
       <div style="font-size:13px;font-weight:700;">בחר איכות הורדה מהירה:</div>
       <div id="dlSizeGrid" class="optGrid"></div>
-      <button class="btn-primary" id="confirmDlBtn" type="button" style="padding:12px;font-size:14px;">הורד במהירות מרבית</button>
+      <button class="btn-touch btn-primary" id="confirmDlBtn" type="button">הורד במהירות מרבית</button>
     </div>
   </div>
 
@@ -571,8 +649,8 @@
       <strong style="color:var(--danger);font-size:15px;">הרשאת שמירה / מחיקה</strong>
       <p id="permModTxt" class="muted-p"></p>
       <div style="display:flex;gap:8px;">
-        <button class="btn-dark" id="permKeepBtn" type="button" style="flex:1;">שמור בתיקייה</button>
-        <button class="btn-danger" id="permDelBtn" type="button" style="flex:1;">מחק לצמיתות</button>
+        <button class="btn-touch btn-dark" id="permKeepBtn" type="button" style="flex:1;">שמור בתיקייה</button>
+        <button class="btn-touch btn-danger" id="permDelBtn" type="button" style="flex:1;">מחק לצמיתות</button>
       </div>
     </div>
   </div>
@@ -580,11 +658,11 @@
   <!-- Exit Modal -->
   <div id="exitMod" class="mod">
     <div class="sheet">
-      <strong>יציאה מ-mov yaniv</strong>
+      <strong>יציאה מ-movie yaniv</strong>
       <p class="muted-p">האם לצאת מהאפליקציה?</p>
       <div style="display:flex;gap:8px;">
-        <button class="btn-dark" id="cancelExitBtn" type="button" style="flex:1;">הישאר</button>
-        <button class="btn-primary" id="confirmExitBtn" type="button" style="flex:1;">צא</button>
+        <button class="btn-touch btn-dark" id="cancelExitBtn" type="button" style="flex:1;">הישאר</button>
+        <button class="btn-touch btn-primary" id="confirmExitBtn" type="button" style="flex:1;">צא</button>
       </div>
     </div>
   </div>
@@ -607,7 +685,19 @@
       "use strict";
 
       /* =========================================================
-       * 1. THEME + CORE HELPERS
+       * 1. CENTRAL EXTRACTOR SERVER VARIABLE (NO DUMMY URLS)
+       * ========================================================= */
+      const EXTRACTOR_API_URL = window.__EXTRACTOR_API_URL__ || "";
+
+      function getExtractorApiUrl() {
+        if (EXTRACTOR_API_URL) return EXTRACTOR_API_URL.trim();
+        try { return (localStorage.getItem("my_extractor_api_url") || "").trim(); } catch { return ""; }
+      }
+
+      const isShortClipLink = (val) => /(?:^|\W)(?:tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com)/i.test(String(val || "").trim());
+
+      /* =========================================================
+       * 2. THEME + CORE HELPERS
        * ========================================================= */
       const $ = (id) => document.getElementById(id);
       const ce = (tag) => document.createElement(tag);
@@ -630,7 +720,7 @@
         el.innerText = msg;
         el.style.display = "block";
         clearTimeout(el._t);
-        el._t = setTimeout(() => { el.style.display = "none"; }, 2800);
+        el._t = setTimeout(() => { el.style.display = "none"; }, 3100);
       }
 
       const fto = async (u, o = {}, ms = 5000) => {
@@ -638,11 +728,15 @@
         try { return await fetch(u, { ...o, signal: c.signal }); } finally { clearTimeout(t); }
       };
 
-      const fmtDur = (s) => s && isFinite(s) && s > 0 ? `${floor(s / 60)}:${String(floor(s % 60)).padStart(2, "0")}` : "אורך מלא";
+      const fmtDur = (s) => {
+        if (typeof s === "string" && /^\d+:\d+/.test(s.trim())) return s.trim();
+        const n = Number(s);
+        return n && isFinite(n) && n > 0 ? `${floor(n / 60)}:${String(floor(n % 60)).padStart(2, "0")}` : "אורך מלא";
+      };
       const fmtTm = (s) => s && isFinite(s) ? `${floor(s / 60)}:${String(floor(s % 60)).padStart(2, "0")}` : "0:00";
 
       /* =========================================================
-       * 2. ZERO-KEY PUBLIC SERVERS, COBALT/PIPED/INVIDIOUS/TIKWM & UNBLOCKED RELAYS
+       * 3. MEDIA STREAM SERVERS (NEUTRAL BRANDING)
        * ========================================================= */
       let PIPED = [
         "https://pipedapi.kavin.rocks",
@@ -667,12 +761,6 @@
         "https://invidious.private.coffee",
         "https://invidious.fdn.fr",
         "https://yt.chocolatemoo53.com"
-      ];
-      // Free unauthenticated Cobalt / stream-bridge mirrors (tried opportunistically alongside Piped/Invidious)
-      const COBALT_PUBLIC = [
-        "https://cobalt-api.kwiatekmiki.com",
-        "https://cobalt.canine.tools",
-        "https://api.cobalt.best"
       ];
       const PRX = [
         (u) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
@@ -699,49 +787,89 @@
           })
         ]);
         renderSrvGrid();
-        if (manual) T(`✅ סונכרנו ${INVID.length + PIPED.length + COBALT_PUBLIC.length} שרתי הורדה וצפייה חיים`);
+        if (manual) T("✅ שרתי המדיה וההורדות רועננו בהצלחה");
       }
 
       function renderSrvGrid() {
         const g = $("srvStatusGrid");
         if (!g) return;
+        const extOn = Boolean(getExtractorApiUrl());
         const tags = [
-          "TikWM HD MP4/MP3 (טיקטוק)",
-          "YouTube Direct",
-          `Invidious Local Proxy (${INVID.length})`,
-          `Piped Fast CDN (${PIPED.length})`,
-          `Cobalt Mirrors (${COBALT_PUBLIC.length})`,
-          "Audius Full MP3",
-          "JioSaavn 320k MP3",
-          "Telegram Public Media",
-          "Internet Archive MP4/MP3",
-          "PeerTube / SepiaSearch",
-          "Wikimedia / Openverse",
-          `Unblock CORS Relays (${PRX.length})`
+          extOn ? "שרת חילוץ מרכזי (מוגדר)" : "שרת חילוץ מרכזי (טרם הוגדר)",
+          `שרתי וידאו מהירים (${PIPED.length})`,
+          `שרתי גיבוי מקומיים (${INVID.length})`,
+          "מאגר מוזיקה Audius MP3",
+          "מאגר שמע Saavn MP3",
+          "מאגר טלגרם ציבורי",
+          "ארכיון וידאו ושמע",
+          "שרתי PeerTube / Openverse",
+          `ערוצי עקיפה CORS (${PRX.length})`
         ];
         g.innerHTML = tags.map((t) => `<span class="srv-badge"><span class="dot-ok"></span>${t}</span>`).join("");
       }
 
-      $("srvStatusBtn").onclick = () => { renderSrvGrid(); $("srvMod").classList.add("open"); };
+      $("srvStatusBtn").onclick = () => {
+        $("extApiCfgIn").value = getExtractorApiUrl();
+        renderSrvGrid();
+        $("srvMod").classList.add("open");
+      };
+      $("openExtCfgBtn").onclick = () => $("srvStatusBtn").click();
+      $("saveExtApiBtn").onclick = () => {
+        const val = $("extApiCfgIn").value.trim();
+        if (val) {
+          try { new URL(val); } catch { return T("כתובת שרת חילוץ לא תקינה"); }
+        }
+        try { localStorage.setItem("my_extractor_api_url", val); } catch {}
+        $("extNotice").classList.remove("show");
+        renderSrvGrid();
+        T(val ? "✅ כתובת שרת החילוץ נשמרה" : "כתובת שרת החילוץ אופסה");
+      };
+      $("clearExtApiBtn").onclick = () => {
+        $("extApiCfgIn").value = "";
+        try { localStorage.removeItem("my_extractor_api_url"); } catch {}
+        renderSrvGrid();
+        T("כתובת שרת החילוץ נוקתה");
+      };
       $("refreshMirrorsBtn").onclick = () => refreshDynamicMirrors(true);
 
       /* =========================================================
-       * 3. SINGLE ACTIVE CHANNEL LOCK (Zero Autoplay / Overlap)
+       * 4. SINGLE ACTIVE CHANNEL LOCK (Zero Autoplay / Overlap)
        * ========================================================= */
       function stopAllOtherPlayers(exceptEl = null) {
         document.querySelectorAll("audio, video").forEach((el) => {
           if (el !== exceptEl && !el.paused) try { el.pause(); } catch {}
         });
-        document.querySelectorAll("iframe.active-emb").forEach((fr) => {
-          if (!exceptEl || !fr.parentElement?.contains(exceptEl)) fr.remove();
-        });
       }
 
       /* =========================================================
-       * 4. UNBLOCKED FETCH & MULTI-PROXY STREAM RESOLVER
+       * 5. CLIP HISTORY (localStorage) + STRICT CHRONOLOGICAL SORTING
+       * ========================================================= */
+      const CLIP_HISTORY_KEY = "my_clip_history_v1";
+
+      function loadClipHistory() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(CLIP_HISTORY_KEY) || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch { return []; }
+      }
+
+      function saveClipToHistory(item) {
+        const list = loadClipHistory().filter((x) => x.id !== item.id && (!item.sourceUrl || x.sourceUrl !== item.sourceUrl));
+        list.unshift(item);
+        const sorted = sortStrictNewestFirst(list, "all");
+        try { localStorage.setItem(CLIP_HISTORY_KEY, JSON.stringify(sorted.slice(0, 80))); } catch {}
+        return sorted;
+      }
+
+      function removeClipFromHistory(id) {
+        const list = loadClipHistory().filter((x) => x.id !== id);
+        try { localStorage.setItem(CLIP_HISTORY_KEY, JSON.stringify(list)); } catch {}
+      }
+
+      /* =========================================================
+       * 6. FAST BLOB DOWNLOADER & DATE PARSING
        * ========================================================= */
       const invProxyUrl = (id, v = 0) => `${lastInvidHost || INVID[0]}/latest_version?id=${id}&itag=${v ? 18 : 140}&local=true`;
-      const ytEmbedUrl = (id, auto = 1) => location.protocol === "file:" ? `https://piped.video/embed/${id}?autoplay=${auto}` : `https://www.youtube.com/embed/${id}?autoplay=${auto}&playsinline=1&rel=0`;
 
       async function fTextFast(u, ms = 3600) {
         try {
@@ -751,44 +879,6 @@
             const t = await r.text();
             if (!t || t.length < 30) throw 0;
             return t;
-          }));
-        } catch { return ""; }
-      }
-
-      async function fJsonAny(url, opt = {}, ms = 4200) {
-        const candidates = [
-          () => fto(url, opt, ms),
-          ...PRX.slice(0, 4).map((fn) => () => fto(fn(url), { referrerPolicy: "no-referrer" }, ms))
-        ];
-        try {
-          return await Promise.any(candidates.map(async (run) => {
-            const r = await run();
-            if (!r.ok) throw 0;
-            const txt = await r.text();
-            if (!txt || txt.trim().startsWith("<")) throw 0;
-            return JSON.parse(txt);
-          }));
-        } catch { return null; }
-      }
-
-      // Free Zero-Key Cobalt resolver (races community instances for direct MP3/MP4 URL)
-      async function resolveCobaltUrl(mediaUrl, isAudio = false, maxH = 720) {
-        try {
-          return await Promise.any(COBALT_PUBLIC.map(async (host) => {
-            const r = await fto(`${host}/`, {
-              method: "POST",
-              headers: { "Accept": "application/json", "Content-Type": "application/json" },
-              body: JSON.stringify({
-                url: mediaUrl,
-                downloadMode: isAudio ? "audio" : "auto",
-                audioFormat: "mp3",
-                videoQuality: maxH >= 1080 ? "1080" : (maxH <= 480 ? "480" : "720")
-              })
-            }, 3400);
-            if (!r.ok) throw 0;
-            const d = await r.json();
-            if (d?.url) return d.url;
-            throw 0;
           }));
         } catch { return ""; }
       }
@@ -830,16 +920,12 @@
         try { return await Promise.any([...new Set(all)].map((u) => tryOne(u))); } catch { return null; }
       }
 
-      /* =========================================================
-       * 5. STRICT QUERY MATCHING + STRICT CHRONOLOGICAL DATE PARSER
-       * ========================================================= */
       const HE_EN = {
         "שירים": "songs", "חדשים": "new", "דתיים": "jewish religious music", "חסידי": "hasidic music",
         "מזרחית": "mizrahi music", "שקט": "calm", "סרט": "movie", "סרטים": "movies", "סרטון": "video",
         "מצחיק": "funny", "פעולה": "action", "ילדים": "kids", "טבע": "nature", "ים": "ocean",
         "מוזיקה": "music", "עומר אדם": "Omer Adam", "אייל גולן": "Eyal Golan", "חנן בן ארי": "Hanan Ben Ari",
-        "עדן בן זקן": "Eden Ben Zaken", "ישי ריבו": "Ishay Ribo", "נועה קירל": "Noa Kirel",
-        "אודיה": "Odeya", "פאר טסי": "Peer Tasi", "אושר כהן": "Osher Cohen", "טיקטוק": "tiktok"
+        "עדן בן זקן": "Eden Ben Zaken", "ישי ריבו": "Ishay Ribo", "נועה קירל": "Noa Kirel"
       };
       async function trE(t) {
         if (!/[\u0590-\u05FF]/.test(t)) return t;
@@ -870,7 +956,6 @@
         if (/לפני חודש(?!יים)/.test(s)) return Date.now() - 30 * 864e5;
         if (/חודשיים/.test(s)) return Date.now() - 60 * 864e5;
         if (/לפני שנה(?!יים)/.test(s)) return Date.now() - 365 * 864e5;
-        if (/שנתיים/.test(s)) return Date.now() - 2 * 365 * 864e5;
         const m = s.match(/(\d+)\s*(second|minute|hour|day|week|month|year|שני|דק|שע|יום|ימ|שבוע|חודש|שנ)/);
         if (m) {
           const n = +m[1], u = m[2], now = Date.now();
@@ -902,8 +987,7 @@
       function matchScore(candText, qHe, qEn = "") {
         const cn = normTxt(candText);
         if (!cn) return 0;
-        const qn = normTxt(qHe);
-        const qe = normTxt(qEn);
+        const qn = normTxt(qHe), qe = normTxt(qEn);
         if (qn && cn.includes(qn)) return 100;
         if (qe && cn.includes(qe)) return 90;
         const heWords = qn.split(" ").filter((w) => w.length >= 2);
@@ -911,24 +995,110 @@
         const allWords = [...new Set([...heWords, ...enWords])];
         if (!allWords.length) return 10;
         const hits = allWords.filter((w) => cn.includes(w)).length;
-        if (heWords.length > 0 && heWords.every((w) => cn.includes(w))) return 80;
-        if (enWords.length > 0 && enWords.every((w) => cn.includes(w))) return 70;
         return hits > 0 ? 15 + hits * 10 : 0;
       }
 
-      // Strict chronological sorting newest -> oldest, preserving accuracy to the query
       function sortStrictNewestFirst(list, tf = "all") {
         const cut = tfCut(tf);
-        const pool = cut > 0 ? list.filter((x) => x.pubTs && x.pubTs >= cut) : list;
+        const pool = cut > 0 ? list.filter((x) => (x.pubTs || x.addedAt || 0) >= cut) : list;
         return [...pool].sort((a, b) => {
-          const ta = a.pubTs || 0, tb = b.pubTs || 0;
+          const ta = a.pubTs || a.addedAt || 0, tb = b.pubTs || b.addedAt || 0;
           if (tb !== ta) return tb - ta;
           return (b._sc || 0) - (a._sc || 0);
         });
       }
 
       /* =========================================================
-       * 6. SEARCH ENGINES: TIKTOK + YOUTUBE + PIPED + INVIDIOUS + GLOBAL
+       * 7. CLIP EXTRACTOR FLOW (POST JSON to EXTRACTOR_API_URL, NO IFRAME)
+       * ========================================================= */
+      let isExtractingClip = false;
+
+      async function extractShortClipFromUrl(rawUrl) {
+        const cleanUrl = String(rawUrl || "").trim();
+        if (!cleanUrl) return T("הדבק קישור וידאו תקין");
+        if (isExtractingClip) return;
+
+        const apiUrl = getExtractorApiUrl();
+        if (!apiUrl) {
+          const msg = "יש להגדיר כתובת שרת חילוץ כדי למשוך קישורים";
+          $("extNoticeTxt").innerText = msg;
+          $("extNotice").classList.add("show");
+          T(msg);
+          return;
+        }
+
+        $("extNotice").classList.remove("show");
+        isExtractingClip = true;
+        $("pullClipBtn").disabled = true;
+        $("pullClipSpin").style.display = "inline-block";
+        $("pullClipTxt").innerText = "מושך סרטון...";
+
+        try {
+          const r = await fto(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: cleanUrl })
+          }, 15000);
+          if (!r.ok) throw new Error(`שגיאת שרת (${r.status})`);
+          const payload = await r.json();
+          const data = payload?.data || payload;
+          if (!data || (!data.mp4Url && !data.mp3Url)) throw new Error("השרת לא החזיר קישורי מדיה תקינים");
+
+          const createdTs = parseDateMs(data.createdAt) || Date.now();
+          const item = {
+            kind: "clip",
+            id: "clip_" + Date.now() + "_" + floor(random() * 999),
+            sourceUrl: cleanUrl,
+            title: data.title || "קליפ קצר",
+            artist: data.author || "",
+            thumb: data.thumbnail || "",
+            duration: data.duration || 0,
+            durText: fmtDur(data.duration),
+            pubTs: createdTs,
+            addedAt: Date.now(),
+            streamUrl: data.mp4Url || "",
+            mp4Url: data.mp4Url || "",
+            mp3Url: data.mp3Url || "",
+            isVertical: true,
+            src: "קליפ קצר"
+          };
+
+          saveClipToHistory(item);
+          $("clipUrlIn").value = "";
+          curKind = "clip";
+          document.querySelectorAll(".mode-chip").forEach((x) => x.classList.toggle("active", x.dataset.kind === "clip"));
+          switchTab("search", false);
+          renderClipHistoryView();
+          T("✅ הקליפ נמשך בהצלחה");
+        } catch (err) {
+          T(`⚠️ ${err.message || "שגיאה במשיכת הסרטון"}`);
+        } finally {
+          isExtractingClip = false;
+          $("pullClipBtn").disabled = false;
+          $("pullClipSpin").style.display = "none";
+          $("pullClipTxt").innerText = "⬇ משוך סרטון";
+        }
+      }
+
+      $("pasteClipBtn").onclick = async () => {
+        try {
+          const txt = (await navigator.clipboard.readText()).trim();
+          if (!txt) return T("הלוח ריק");
+          $("clipUrlIn").value = txt;
+          T("✅ הקישור הודבק");
+        } catch {
+          $("clipUrlIn").focus();
+          T("הדבק את הקישור בשדה הטקסט");
+        }
+      };
+
+      $("pullClipBtn").onclick = () => extractShortClipFromUrl($("clipUrlIn").value);
+      $("clipUrlIn").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); extractShortClipFromUrl($("clipUrlIn").value); }
+      });
+
+      /* =========================================================
+       * 8. SEARCH ENGINES (NEUTRAL SOURCE NAMES, ZERO EXTERNAL TRADEMARKS)
        * ========================================================= */
       function jsonp(u, ms = 2400) {
         return new Promise((res) => {
@@ -945,7 +1115,7 @@
 
       async function fetchSuggest(q) {
         const t = q.trim();
-        if (!t) return [];
+        if (!t || isShortClipLink(t)) return [];
         const bag = new Set();
         await Promise.race([Promise.allSettled([
           jsonp(`https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=iw&q=${encodeURIComponent(t)}`).then((d) => { if (Array.isArray(d?.[1])) d[1].forEach((x) => bag.add(String(x))); }),
@@ -954,129 +1124,23 @@
         return [...bag].slice(0, 7);
       }
 
-      // --- TIKTOK LIVE SEARCH ENGINE (Multi-Layer: TikWM Feed + Hashtag + Web Discovery + Embed Fallback) ---
-      function normalizeTikWmVideo(v, q, enQ) {
-        const vidId = String(v.video_id || v.id || "").trim();
-        const authorUser = v.author?.unique_id || "tiktok";
-        const authorName = v.author?.nickname || authorUser;
-        const title = (v.title || v.desc || `${authorName} • TikTok`).trim();
-        const ts = v.create_time ? parseDateMs(Number(v.create_time) * 1000) : 0;
-        const dur = Number(v.duration || 0);
-        const sc = matchScore(`${title} ${authorName} ${authorUser}`, q, enQ) || 18;
-        return {
-          kind: "tiktok",
-          id: "tt_" + (vidId || random().toString(36).slice(2)),
-          ttId: vidId,
-          ttUrl: vidId && authorUser ? `https://www.tiktok.com/@${authorUser}/video/${vidId}` : "",
-          title,
-          artist: `@${authorUser}${authorName && authorName !== authorUser ? ` (${authorName})` : ""}`,
-          thumb: v.cover || v.origin_cover || v.ai_dynamic_cover || "",
-          streamUrl: v.hdplay || v.play || v.wmplay || "",
-          altUrl: v.play || v.wmplay || "",
-          musicUrl: v.music || v.music_info?.play || "",
-          dur,
-          durText: dur ? fmtDur(dur) : "TikTok",
-          pubTs: ts,
-          plays: v.play_count || 0,
-          likes: v.digg_count || 0,
-          _sc: sc,
-          src: "TikTok"
-        };
-      }
-
-      async function searchTikTok(q, enQ, stObj) {
-        const cursor = stObj.ttCursor || 0;
-        const queries = [...new Set([q, enQ].filter(Boolean))];
-        const out = [];
-
-        const runTikWmQuery = async (kw) => {
-          const url = `https://www.tikwm.com/api/feed/search?keywords=${encodeURIComponent(kw)}&count=24&cursor=${cursor}&HD=1`;
-          const d = await fJsonAny(url, { referrerPolicy: "no-referrer" }, 4600);
-          const list = d?.data?.videos || [];
-          if (d?.data?.cursor) stObj.ttCursor = d.data.cursor;
-          list.forEach((v) => out.push(normalizeTikWmVideo(v, q, enQ)));
-        };
-
-        const runChallengeQuery = async (kw) => {
-          const tag = normTxt(kw).replace(/\s+/g, "");
-          if (!tag || tag.length < 2) return;
-          const url = `https://www.tikwm.com/api/challenge/posts?challenge_name=${encodeURIComponent(tag)}&count=15&cursor=0`;
-          const d = await fJsonAny(url, { referrerPolicy: "no-referrer" }, 3800);
-          (d?.data?.videos || []).forEach((v) => out.push(normalizeTikWmVideo(v, q, enQ)));
-        };
-
-        // Web Discovery Fallback for TikTok video links via Bing + DuckDuckGo -> TikWM / TikTok oEmbed
-        const runTikTokWebDiscovery = async () => {
-          const [hb, hd] = await Promise.all([
-            fTextFast(`https://www.bing.com/search?q=${encodeURIComponent(`site:tiktok.com "${q}"`)}`, 3000),
-            fTextFast(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(`site:tiktok.com ${q}`)}`, 3000)
-          ]);
-          const matches = [...(hb + "\n" + hd).matchAll(/https?:\/\/(?:www\.)?tiktok\.com\/@([A-Za-z0-9._]+)\/video\/(\d+)/gi)];
-          const unique = [];
-          const seenIds = new Set();
-          for (const m of matches) {
-            if (!seenIds.has(m[2])) { seenIds.add(m[2]); unique.push({ user: m[1], id: m[2], url: m[0] }); }
-            if (unique.length >= 10) break;
-          }
-          await Promise.allSettled(unique.map(async (u) => {
-            const d = await fJsonAny(`https://www.tikwm.com/api/?url=${encodeURIComponent(u.url)}&hd=1`, {}, 3200);
-            if (d?.data?.play || d?.data?.hdplay) {
-              out.push(normalizeTikWmVideo({ ...d.data, video_id: d.data.id || u.id }, q, enQ));
-              return;
-            }
-            const oe = await fJsonAny(`https://www.tiktok.com/oembed?url=${encodeURIComponent(u.url)}`, {}, 2600);
-            if (oe?.title || oe?.author_name) {
-              out.push({
-                kind: "tiktok",
-                id: "ttoe_" + u.id,
-                ttId: u.id,
-                ttUrl: u.url,
-                title: oe.title || `${oe.author_name} • TikTok`,
-                artist: `@${u.user}`,
-                thumb: oe.thumbnail_url || "",
-                streamUrl: "",
-                altUrl: "",
-                musicUrl: "",
-                dur: 0,
-                durText: "TikTok",
-                pubTs: 0,
-                _sc: matchScore(`${oe.title || ""} ${oe.author_name || ""}`, q, enQ) || 20,
-                src: "TikTok Live"
-              });
-            }
-          }));
-        };
-
-        await Promise.race([
-          Promise.allSettled([
-            ...queries.map(runTikWmQuery),
-            runChallengeQuery(q),
-            runTikTokWebDiscovery()
-          ]),
-          new Promise((r) => setTimeout(r, 5600))
-        ]);
-
-        return out;
-      }
-
-      // --- YOUTUBE / INV / PIPED ---
-      function extractYtVideos(obj, out = []) {
-        if (!obj || typeof obj !== "object" || out.length > 140) return out;
+      function extractMediaNodes(obj, out = []) {
+        if (!obj || typeof obj !== "object" || out.length > 130) return out;
         const vr = obj.videoRenderer || obj.gridVideoRenderer || obj.compactVideoRenderer;
         if (vr?.videoId) {
           const dur = parseDurTxt(vr.lengthText?.simpleText || "");
           out.push({
             id: vr.videoId,
             title: vr.title?.runs?.map((r) => r.text).join("") || vr.title?.simpleText || "",
-            artist: vr.ownerText?.runs?.map((r) => r.text).join("") || vr.shortBylineText?.runs?.map((r) => r.text).join("") || "YouTube",
+            artist: vr.ownerText?.runs?.map((r) => r.text).join("") || vr.shortBylineText?.runs?.map((r) => r.text).join("") || "ערוץ מדיה",
             art: `https://i.ytimg.com/vi/${vr.videoId}/hqdefault.jpg`,
             dur,
             pubTs: parseDateMs(0, vr.publishedTimeText?.simpleText || "")
           });
           return out;
         }
-        if (Array.isArray(obj)) for (const x of obj) extractYtVideos(x, out);
-        else for (const v of Object.values(obj)) if (v && typeof v === "object") extractYtVideos(v, out);
+        if (Array.isArray(obj)) for (const x of obj) extractMediaNodes(x, out);
+        else for (const v of Object.values(obj)) if (v && typeof v === "object") extractMediaNodes(v, out);
         return out;
       }
 
@@ -1089,7 +1153,7 @@
             if (!Array.isArray(d) || !d.length) throw 0;
             lastInvidHost = h;
             return d.filter((x) => x.videoId).map((x) => ({
-              id: x.videoId, title: x.title || "", artist: x.author || "YouTube",
+              id: x.videoId, title: x.title || "", artist: x.author || "ערוץ מדיה",
               art: `https://i.ytimg.com/vi/${x.videoId}/hqdefault.jpg`,
               dur: +x.lengthSeconds || 0, pubTs: parseDateMs(x.published, x.publishedText || "")
             }));
@@ -1161,14 +1225,12 @@
         } catch { return ""; }
       }
 
-      async function resolveYtPool(id, wantVid = 0, maxH = 0) {
+      async function resolveMediaPool(id, wantVid = 0, maxH = 0) {
         const alts = [];
-        const [pRes, iUrl, cUrl] = await Promise.all([
-          Promise.race([pipedStream(lastPipedHost || PIPED[0], `https://youtube.com/watch?v=${id}`, wantVid, maxH), new Promise((r) => setTimeout(() => r(null), 2600))]),
-          Promise.race([invidStream(id, wantVid, maxH), new Promise((r) => setTimeout(() => r(""), 2600))]),
-          Promise.race([resolveCobaltUrl(`https://www.youtube.com/watch?v=${id}`, !wantVid, maxH || 720), new Promise((r) => setTimeout(() => r(""), 2800))])
+        const [pRes, iUrl] = await Promise.all([
+          Promise.race([pipedStream(lastPipedHost || PIPED[0], `https://piped.video/watch?v=${id}`, wantVid, maxH), new Promise((r) => setTimeout(() => r(null), 2600))]),
+          Promise.race([invidStream(id, wantVid, maxH), new Promise((r) => setTimeout(() => r(""), 2600))])
         ]);
-        if (cUrl) alts.push(cUrl);
         if (pRes?.streamUrl) alts.push(pRes.streamUrl);
         if (iUrl) alts.push(iUrl);
         if (pRes?.altUrl) alts.push(pRes.altUrl);
@@ -1176,7 +1238,7 @@
         return [...new Set(alts.filter(Boolean))];
       }
 
-      async function ytDirectSearch(q, enQ, wantVid, tf = "all", page = 1) {
+      async function primaryMediaSearch(q, enQ, wantVid, tf = "all", page = 1) {
         try {
           const cut = tfCut(tf);
           const [hDate, hRel, invList] = await Promise.all([
@@ -1199,7 +1261,7 @@
           addRaw(invList);
           for (const html of [hDate, hRel]) {
             const m = html?.match(/var ytInitialData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/);
-            if (m) try { addRaw(extractYtVideos(JSON.parse(m[1]), [])); } catch {}
+            if (m) try { addRaw(extractMediaNodes(JSON.parse(m[1]), [])); } catch {}
           }
           const minD = wantVid ? 8 : 20;
           return [...byId.values()]
@@ -1207,8 +1269,8 @@
             .map((v) => {
               const sc = matchScore(`${v.title} ${v.artist}`, q, enQ);
               return wantVid
-                ? { kind: "vid", ytId: v.id, thumb: v.art, streamUrl: invProxyUrl(v.id, 1), title: v.title, artist: v.artist, dur: v.dur, durText: fmtDur(v.dur), pubTs: v.pubTs, _sc: sc, src: `YouTube (${fmtDur(v.dur)})` }
-                : { kind: "song", id: "yt_" + v.id, ytId: v.id, title: v.title, artist: v.artist, art: v.art, streamUrl: invProxyUrl(v.id, 0), ext: "mp3", dur: v.dur, pubTs: v.pubTs, _sc: sc, src: `YouTube • ${fmtDur(v.dur)}` };
+                ? { kind: "vid", mediaId: v.id, thumb: v.art, streamUrl: invProxyUrl(v.id, 1), title: v.title, artist: v.artist, dur: v.dur, durText: fmtDur(v.dur), pubTs: v.pubTs, _sc: sc, src: `שרת מדיה (${fmtDur(v.dur)})` }
+                : { kind: "song", id: "md_" + v.id, mediaId: v.id, title: v.title, artist: v.artist, art: v.art, streamUrl: invProxyUrl(v.id, 0), ext: "mp3", dur: v.dur, pubTs: v.pubTs, _sc: sc, src: `שמע מלא • ${fmtDur(v.dur)}` };
             })
             .filter((x) => x._sc > 0);
         } catch { return []; }
@@ -1231,8 +1293,8 @@
             const dtM = em.match(/datetime="([^"]+)"/i), ts = dtM ? parseDateMs(dtM[1]) : 0;
             const sc = matchScore(txt || p, q, enQ);
             if (sc <= 0) return;
-            if (wantVid && vidM?.[1]) out.push({ kind: "vid", streamUrl: vidM[1], src: "Telegram MP4", title: txt.slice(0, 75) || q, durText: "TG MP4", pubTs: ts, _sc: sc });
-            else if (!wantVid && (audM?.[1] || vidM?.[1])) out.push({ kind: "song", id: "tg_" + p.replace("/", "_"), title: txt.slice(0, 75) || q, artist: "Telegram", art: "", streamUrl: audM?.[1] || vidM?.[1], ext: "mp3", dur: 0, pubTs: ts, _sc: sc, src: "Telegram" });
+            if (wantVid && vidM?.[1]) out.push({ kind: "vid", streamUrl: vidM[1], src: "טלגרם MP4", title: txt.slice(0, 75) || q, durText: "MP4", pubTs: ts, _sc: sc });
+            else if (!wantVid && (audM?.[1] || vidM?.[1])) out.push({ kind: "song", id: "tg_" + p.replace("/", "_"), title: txt.slice(0, 75) || q, artist: "ערוץ שמע", art: "", streamUrl: audM?.[1] || vidM?.[1], ext: "mp3", dur: 0, pubTs: ts, _sc: sc, src: "טלגרם MP3" });
           }));
           return out;
         } catch { return []; }
@@ -1244,7 +1306,7 @@
         return items.map((it) => {
           const id = (it.url.split("v=")[1] || "").split("&")[0];
           const sc = matchScore(`${it.title} ${it.uploaderName}`, q, enQ);
-          return id && sc > 0 ? { kind: "song", id: "pp_" + id, ytId: id, title: it.title || q, artist: it.uploaderName || "אמן", art: it.thumbnail || "", streamUrl: invProxyUrl(id, 0), ext: "mp3", dur: it.duration, pubTs: it._ts, _sc: sc, src: `YouTube • ${fmtDur(it.duration)}` } : null;
+          return id && sc > 0 ? { kind: "song", id: "pp_" + id, mediaId: id, title: it.title || q, artist: it.uploaderName || "אמן", art: it.thumbnail || "", streamUrl: invProxyUrl(id, 0), ext: "mp3", dur: it.duration, pubTs: it._ts, _sc: sc, src: `שמע מלא • ${fmtDur(it.duration)}` } : null;
         }).filter(Boolean);
       }
 
@@ -1255,7 +1317,7 @@
           return items.map((it) => {
             const id = (it.url.split("v=")[1] || "").split("&")[0];
             const sc = matchScore(`${it.title} ${it.uploaderName}`, q, enQ);
-            return id && sc > 0 ? { kind: "vid", ytId: id, thumb: it.thumbnail || "", streamUrl: invProxyUrl(id, 1), src: `YouTube (${fmtDur(it.duration)})`, title: it.title || q, artist: it.uploaderName || "", dur: it.duration, durText: fmtDur(it.duration), pubTs: it._ts, _sc: sc } : null;
+            return id && sc > 0 ? { kind: "vid", mediaId: id, thumb: it.thumbnail || "", streamUrl: invProxyUrl(id, 1), src: `שרת מדיה (${fmtDur(it.duration)})`, title: it.title || q, artist: it.uploaderName || "", dur: it.duration, durText: fmtDur(it.duration), pubTs: it._ts, _sc: sc } : null;
           }).filter(Boolean);
         } catch { return []; }
       }
@@ -1281,13 +1343,13 @@
 
       async function searchAudius(q, enQ, page = 1) {
         try {
-          const off = (page - 1) * 16, r = await fto(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(enQ || q)}&limit=18&offset=${off}&app_name=movyaniv`, {}, 3200);
+          const off = (page - 1) * 16, r = await fto(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(enQ || q)}&limit=18&offset=${off}&app_name=movieyaniv`, {}, 3200);
           if (!r.ok) return [];
           return ((await r.json())?.data || [])
             .filter((t) => t?.id && t.is_streamable !== false && (t.duration || 99) >= 20)
             .map((t) => ({
               kind: "song", id: "aud_" + t.id, title: t.title || q, artist: t.user?.name || "Audius",
-              art: t.artwork?.["480x480"] || "", streamUrl: `https://api.audius.co/v1/tracks/${t.id}/stream?app_name=movyaniv`,
+              art: t.artwork?.["480x480"] || "", streamUrl: `https://api.audius.co/v1/tracks/${t.id}/stream?app_name=movieyaniv`,
               ext: "mp3", dur: t.duration || 0, pubTs: parseDateMs(t.release_date || t.created_at),
               _sc: matchScore(`${t.title} ${t.user?.name || ""}`, q, enQ),
               src: `Audius • ${fmtDur(t.duration)}`
@@ -1326,8 +1388,8 @@
             if (!f) return;
             const u = `https://archive.org/download/${d.identifier}/${encodeURIComponent(f.name)}`, ts = parseDateMs(d.publicdate);
             out.push(isV
-              ? { kind: "vid", streamUrl: u, src: `Archive MP4 (${fmtDur(+f.length || 0)})`, title: d.title || q, durText: fmtDur(+f.length || 0), pubTs: ts, _sc: sc }
-              : { kind: "song", id: "ar_" + d.identifier, title: d.title || q, artist: d.creator || "Archive", art: `https://archive.org/services/img/${d.identifier}`, streamUrl: u, ext: "mp3", dur: +f.length || 0, pubTs: ts, _sc: sc, src: `Archive • ${fmtDur(+f.length || 0)}` });
+              ? { kind: "vid", streamUrl: u, src: `ארכיון MP4 (${fmtDur(+f.length || 0)})`, title: d.title || q, durText: fmtDur(+f.length || 0), pubTs: ts, _sc: sc }
+              : { kind: "song", id: "ar_" + d.identifier, title: d.title || q, artist: d.creator || "ארכיון", art: `https://archive.org/services/img/${d.identifier}`, streamUrl: u, ext: "mp3", dur: +f.length || 0, pubTs: ts, _sc: sc, src: `ארכיון • ${fmtDur(+f.length || 0)}` });
           }));
           return out;
         } catch { return []; }
@@ -1353,34 +1415,17 @@
         } catch { return []; }
       }
 
-      async function searchWikimediaVid(q, enQ, page = 1) {
-        try {
-          const off = (page - 1) * 12, r = await fto(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsroffset=${off}&gsrsearch=${encodeURIComponent(q + " mp4")}&prop=imageinfo&iiprop=url|mime|timestamp&format=json&origin=*`, {}, 3200);
-          if (!r.ok) return [];
-          const out = [];
-          for (const p of Object.values((await r.json())?.query?.pages || {})) {
-            const ii = p?.imageinfo?.[0];
-            if (!ii?.url) continue;
-            const sc = matchScore(p.title || "", q, enQ);
-            if (sc > 0 && /video|webm|mp4/.test((ii.mime || "").toLowerCase())) {
-              out.push({ kind: "vid", streamUrl: ii.url, src: "Wikimedia MP4", title: p.title || q, durText: "MP4", pubTs: parseDateMs(ii.timestamp), _sc: sc });
-            }
-          }
-          return out;
-        } catch { return []; }
-      }
-
       /* =========================================================
-       * 7. INDEXEDDB IN-APP FOLDERS
+       * 9. INDEXEDDB IN-APP FOLDERS
        * ========================================================= */
       let db = null;
-      let folders = JSON.parse(localStorage.getItem("my_flds") || '[{"id":"all","name":"הכל"},{"id":"ש","name":"ש - שירים"},{"id":"ס","name":"ס - סרטים וטיקטוק"}]');
+      let folders = JSON.parse(localStorage.getItem("my_flds") || '[{"id":"all","name":"הכל"},{"id":"ש","name":"ש - שירים"},{"id":"ס","name":"ס - סרטים וקליפים"}]');
       let curFld = "all", libs = [];
 
       function initDB() {
         return new Promise((res) => {
           if (!("indexedDB" in window)) return res();
-          const req = indexedDB.open("MovYanivMediaDB_v1", 1);
+          const req = indexedDB.open("MovieYanivDB_v1", 1);
           req.onupgradeneeded = (e) => {
             const d = e.target.result;
             if (!d.objectStoreNames.contains("media")) d.createObjectStore("media", { keyPath: "id" });
@@ -1393,7 +1438,7 @@
       const txr = () => new Promise((r) => { if (!db) return r([]); db.transaction("media", "readonly").objectStore("media").getAll().onsuccess = (e) => r(e.target.result || []); });
 
       async function lLb() {
-        libs = (await txr()).sort((a, b) => b.ts - a.ts);
+        libs = (await txr()).sort((a, b) => (b.pubTs || b.ts) - (a.pubTs || a.ts));
         $("libCnt").innerText = libs.length;
         rLib();
       }
@@ -1402,9 +1447,9 @@
         const folderId = customFolder || (item.kind === "song" ? "ש" : "ס");
         T(`שומר באפליקציה (${folderId}/)...`);
         let bl = item.blob || null;
-        if (!bl && (item.ytId || item.streamUrl)) {
-          let urls = [item.streamUrl, item.altUrl].filter(Boolean);
-          if (item.ytId) urls = [...new Set([...await resolveYtPool(item.ytId, item.kind === "vid" ? 1 : 0), ...urls])];
+        if (!bl && (item.mediaId || item.streamUrl || item.mp4Url)) {
+          let urls = [item.mp4Url, item.streamUrl, item.altUrl].filter(Boolean);
+          if (item.mediaId) urls = [...new Set([...await resolveMediaPool(item.mediaId, item.kind === "vid" ? 1 : 0), ...urls])];
           bl = await fastFetchBlob(urls, item.kind === "song" ? "audio/mpeg" : "video/mp4");
         }
         const id = "m_" + Date.now() + "_" + floor(random() * 999);
@@ -1413,14 +1458,14 @@
           kind: item.kind || "vid",
           title: item.title || "מדיה",
           artist: item.artist || "",
-          ytId: item.ytId || "",
-          ttId: item.ttId || "",
-          ttUrl: item.ttUrl || "",
-          streamUrl: item.streamUrl || "",
-          altUrl: item.altUrl || "",
-          musicUrl: item.musicUrl || "",
+          mediaId: item.mediaId || "",
+          streamUrl: item.mp4Url || item.streamUrl || "",
+          mp4Url: item.mp4Url || item.streamUrl || "",
+          mp3Url: item.mp3Url || "",
           thumb: item.thumb || item.art || "",
-          dur: item.dur || 0,
+          dur: item.dur || item.duration || 0,
+          durText: item.durText || fmtDur(item.dur || item.duration),
+          isVertical: Boolean(item.isVertical),
           pubTs: item.pubTs || Date.now(),
           blob: bl
         }));
@@ -1470,7 +1515,7 @@
       });
 
       /* =========================================================
-       * 8. UNBLOCKED HIGH-SPEED PHONE DOWNLOADS (ש/ & ס/)
+       * 10. DIRECT & FAST PHONE DOWNLOADS (ש/ & ס/)
        * ========================================================= */
       const downloadsMap = new Map();
       let dlCtx = null, dlQuality = "max";
@@ -1480,7 +1525,7 @@
         if (ext === "mp3" && artist && !c(title).toLowerCase().includes(c(artist).toLowerCase())) {
           return `${c(artist)} - ${c(title)}.mp3`;
         }
-        return `${c(title) || "mov_yaniv"}.${ext}`;
+        return `${c(title) || "movie_yaniv"}.${ext}`;
       }
 
       function renderDownloadsList() {
@@ -1522,8 +1567,8 @@
       async function executePhoneDownload(item, ext, maxH = 0) {
         const folder = ext === "mp3" ? "ש" : "ס";
         const filename = cleanFileName(item.title, item.artist, ext);
-        const jobId = (item.id || item.ytId || item.ttId || filename) + "_" + ext;
-        const job = { id: jobId, item, ext, maxH, folder, filename, percent: 2, status: "downloading", statusText: `מתחבר לשרתים המהירים ← ${folder}/...` };
+        const jobId = (item.id || item.mediaId || filename) + "_" + ext;
+        const job = { id: jobId, item, ext, maxH, folder, filename, percent: 2, status: "downloading", statusText: `מתחבר לשרת ← ${folder}/...` };
         downloadsMap.set(jobId, job);
         renderDownloadsList();
         T(`⬇ מוריד אל ${folder}/${filename}`);
@@ -1537,26 +1582,14 @@
           }
 
           let urls = ext === "mp3"
-            ? [item.musicUrl, item.streamUrl, item.altUrl].filter(Boolean)
-            : [item.streamUrl, item.altUrl].filter(Boolean);
+            ? [item.mp3Url, item.streamUrl, item.altUrl].filter(Boolean)
+            : [item.mp4Url, item.streamUrl, item.altUrl].filter(Boolean);
 
-          if (item.ytId) {
-            const ytPool = await resolveYtPool(item.ytId, ext === "mp4" ? 1 : 0, maxH);
-            urls = [...new Set([...ytPool, ...urls])];
-          }
-          if (item.ttUrl && !urls.length) {
-            const [cUrl, tw] = await Promise.all([
-              resolveCobaltUrl(item.ttUrl, ext === "mp3", maxH || 720),
-              fJsonAny(`https://www.tikwm.com/api/?url=${encodeURIComponent(item.ttUrl)}&hd=1`, {}, 3500)
-            ]);
-            if (cUrl) urls.unshift(cUrl);
-            if (ext === "mp3" && tw?.data?.music) urls.unshift(tw.data.music);
-            if (ext === "mp4" && (tw?.data?.hdplay || tw?.data?.play)) urls.unshift(tw.data.hdplay || tw.data.play);
-          }
+          if (item.mediaId) urls = [...new Set([...await resolveMediaPool(item.mediaId, ext === "mp4" ? 1 : 0, maxH), ...urls])];
 
           if (window.AndroidBridge?.downloadDirectUrl && urls[0]) {
             window.AndroidBridge.downloadDirectUrl(urls[0], filename, folder);
-            job.percent = 100; job.status = "done"; job.statusText = `✓ נשלח ישירות לתיקיית ${folder}/ בפלאפון`;
+            job.percent = 100; job.status = "done"; job.statusText = `✓ נשלח לתיקיית ${folder}/ בפלאפון`;
             renderDownloadsList();
             return;
           }
@@ -1571,11 +1604,11 @@
             if (urls[0]) {
               const a = ce("a"); a.href = urls[0]; a.download = filename; a.target = "_blank"; a.rel = "noopener noreferrer";
               document.body.appendChild(a); a.click(); a.remove();
-              job.percent = 100; job.status = "done"; job.statusText = `✓ הועבר להורדה ישירה (${folder}/)`;
+              job.percent = 100; job.status = "done"; job.statusText = `✓ הופעל להורדה ישירה (${folder}/)`;
               renderDownloadsList();
               return;
             }
-            throw new Error("נסה שוב — השרת עמוס כרגע");
+            throw new Error("הקישור אינו זמין להורדה");
           }
 
           job.percent = 100; job.status = "done"; job.statusText = `✓ הורד בהצלחה (${folder}/${filename})`;
@@ -1591,7 +1624,7 @@
       function openVideoQualityModal(item) {
         dlCtx = item;
         dlQuality = "max";
-        $("dlOptTitle").innerText = "⬇ הורדת סרטון (MP4 ← תיקיית ס/)";
+        $("dlOptTitle").innerText = "⬇ הורדת סרטון לתיקיית ס/";
         $("dlOptMeta").innerText = item.title || "סרטון";
         const g = $("dlSizeGrid");
         g.innerHTML = "";
@@ -1617,7 +1650,7 @@
       };
 
       /* =========================================================
-       * 9. CARD BUILDERS: SONG + VIDEO + TIKTOK LIVE WATCHABLE
+       * 11. CARD BUILDERS: PURE HTML5 PLAYBACK + DIRECT MP4/MP3 LINKS (ZERO IFRAME)
        * ========================================================= */
       const WF_BARS = [32, 58, 84, 42, 90, 68, 95, 48, 72, 86, 40, 66, 92, 55, 78, 44, 70, 85];
 
@@ -1639,7 +1672,7 @@
         au.autoplay = false;
         au.referrerPolicy = "no-referrer";
 
-        let pool = [tr.streamUrl, tr.altUrl].filter(Boolean);
+        let pool = [tr.mp3Url, tr.streamUrl, tr.altUrl].filter(Boolean);
         let loaded = 0, playedOk = 0, fixing = 0, fbStep = 0;
 
         const ctrl = ce("div"); ctrl.className = "songCtrl";
@@ -1648,25 +1681,10 @@
         const tm = ce("span"); tm.className = "vtime"; tm.innerText = "0:00 / " + (tr.dur ? fmtTm(tr.dur) : "0:00");
         ctrl.append(pb, wf, tm);
 
-        let emb = null;
-        const openEmbed = () => {
-          if (!tr.ytId) return;
-          stopAllOtherPlayers(au);
-          au.pause();
-          ctrl.style.display = "none";
-          if (!emb) {
-            emb = ce("iframe"); emb.className = "songEmb on active-emb";
-            emb.referrerPolicy = "strict-origin-when-cross-origin";
-            emb.allow = "autoplay; encrypted-media";
-            emb.src = ytEmbedUrl(tr.ytId, 1);
-            card.appendChild(emb);
-          } else emb.classList.add("on");
-        };
-
         const tryRepair = async () => {
           if (fixing || tr.blob) return;
           fixing = 1;
-          if (tr.ytId && pool.length <= 1) pool = [...new Set([...await resolveYtPool(tr.ytId, 0), ...pool])];
+          if (tr.mediaId && pool.length <= 1) pool = [...new Set([...await resolveMediaPool(tr.mediaId, 0), ...pool])];
           for (let i = fbStep + 1; i < pool.length; i++) {
             fbStep = i; au.src = pool[i];
             try { await au.play(); playedOk = 1; fixing = 0; return; } catch {}
@@ -1676,8 +1694,8 @@
             tr.blob = bl; au.src = URL.createObjectURL(bl);
             try { await au.play(); playedOk = 1; fixing = 0; return; } catch {}
           }
-          if (tr.ytId) openEmbed();
-          else { pb.innerText = "▶"; T("⚠️ מקור השמע אינו זמין"); }
+          pb.innerText = "▶";
+          T("⚠️ מקור השמע אינו זמין");
           fixing = 0;
         };
 
@@ -1689,12 +1707,12 @@
               loaded = 1;
               if (tr.blob) au.src = URL.createObjectURL(tr.blob);
               else {
-                if (tr.ytId) pool = [...new Set([...await resolveYtPool(tr.ytId, 0), ...pool])];
+                if (tr.mediaId) pool = [...new Set([...await resolveMediaPool(tr.mediaId, 0), ...pool])];
                 au.src = pool[0];
               }
             }
             au.play().catch(() => tryRepair());
-            if (!tr.blob && tr.ytId) setTimeout(() => { if (!playedOk && au.readyState < 2 && !au.paused) tryRepair(); }, 1800);
+            if (!tr.blob && tr.mediaId) setTimeout(() => { if (!playedOk && au.readyState < 2 && !au.paused) tryRepair(); }, 1800);
           } else {
             au.pause();
             pb.innerText = "▶";
@@ -1719,7 +1737,7 @@
         au.onerror = () => { if (loaded && !tr.blob && !playedOk) tryRepair(); };
 
         const btns = ce("div"); btns.className = "card-btns";
-        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-dark"; dlBtn.innerText = "⬇ הורד MP3 (ש/)";
+        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-dark"; dlBtn.innerText = "הורד שמע (MP3)";
         dlBtn.onclick = () => executePhoneDownload(tr, "mp3");
         btns.appendChild(dlBtn);
 
@@ -1737,99 +1755,59 @@
         return card;
       }
 
-      function buildVidCard(item, isInLib = false) {
-        const isTT = item.kind === "tiktok";
-        const card = ce("div"); card.className = "vidCard" + (isTT ? " tt-card" : "");
-        const dt = item.pubTs ? `<span class="dateTag">📅 ${fmtHebDate(item.pubTs)}</span>` : "";
-        const ttPill = isTT ? `<span class="ttBadge">TikTok ${item.artist || ""}</span>` : "";
+      function buildVidCard(item, isInLib = false, isFromHistory = false) {
+        const isClip = item.kind === "clip" || item.isVertical;
+        const card = ce("div"); card.className = "vidCard" + (isClip ? " clip-card" : "");
+        const dt = (item.pubTs || item.addedAt) ? `<span class="dateTag">📅 ${fmtHebDate(item.pubTs || item.addedAt)}</span>` : "";
+        const clipTag = isClip ? `<span class="clipBadge">קליפ קצר</span>` : "";
         card.innerHTML = `
           <div class="songTitle ell">${item.title || "סרטון"}</div>
-          <div class="songSrc">${ttPill}<span>${isTT ? "📱" : "🎬"} ${item.src || (isInLib ? "תיקייה באפליקציה" : "MP4 מלא")}</span>${dt}</div>`;
+          <div class="songSrc">${clipTag}<span>${isClip ? "📱" : "🎬"} ${item.src || (isInLib ? "תיקייה באפליקציה" : "MP4 מלא")}</span>${dt}</div>`;
 
-        const w = ce("div"); w.className = "vwrap" + (isTT ? " tt-wrap" : "");
-        const v = ce("video"); v.playsInline = 1; v.preload = "none"; v.autoplay = false; v.referrerPolicy = "no-referrer";
+        const w = ce("div"); w.className = "vwrap" + (isClip ? " vertical-wrap" : "");
+        const v = ce("video");
+        v.controls = true;
+        v.playsInline = true;
+        v.setAttribute("playsinline", "");
+        v.preload = isClip ? "metadata" : "none";
+        v.autoplay = false;
+        v.referrerPolicy = "no-referrer";
         if (item.thumb) v.poster = item.thumb;
 
-        const ov = ce("div"); ov.className = "vov"; ov.innerHTML = `<div class="vplay">▶</div>`;
-        const spinOv = ce("div"); spinOv.className = "vspin"; spinOv.innerHTML = `<div class="spin-ring"></div><span>${isTT ? "טוען סרטון טיקטוק..." : "טוען סרטון באורך מלא..."}</span>`;
-        const vbar = ce("div"); vbar.className = "vbar";
-        const vpBtn = ce("button"); vpBtn.type = "button"; vpBtn.className = "vpBtn"; vpBtn.innerText = "▶"; vpBtn.style.color = "#fff";
-        const sk = ce("input"); sk.type = "range"; sk.className = "vseek"; sk.min = 0; sk.max = 100; sk.value = 0; sk.step = 0.1;
-        const tm = ce("span"); tm.className = "vtime"; tm.innerText = "0:00";
-        vbar.append(vpBtn, sk, tm);
-        vbar.onclick = (e) => e.stopPropagation();
+        const directVidUrl = item.blob ? URL.createObjectURL(item.blob) : (item.mp4Url || item.streamUrl || "");
+        if (isClip && directVidUrl) {
+          v.src = directVidUrl;
+        }
 
+        const spinOv = ce("div"); spinOv.className = "vspin"; spinOv.innerHTML = `<div class="spin-ring"></div><span>טוען סרטון...</span>`;
         if (item.durText) { const tg = ce("div"); tg.className = "vtag"; tg.innerText = item.durText; w.appendChild(tg); }
 
-        let pool = [item.streamUrl, item.altUrl].filter(Boolean);
-        let loaded = 0, playedOk = 0, fbStep = 0, blobTried = 0, emb = null;
+        let pool = [item.mp4Url, item.streamUrl, item.altUrl].filter(Boolean);
+        let loaded = Boolean(isClip && directVidUrl), playedOk = 0, fbStep = 0, blobTried = 0;
 
-        const openEmbed = () => {
-          if (emb) return 1;
-          if (item.ytId) {
-            stopAllOtherPlayers(v);
-            spinOv.classList.remove("on");
-            v.pause(); v.style.display = "none"; ov.style.display = "none"; vbar.classList.add("hide");
-            emb = ce("iframe"); emb.className = "active-emb";
-            emb.referrerPolicy = "strict-origin-when-cross-origin";
-            emb.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-            emb.allowFullscreen = true;
-            emb.src = ytEmbedUrl(item.ytId, 1);
-            w.appendChild(emb);
-            return 1;
-          }
-          if (item.ttId) {
-            stopAllOtherPlayers(v);
-            spinOv.classList.remove("on");
-            v.pause(); v.style.display = "none"; ov.style.display = "none"; vbar.classList.add("hide");
-            emb = ce("iframe"); emb.className = "active-emb";
-            emb.referrerPolicy = "no-referrer";
-            emb.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-            emb.allowFullscreen = true;
-            emb.src = `https://www.tiktok.com/embed/v2/${item.ttId}`;
-            w.appendChild(emb);
-            return 1;
-          }
-          return 0;
-        };
-
-        const togglePlay = async () => {
-          if (emb) return;
-          if (v.paused) {
+        if (!isClip) {
+          const ov = ce("div"); ov.className = "vov"; ov.innerHTML = `<div class="vplay">▶</div>`;
+          ov.onclick = async () => {
             stopAllOtherPlayers(v);
             spinOv.classList.add("on");
+            ov.classList.add("hide");
             if (!loaded) {
               loaded = 1;
               if (item.blob) v.src = URL.createObjectURL(item.blob);
               else {
-                if (item.ytId) pool = [...new Set([...await resolveYtPool(item.ytId, 1), ...pool])];
-                else if (isTT && !pool.length && item.ttUrl) {
-                  const tw = await fJsonAny(`https://www.tikwm.com/api/?url=${encodeURIComponent(item.ttUrl)}&hd=1`, {}, 3200);
-                  if (tw?.data?.hdplay || tw?.data?.play) pool.push(tw.data.hdplay || tw.data.play);
-                }
-                if (!pool.length) {
-                  spinOv.classList.remove("on");
-                  if (!openEmbed()) T("לא נמצא מקור ניגון ישיר");
-                  return;
-                }
+                if (item.mediaId) pool = [...new Set([...await resolveMediaPool(item.mediaId, 1), ...pool])];
                 v.src = pool[0];
               }
             }
-            if (item.ytId || item.ttId) setTimeout(() => { if (!playedOk && !emb && v.readyState < 2) openEmbed(); }, 2500);
-            v.play().catch(() => { spinOv.classList.remove("on"); if (!openEmbed()) T("השתמש בהורדה ישירה"); });
-          } else {
-            v.pause();
-          }
-        };
+            v.play().catch(() => { spinOv.classList.remove("on"); ov.classList.remove("hide"); });
+          };
+          w.appendChild(ov);
+        }
 
+        v.onplay = () => stopAllOtherPlayers(v);
         v.onwaiting = () => spinOv.classList.add("on");
-        v.onseeking = () => spinOv.classList.add("on");
         v.oncanplay = () => spinOv.classList.remove("on");
-        v.onplaying = () => { playedOk = 1; spinOv.classList.remove("on"); ov.classList.add("hide"); vpBtn.innerText = "⏸"; };
-        v.onpause = () => { spinOv.classList.remove("on"); ov.classList.remove("hide"); ov.querySelector(".vplay").innerText = "▶"; vpBtn.innerText = "▶"; };
-        v.onloadedmetadata = () => { if (v.duration && isFinite(v.duration)) tm.innerText = `0:00 / ${fmtTm(v.duration)}`; };
-        v.ontimeupdate = () => { if (v.duration && isFinite(v.duration)) { sk.value = (v.currentTime / v.duration) * 100; tm.innerText = `${fmtTm(v.currentTime)} / ${fmtTm(v.duration)}`; } };
-        sk.oninput = () => { if (v.duration && isFinite(v.duration)) v.currentTime = (sk.value / 100) * v.duration; };
+        v.onplaying = () => { playedOk = 1; spinOv.classList.remove("on"); };
         v.onerror = async () => {
           if (!loaded || playedOk) { spinOv.classList.remove("on"); return; }
           if (fbStep + 1 < pool.length) { fbStep++; v.src = pool[fbStep]; return; }
@@ -1839,20 +1817,50 @@
             if (bl) { item.blob = bl; v.src = URL.createObjectURL(bl); return; }
           }
           spinOv.classList.remove("on");
-          if (!openEmbed()) { ov.classList.remove("hide"); ov.querySelector(".vplay").innerText = "⚠️"; }
+          T("⚠️ לא ניתן לטעון את הווידאו בנגן — נסה הורדה או העלאה מהטלפון");
         };
 
-        ov.onclick = togglePlay;
-        vpBtn.onclick = (e) => { e.stopPropagation(); togglePlay(); };
-        w.append(v, ov, spinOv, vbar);
+        w.append(v, spinOv);
 
         const btns = ce("div"); btns.className = "card-btns";
-        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-dark"; dlBtn.innerText = "⬇ הורד MP4 (ס/)";
-        dlBtn.onclick = () => isTT ? executePhoneDownload(item, "mp4", 0) : openVideoQualityModal(item);
-        btns.appendChild(dlBtn);
 
-        if (isTT && (item.musicUrl || item.ttUrl)) {
-          const mp3Btn = ce("button"); mp3Btn.type = "button"; mp3Btn.className = "btn-dark"; mp3Btn.innerText = "🎵 שמע MP3 (ש/)";
+        // Direct HTML5 <a download> buttons for extracted MP4 & MP3 (or smart phone download for search results)
+        if (item.mp4Url || item.blob) {
+          const mp4A = ce("a");
+          mp4A.className = "btn-dark";
+          mp4A.href = item.blob ? URL.createObjectURL(item.blob) : item.mp4Url;
+          mp4A.download = cleanFileName(item.title, item.artist, "mp4");
+          mp4A.innerText = "הורד וידאו (MP4)";
+          mp4A.onclick = (e) => {
+            if (window.AndroidBridge?.downloadDirectUrl && item.mp4Url) {
+              e.preventDefault();
+              window.AndroidBridge.downloadDirectUrl(item.mp4Url, cleanFileName(item.title, item.artist, "mp4"), "ס");
+              T("⬇ נשלח להורדה בתיקיית ס/");
+            }
+          };
+          btns.appendChild(mp4A);
+        } else {
+          const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-dark"; dlBtn.innerText = "הורד וידאו (MP4)";
+          dlBtn.onclick = () => openVideoQualityModal(item);
+          btns.appendChild(dlBtn);
+        }
+
+        if (item.mp3Url) {
+          const mp3A = ce("a");
+          mp3A.className = "btn-dark";
+          mp3A.href = item.mp3Url;
+          mp3A.download = cleanFileName(item.title, item.artist, "mp3");
+          mp3A.innerText = "הורד שמע (MP3)";
+          mp3A.onclick = (e) => {
+            if (window.AndroidBridge?.downloadDirectUrl) {
+              e.preventDefault();
+              window.AndroidBridge.downloadDirectUrl(item.mp3Url, cleanFileName(item.title, item.artist, "mp3"), "ש");
+              T("⬇ נשלח להורדה בתיקיית ש/");
+            }
+          };
+          btns.appendChild(mp3A);
+        } else if (item.mediaId) {
+          const mp3Btn = ce("button"); mp3Btn.type = "button"; mp3Btn.className = "btn-dark"; mp3Btn.innerText = "הורד שמע (MP3)";
           mp3Btn.onclick = () => executePhoneDownload(item, "mp3");
           btns.appendChild(mp3Btn);
         }
@@ -1861,9 +1869,15 @@
           const delBtn = ce("button"); delBtn.type = "button"; delBtn.className = "btn-danger"; delBtn.innerText = "🗑 שמור / מחק";
           delBtn.onclick = () => askDeletePermission(item.id, item.title);
           btns.appendChild(delBtn);
+        } else if (isFromHistory) {
+          const saveBtn = ce("button"); saveBtn.type = "button"; saveBtn.className = "btn-green"; saveBtn.innerText = "🔖 שמור באפליקציה";
+          saveBtn.onclick = () => saveToInAppFolder(item, "ס");
+          const rmBtn = ce("button"); rmBtn.type = "button"; rmBtn.className = "btn-danger"; rmBtn.innerText = "🗑 הסר מההיסטוריה";
+          rmBtn.onclick = () => { removeClipFromHistory(item.id); renderClipHistoryView(); };
+          btns.append(saveBtn, rmBtn);
         } else {
           const saveBtn = ce("button"); saveBtn.type = "button"; saveBtn.className = "btn-green"; saveBtn.innerText = "🔖 שמור באפליקציה";
-          saveBtn.onclick = () => saveToInAppFolder({ ...item, kind: isTT ? "tiktok" : "vid" }, curFld === "all" ? "ס" : curFld);
+          saveBtn.onclick = () => saveToInAppFolder({ ...item, kind: "vid" }, curFld === "all" ? "ס" : curFld);
           btns.appendChild(saveBtn);
         }
 
@@ -1872,12 +1886,25 @@
       }
 
       /* =========================================================
-       * 10. SEARCH CONTROLLER + FAB DOCK + NAVIGATION
+       * 12. SEARCH CONTROLLER, CLIP HISTORY VIEW & NAVIGATION
        * ========================================================= */
       let curKind = "vid", curTF = "all", searchSeq = 0;
-      let searchSt = { q: "", enQ: "", page: 1, next: "", host: "", ttCursor: 0, seen: new Set(), items: [] };
+      let searchSt = { q: "", enQ: "", page: 1, next: "", host: "", seen: new Set(), items: [] };
       const navStack = ["search"];
       try { window.history.replaceState({ idx: 0 }, ""); } catch {}
+
+      function renderClipHistoryView() {
+        const list = sortStrictNewestFirst(loadClipHistory(), curTF);
+        const box = $("resultsBox"), st = $("statusLbl");
+        $("moreBtn").style.display = "none";
+        box.innerHTML = "";
+        if (!list.length) {
+          st.innerText = "היסטוריית הקליפים ריקה. הדבק קישור או העלה סרטון מהטלפון.";
+          return;
+        }
+        st.innerText = `📱 ${list.length} קליפים שמורים בהיסטוריה (מהחדש לישן)`;
+        list.forEach((it) => box.appendChild(buildVidCard(it, false, true)));
+      }
 
       function switchTab(tab, push = true) {
         document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
@@ -1890,7 +1917,6 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      // Floating Action Buttons behavior
       window.addEventListener("scroll", () => {
         $("fabTopBtn").classList.toggle("show", window.scrollY > 240);
       }, { passive: true });
@@ -1917,8 +1943,14 @@
       const searchIn = $("searchIn"), acDrop = $("acDrop");
       let acTm = null, acSeq = 0;
 
+      // Auto-detect short-clip link pasted directly into main input
       searchIn.addEventListener("input", () => {
         const val = searchIn.value.trim();
+        if (isShortClipLink(val)) {
+          acDrop.classList.remove("open");
+          $("clipUrlIn").value = val;
+          return;
+        }
         if (!val) { acDrop.classList.remove("open"); return; }
         const my = ++acSeq;
         clearTimeout(acTm);
@@ -1940,11 +1972,22 @@
         }, 180);
       });
       searchIn.addEventListener("blur", () => setTimeout(() => acDrop.classList.remove("open"), 180));
-      searchIn.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); acDrop.classList.remove("open"); runExactSearch(searchIn.value, false); } });
-      $("goSearchBtn").onclick = () => { acDrop.classList.remove("open"); runExactSearch(searchIn.value, false); };
+      searchIn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault(); acDrop.classList.remove("open");
+          if (isShortClipLink(searchIn.value)) extractShortClipFromUrl(searchIn.value);
+          else runExactSearch(searchIn.value, false);
+        }
+      });
+      $("goSearchBtn").onclick = () => {
+        acDrop.classList.remove("open");
+        if (isShortClipLink(searchIn.value)) extractShortClipFromUrl(searchIn.value);
+        else runExactSearch(searchIn.value, false);
+      };
       $("clrSearchBtn").onclick = () => {
         searchIn.value = ""; $("resultsBox").innerHTML = ""; $("statusLbl").innerText = "";
         $("moreBtn").style.display = "none"; acDrop.classList.remove("open");
+        if (curKind === "clip") renderClipHistoryView();
       };
 
       document.querySelectorAll(".mode-chip").forEach((c) => {
@@ -1952,7 +1995,9 @@
           document.querySelectorAll(".mode-chip").forEach((x) => x.classList.remove("active"));
           c.classList.add("active");
           curKind = c.dataset.kind;
-          if (searchIn.value.trim()) runExactSearch(searchIn.value, false);
+          if (curKind === "clip") renderClipHistoryView();
+          else if (searchIn.value.trim() && !isShortClipLink(searchIn.value)) runExactSearch(searchIn.value, false);
+          else { $("resultsBox").innerHTML = ""; $("statusLbl").innerText = ""; $("moreBtn").style.display = "none"; }
         });
       });
 
@@ -1962,19 +2007,17 @@
         $("timeBar").querySelectorAll(".cattab").forEach((x) => x.classList.remove("on"));
         b.classList.add("on");
         curTF = b.dataset.tf;
-        if (searchIn.value.trim()) runExactSearch(searchIn.value, false);
+        if (curKind === "clip") renderClipHistoryView();
+        else if (searchIn.value.trim() && !isShortClipLink(searchIn.value)) runExactSearch(searchIn.value, false);
       });
 
       async function fetchPageBatch() {
         const { q, enQ, page, seen } = searchSt;
         const bag = [];
 
-        if (curKind === "tiktok") {
-          const ttList = await searchTikTok(q, enQ, searchSt);
-          bag.push(...ttList);
-        } else if (curKind === "song") {
+        if (curKind === "song") {
           await Promise.race([Promise.allSettled([
-            ytDirectSearch(q, enQ, 0, curTF, page).then((a) => bag.push(...a)),
+            primaryMediaSearch(q, enQ, 0, curTF, page).then((a) => bag.push(...a)),
             searchPipedSongs(q, enQ, searchSt).then((a) => bag.push(...a)),
             searchTelegramMedia(q, enQ, 0).then((a) => bag.push(...a)),
             searchAudius(q, enQ, page).then((a) => bag.push(...a)),
@@ -1984,19 +2027,17 @@
           ]), new Promise((r) => setTimeout(r, 5600))]);
         } else {
           await Promise.race([Promise.allSettled([
-            ytDirectSearch(q, enQ, 1, curTF, page).then((a) => bag.push(...a)),
+            primaryMediaSearch(q, enQ, 1, curTF, page).then((a) => bag.push(...a)),
             searchPipedVideo(q, enQ, searchSt).then((a) => bag.push(...a)),
             searchTelegramMedia(q, enQ, 1).then((a) => bag.push(...a)),
             searchSepiaVideos(q, enQ, page).then((a) => bag.push(...a)),
-            archSearch(q, enQ, 1, page).then((a) => bag.push(...a)),
-            searchWikimediaVid(q, enQ, page).then((a) => bag.push(...a))
+            archSearch(q, enQ, 1, page).then((a) => bag.push(...a))
           ]), new Promise((r) => setTimeout(r, 5600))]);
         }
 
-        // Cross-enrich & deduplicate without losing timestamps
         const byKey = new Map();
         for (const it of bag) {
-          const k = (it.ttId || it.ytId || it.streamUrl || (it.title + "|" + (it.artist || ""))).toLowerCase();
+          const k = (it.mediaId || it.streamUrl || (it.title + "|" + (it.artist || ""))).toLowerCase();
           if (!k || seen.has(k)) continue;
           const prev = byKey.get(k);
           if (!prev) byKey.set(k, it);
@@ -2015,6 +2056,11 @@
       async function runExactSearch(rawInput, append = false) {
         const raw = rawInput.trim();
         if (!raw) return T("הקלד מה ברצונך לחפש");
+        if (isShortClipLink(raw)) return extractShortClipFromUrl(raw);
+        if (curKind === "clip") {
+          curKind = "vid";
+          document.querySelectorAll(".mode-chip").forEach((x) => x.classList.toggle("active", x.dataset.kind === "vid"));
+        }
         switchTab("search", false);
         const seq = ++searchSeq;
         const prevY = window.scrollY;
@@ -2022,13 +2068,13 @@
 
         if (!append) {
           const q = raw;
-          const labelKind = curKind === "tiktok" ? "בטיקטוק" : (curKind === "song" ? "שירים" : "סרטים וסרטונים");
-          st.innerText = `🔍 מחפש ${labelKind}: "${q}" (מדויק, מהחדש לישן)...`;
-          box.innerHTML = `<div class="spin-box"><div class="spin-ring"></div><span>מאחזר תוצאות חיות מכל השרתים...</span></div>`;
+          const labelKind = curKind === "song" ? "שירים" : "סרטים וסרטונים";
+          st.innerText = `🔍 מחפש ${labelKind}: "${q}" (מהחדש לישן)...`;
+          box.innerHTML = `<div class="spin-box"><div class="spin-ring"></div><span>טוען תוצאות מדויקות...</span></div>`;
           moreBtn.style.display = "none";
           const enQ = await trE(q);
           if (seq !== searchSeq) return;
-          searchSt = { q, enQ, page: 1, next: "", host: "", ttCursor: 0, seen: new Set(), items: [] };
+          searchSt = { q, enQ, page: 1, next: "", host: "", seen: new Set(), items: [] };
         } else {
           searchSt.page++;
           moreBtn.disabled = 1;
@@ -2064,49 +2110,14 @@
       $("moreBtn").onclick = () => runExactSearch(searchSt.q, true);
 
       /* =========================================================
-       * 11. UNBLOCKED FAST UPLOAD & LINK IMPORT
+       * 13. LOCAL PHONE UPLOAD (1%-100% + SPINNER) & DIRECT LINK IMPORT
        * ========================================================= */
-      $("impUrlBtn").onclick = async () => {
-        const title = $("impTitleIn").value.trim(), url = $("impUrlIn").value.trim(), tp = $("impTypeSel").value;
-        try { new URL(url); } catch { return T("כתובת לא תקינה"); }
-
-        const ytM = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/i);
-        const ttM = url.match(/tiktok\.com\/@([A-Za-z0-9._]+)\/video\/(\d+)/i);
-
-        if (ttM || tp === "tiktok" || /vt\.tiktok\.com|vm\.tiktok\.com/i.test(url)) {
-          T("מייבא מטיקטוק...");
-          const tw = await fJsonAny(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`, {}, 4200);
-          const item = tw?.data
-            ? normalizeTikWmVideo({ ...tw.data, video_id: tw.data.id || ttM?.[2] || "" }, title || "TikTok", "")
-            : { kind: "tiktok", ttId: ttM?.[2] || "", ttUrl: url, title: title || "סרטון טיקטוק", artist: ttM ? `@${ttM[1]}` : "TikTok", pubTs: Date.now(), src: "TikTok" };
-          $("impTitleIn").value = ""; $("impUrlIn").value = "";
-          switchTab("search", true);
-          $("resultsBox").prepend(buildVidCard(item, false));
-          return T("✅ נוסף מטיקטוק לצפייה והורדה");
-        }
-
-        const item = {
-          kind: tp,
-          ytId: ytM ? ytM[1] : "",
-          title: title || decodeURIComponent(url.split("/").pop()?.split("?")[0] || "מדיה מיובאת"),
-          artist: "ייבוא ישיר",
-          streamUrl: ytM ? invProxyUrl(ytM[1], tp === "vid" ? 1 : 0) : url,
-          pubTs: Date.now(),
-          src: ytM ? "YouTube" : "קישור ישיר"
-        };
-        $("impTitleIn").value = ""; $("impUrlIn").value = "";
-        switchTab("search", true);
-        $("resultsBox").prepend(tp === "song" ? buildSongCard(item, false) : buildVidCard(item, false));
-        T("✅ נוסף באורך מלא לצפייה והורדה");
-      };
-
-      $("devFileIn").addEventListener("change", async (e) => {
-        const files = [...e.target.files];
+      async function handleLocalPhoneFiles(files, progBoxId, progTxtId, progPctId, progFillId) {
         if (!files.length) return;
-        const wrap = $("upProgBox"); wrap.style.display = "block";
+        const wrap = $(progBoxId); wrap.style.display = "block";
         for (let i = 0; i < files.length; i++) {
           const f = files[i], isA = f.type.includes("audio") || /\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(f.name);
-          $("upProgTxt").innerText = `מעלה קובץ (${i + 1}/${files.length}): ${f.name}`;
+          $(progTxtId).innerText = `מעלה מהטלפון (${i + 1}/${files.length}): ${f.name}`;
 
           const CHUNK = 4 * 1024 * 1024;
           const total = max(1, f.size);
@@ -2115,23 +2126,68 @@
             await f.slice(offset, min(total, offset + CHUNK)).arrayBuffer();
             offset += CHUNK;
             const pct = min(98, max(5, round((offset / total) * 98)));
-            $("upProgPct").innerText = pct + "%";
-            $("upProgFill").style.width = pct + "%";
+            $(progPctId).innerText = pct + "%";
+            $(progFillId).style.width = pct + "%";
           }
 
-          await saveToInAppFolder({
+          const newItem = {
             kind: isA ? "song" : "vid",
             title: f.name.replace(/\.[^.]+$/, ""),
-            artist: "קובץ מהפלאפון",
+            artist: "קובץ מהטלפון",
             blob: f,
-            pubTs: Date.now()
-          }, isA ? "ש" : "ס");
-          $("upProgPct").innerText = "100%";
-          $("upProgFill").style.width = "100%";
+            isVertical: !isA,
+            pubTs: Date.now(),
+            addedAt: Date.now(),
+            src: "קובץ מקומי מהמכשיר"
+          };
+
+          await saveToInAppFolder(newItem, isA ? "ש" : "ס");
+          $(progPctId).innerText = "100%";
+          $(progFillId).style.width = "100%";
+
+          // Attach immediately to the visible media list at the top (newest first)
+          switchTab("search", false);
+          $("resultsBox").prepend(isA ? buildSongCard(newItem, false) : buildVidCard(newItem, false));
         }
-        wrap.style.display = "none"; e.target.value = "";
-        switchTab("library", true);
+        wrap.style.display = "none";
+        T("✅ הקובץ הועלה וצורף לרשימה");
+      }
+
+      $("quickPhoneFileIn").addEventListener("change", async (e) => {
+        const files = [...e.target.files];
+        await handleLocalPhoneFiles(files, "quickUpProg", "quickUpTxt", "quickUpPct", "quickUpFill");
+        e.target.value = "";
       });
+
+      $("devFileIn").addEventListener("change", async (e) => {
+        const files = [...e.target.files];
+        await handleLocalPhoneFiles(files, "upProgBox", "upProgTxt", "upProgPct", "upProgFill");
+        e.target.value = "";
+      });
+
+      $("impUrlBtn").onclick = () => {
+        const title = $("impTitleIn").value.trim(), url = $("impUrlIn").value.trim(), tp = $("impTypeSel").value;
+        try { new URL(url); } catch { return T("כתובת לא תקינה"); }
+        if (isShortClipLink(url)) {
+          $("impUrlIn").value = "";
+          return extractShortClipFromUrl(url);
+        }
+        const item = {
+          kind: tp,
+          title: title || decodeURIComponent(url.split("/").pop()?.split("?")[0] || "מדיה מיובאת"),
+          artist: "ייבוא ישיר",
+          streamUrl: url,
+          mp4Url: tp === "vid" ? url : "",
+          mp3Url: tp === "song" ? url : "",
+          pubTs: Date.now(),
+          addedAt: Date.now(),
+          src: "קישור ישיר"
+        };
+        $("impTitleIn").value = ""; $("impUrlIn").value = "";
+        switchTab("search", true);
+        $("resultsBox").prepend(tp === "song" ? buildSongCard(item, false) : buildVidCard(item, false));
+        T("✅ נוסף לרשימת המדיה");
+      };
 
       /* Bootstrap */
       (async () => {
@@ -2139,6 +2195,12 @@
         await lLb();
         renderDownloadsList();
         renderSrvGrid();
+        const hist = loadClipHistory();
+        if (hist.length) {
+          curKind = "clip";
+          document.querySelectorAll(".mode-chip").forEach((x) => x.classList.toggle("active", x.dataset.kind === "clip"));
+          renderClipHistoryView();
+        }
         refreshDynamicMirrors(false);
       })();
     })();
